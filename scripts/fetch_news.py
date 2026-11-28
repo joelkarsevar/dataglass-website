@@ -32,6 +32,7 @@ import json
 import os
 import re
 import sys
+import time
 import urllib.parse
 import urllib.request
 import xml.etree.ElementTree as ET
@@ -71,6 +72,7 @@ STRICT = re.compile(r"\bFOIA\b|freedom of information|public records? requests?|
 BILL_TITLE = re.compile(r"\bFOIA\b|freedom of information|open government|\bOPEN Government\b", re.I)
 
 MAX_AGE_DAYS = 120
+BILL_SCAN_SECONDS = 240  # at most about 4 minutes of Congress.gov paging per run
 MAX_ITEMS = 30          # stored; the homepage carousel shows 10
 MAX_BYTES = 5_000_000   # refuse unusually large responses
 # Identifies the site honestly. (A name containing "Bot" is refused by some Cloudflare-protected
@@ -207,18 +209,35 @@ def ordinal(n):
     return f"{n}{'th' if 10 <= n % 100 <= 20 else {1: 'st', 2: 'nd', 3: 'rd'}.get(n % 10, 'th')}"
 
 
+def current_congress(today=TODAY):
+    """119th Congress = 2025-2026. A new Congress starts in January of odd years."""
+    return (today.year - 1789) // 2 + 1
+
+
 def update_bills(key):
-    """Scan bills updated since the last run; track FOIA-titled ones in data/foia_bills.json."""
+    """Scan the current Congress's bills updated since the last run; track FOIA-titled ones
+    in data/foia_bills.json. Only the current Congress is scanned (the all-Congress list also
+    returns old bills with data corrections, which made the first run far too slow)."""
     state = load_json(BILLS, {"last_run": None, "bills": {}})
-    if state.get("last_run"):
+    state.setdefault("bills", {})
+    congress_now = current_congress()
+    if state.get("congress") != congress_now:
+        state.update(congress=congress_now, last_run=None, resume=None)  # new Congress: start over
+    resume = state.get("resume")
+    if resume:
+        since, offset = resume.get("since"), int(resume.get("offset", 0))  # continue an unfinished scan
+    elif state.get("last_run"):
         since = (datetime.fromisoformat(state["last_run"]) - timedelta(days=3)).strftime("%Y-%m-%dT00:00:00Z")
+        offset = 0
     else:
-        since = "2025-01-03T00:00:00Z"  # first run: the whole current (119th) Congress
-    offset, scanned = 0, 0
+        since, offset = None, 0  # first run: all bills of the current Congress (about 20,000)
+    started, scanned, finished = time.monotonic(), 0, False
     while True:
-        q = urllib.parse.urlencode({"fromDateTime": since, "sort": "updateDate+asc", "limit": 250,
-                                    "offset": offset, "format": "json", "api_key": key}, safe="+:")
-        data = json.loads(http_get(f"https://api.congress.gov/v3/bill?{q}", timeout=40))
+        params = {"sort": "updateDate+asc", "limit": 250, "offset": offset, "format": "json", "api_key": key}
+        if since:
+            params["fromDateTime"] = since
+        q = urllib.parse.urlencode(params, safe="+:")
+        data = json.loads(http_get(f"https://api.congress.gov/v3/bill/{congress_now}?{q}", timeout=40))
         bills = data.get("bills", [])
         scanned += len(bills)
         for b in bills:
@@ -233,12 +252,22 @@ def update_bills(key):
                 "url": f"https://www.congress.gov/bill/{ordinal(congress)}-congress/{BILL_PATH[btype]}/{number}",
                 "action": clean(la.get("text", ""), 160), "action_date": la.get("actionDate"),
             }
-        if len(bills) < 250 or offset > 60000:
+        if len(bills) < 250 or offset > 40000:
+            finished = True
             break
         offset += 250
-    state["last_run"] = datetime.now(timezone.utc).strftime("%Y-%m-%d")
+        # Time budget per run: a big scan (the first one) is split across daily runs.
+        if time.monotonic() - started > BILL_SCAN_SECONDS:
+            break
+    if finished:
+        state["last_run"] = datetime.now(timezone.utc).strftime("%Y-%m-%d")
+        state["resume"] = None
+        note = "scan complete"
+    else:
+        state["resume"] = {"since": since, "offset": offset}
+        note = f"scan paused at {offset}, continues next run"
     write_json(BILLS, state)
-    print(f"ok    Congress.gov: scanned {scanned} updated bills, tracking {len(state['bills'])} FOIA bills")
+    print(f"ok    Congress.gov: scanned {scanned} bills ({note}), tracking {len(state['bills'])} FOIA bills")
     return bill_items(state)
 
 
