@@ -67,16 +67,12 @@ html, body {
             opacity: 0.9;
         }
 
-        /* The logo SVG (520x150 canvas) has empty space around the artwork:
-           150 units on the left, about 170 on the right, 20 on top and 50 below.
-           The negative margins trim that space so the visible logo is about 30px
-           tall and sits centered in the 48px nav. Remove them if the logo file's
-           viewBox is tightened (work queue C). */
+        /* Logo file is trimmed to the artwork (scripts/build_logo.py), so the
+           height is the visible size: about 30px of bars in the 48px nav. */
         .nav-logo img {
-            height: 56px;
+            height: 34px;
             width: auto;
             display: block;
-            margin: -7px -60px -19px -56px;
         }
 
         .nav-logo-icon {
@@ -286,8 +282,7 @@ html, body {
             }
 
             .nav-logo img {
-                height: 48px;
-                margin: -6px -52px -16px -48px;
+                height: 30px;
             }
         }
 
@@ -516,14 +511,13 @@ html, body {
             overflow: hidden;
         }
 
-        /* Homepage hero logo (was an inline style, 220px). Negative top and
-           bottom margins trim the empty space inside the logo SVG (20 and 50 of
-           150 units); remove them if the logo's viewBox is tightened. */
+        /* Homepage hero logo. */
         .hero-logo {
-            height: 170px;
+            height: 104px;
             width: auto;
+            max-width: 100%;
             display: block;
-            margin: -12px auto -36px;
+            margin: 6px auto 18px;
         }
 
         #home .hero-content p {
@@ -1580,14 +1574,10 @@ html, body {
             margin: 0 auto;
         }
 
-        /* The logo SVG has empty space on its left, top and bottom; the negative
-           margins line the artwork up with the text below it. Remove them if the
-           logo file's viewBox is tightened (work queue C). */
         .footer-brand img {
-            height: 110px;
+            height: 68px;
             width: auto;
             display: block;
-            margin: -14px 0 -30px -110px;
         }
 
         .footer-brand p {
@@ -1902,12 +1892,10 @@ html, body {
 
         /* Responsive Design */
         @media (max-width: 768px) {
-            /* Hero logo shrinks to fit the screen on phones. */
+            /* Smaller hero logo on phones. */
             .hero-logo {
-                height: auto;
-                width: calc(100vw - 40px);
-                max-width: 440px;
-                margin: -6px auto -20px;
+                height: 76px;
+                margin: 4px auto 14px;
             }
 
             .hero h1 {
