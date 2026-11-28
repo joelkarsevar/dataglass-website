@@ -12,6 +12,7 @@ Repo: `joelkarsevar/dataglass-website` (GitHub Pages, custom domain via `CNAME`)
 - **Show visual options before committing to one.** For design and logo work, produce two or three options side by side (for example a throwaway `preview_*.html`) so Joel can pick. Never commit `preview_*.html` files.
 - **Test before saying it is done.** Serve the site locally (`python -m http.server 8000` from the repo root, then open http://localhost:8000) and check the changed pages in a browser at desktop width and at about 375px phone width. Check the browser console for errors.
 - **Do not commit or push unless asked.** Joel reviews and pushes.
+- **Pull first.** The news workflow commits `data/news.json` and `data/foia_bills.json` to `main` most days. At the start of every session, check that the local copy is up to date (GitHub Desktop: Fetch origin, then Pull origin) before editing, or Joel's next push will be rejected.
 - **Save every script in the repo.** Data pipelines and page generators go in `scripts/` (see section 6). The old ones were lost because they lived in a temporary sandbox.
 - **Style rules:** no emojis anywhere, no em dashes anywhere (use commas, colons or hyphens), including inside JS strings and the escaped `\u2014` form.
 
@@ -324,6 +325,7 @@ Agency profile links: `data/agency_detail.json` is keyed by short slugs (`va`, `
 - `scripts/fetch_news.py` (standard library), `.github/workflows/news.yml` (daily, actions/checkout pinned to the v4.2.2 commit SHA), `data/news.json`, `data/news_pinned.json` (Grassley FOIA Clarification Act release, featured through Dec 31, 2026), `data/news_blocklist.json`, source logos in `assets/news/`.
 - Security policy unchanged: everything loads from the site itself.
 - Tested at 1366, 1100 and 375px: 10 cards, all logos load, no overflow, no policy violations.
+- Fix (same day): the first run timed out at 10 minutes because the all-Congress bill list includes old bills with data corrections. Now scans only the current Congress (`/v3/bill/{congress}`, about 20,000 bills), at most 4 minutes per run, saving its place in `foia_bills.json` ("resume") so a big scan finishes over several daily runs; job timeout 15 minutes. First successful run Nov 28: 4 min, scanned 13,750 of 20,228. Removed the extra Pages build request (Pages republishes on its own after the bot's push; the request only produced a cancelled duplicate).
 
 ### Nov 27, 2026: logo update (work queue C)
 - New `dataglass-logo-white.svg` and `dataglass-logo-navy.svg` from `scripts/build_logo.py`: original glass bars, wordmark in Inter Bold/Light as outlines, larger and aligned to the bars, viewBox trimmed to the artwork.

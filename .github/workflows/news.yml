@@ -13,8 +13,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: write   # commit the updated data files
-  pages: write      # ask GitHub Pages to republish after a change
+  contents: write   # commit the updated data files (GitHub Pages republishes on its own after the push)
 
 concurrency:
   group: foia-news
@@ -33,9 +32,7 @@ jobs:
           CONGRESS_API_KEY: ${{ secrets.CONGRESS_API_KEY }}
         run: python3 scripts/fetch_news.py
 
-      - name: Commit and publish if anything changed
-        env:
-          GH_TOKEN: ${{ github.token }}
+      - name: Commit if anything changed
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
@@ -47,5 +44,3 @@ jobs:
           fi
           git commit -m "Update FOIA news"
           git push
-          gh api --method POST "repos/${{ github.repository }}/pages/builds" \
-            || echo "Pages build request not accepted; GitHub Pages normally republishes on its own after a push."
