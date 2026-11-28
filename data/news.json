@@ -1,0 +1,150 @@
+{
+ "updated": "2026-11-28",
+ "items": [
+  {
+   "kind": "news",
+   "title": "Grassley, Cornyn, Durbin and Welch introduce the bipartisan FOIA Clarification Act",
+   "url": "https://www.grassley.senate.gov/news/news-releases/grassley-cornyn-colleagues-introduce-legislation-to-increase-government-transparency",
+   "source": "Sen. Chuck Grassley",
+   "date": "2026-11-25",
+   "pinned": true,
+   "icon": "capitol"
+  },
+  {
+   "kind": "news",
+   "title": "Join Us in December for Two FOIA Advisory Committee Meetings",
+   "url": "https://foia.blogs.archives.gov/2026/11/20/join-us-in-december-for-two-foia-advisory-committee-meetings/",
+   "source": "NARA FOIA Ombudsman (OGIS)",
+   "date": "2026-11-20",
+   "logo": "assets/news/ogis.png"
+  },
+  {
+   "kind": "news",
+   "title": "PRESS RELEASE: EPIC acquires Signaling System Seven (SS7) security assessment report after two-year FOIA battle",
+   "url": "https://epic.org/press-release-epic-acquires-signaling-system-seven-ss7-security-assessment-report-after-two-year-foia-battle-2/",
+   "source": "EPIC",
+   "date": "2026-11-19",
+   "logo": "assets/news/epic.svg"
+  },
+  {
+   "kind": "news",
+   "title": "CISA Report Obtained by EPIC Confirms Critical Vulnerabilities in U.S. Telecommunication Networks",
+   "url": "https://epic.org/cisa-report-obtained-by-epic-confirms-critical-vulnerabilities-in-u-s-telecommunication-networks/",
+   "source": "EPIC",
+   "date": "2026-11-19",
+   "logo": "assets/news/epic.svg"
+  },
+  {
+   "kind": "news",
+   "title": "2026-2028 FOIA Advisory Committee Members Appointed",
+   "url": "https://foia.blogs.archives.gov/2026/11/16/2026-2028-foia-advisory-committee-members-appointed/",
+   "source": "NARA FOIA Ombudsman (OGIS)",
+   "date": "2026-11-16",
+   "logo": "assets/news/ogis.png"
+  },
+  {
+   "kind": "news",
+   "title": "How to file a FOIA administrative appeal - and why it’s worth the trouble to do so",
+   "url": "https://www.rcfp.org/how-to-file-foia-admin-appeal/",
+   "source": "Reporters Committee for Freedom of the Press",
+   "date": "2026-11-09",
+   "logo": "assets/news/rcfp.png"
+  },
+  {
+   "kind": "news",
+   "title": "Postal Service Surveilled Protest Activities Online With Little Rules, Oversight",
+   "url": "https://www.eff.org/deeplinks/2026/11/postal-service-surveilled-protest-activities-online-little-rules-oversight",
+   "source": "Electronic Frontier Foundation",
+   "date": "2026-11-03",
+   "logo": "assets/news/eff.png"
+  },
+  {
+   "kind": "news",
+   "title": "OGIS to Convene Virtual Forum on Veterans Records",
+   "url": "https://foia.blogs.archives.gov/2026/10/20/ogis-to-convene-virtual-forum-on-veterans-records/",
+   "source": "NARA FOIA Ombudsman (OGIS)",
+   "date": "2026-10-20",
+   "logo": "assets/news/ogis.png"
+  },
+  {
+   "kind": "news",
+   "title": "For America.gov, the front door is only as good as the back office",
+   "url": "https://fedscoop.com/america-gov-front-door-foia-nara/",
+   "source": "FedScoop",
+   "date": "2026-10-12",
+   "logo": "assets/news/fedscoop.png"
+  },
+  {
+   "kind": "news",
+   "title": "Chief FOIA Officers Council Meets October 22",
+   "url": "https://foia.blogs.archives.gov/2026/10/06/chief-foia-officers-council-meets-october-22/",
+   "source": "NARA FOIA Ombudsman (OGIS)",
+   "date": "2026-10-06",
+   "logo": "assets/news/ogis.png"
+  },
+  {
+   "kind": "news",
+   "title": "Cheers to 30-years of e-FOIA!",
+   "url": "https://foia.blogs.archives.gov/2026/10/01/cheers-to-30-years-of-e-foia/",
+   "source": "NARA FOIA Ombudsman (OGIS)",
+   "date": "2026-10-01",
+   "logo": "assets/news/ogis.png"
+  },
+  {
+   "kind": "news",
+   "title": "OGIS Publishes Annual RMSA Report",
+   "url": "https://foia.blogs.archives.gov/2026/09/23/ogis-publishes-annual-rmsa-report-2/",
+   "source": "NARA FOIA Ombudsman (OGIS)",
+   "date": "2026-09-23",
+   "logo": "assets/news/ogis.png"
+  },
+  {
+   "kind": "news",
+   "title": "OGIS Publishes Assessment on Agency FOIA Websites",
+   "url": "https://foia.blogs.archives.gov/2026/09/18/ogis-publishes-assessment-on-agency-foia-websites/",
+   "source": "NARA FOIA Ombudsman (OGIS)",
+   "date": "2026-09-18",
+   "logo": "assets/news/ogis.png"
+  },
+  {
+   "kind": "news",
+   "title": "How transparent is New Hampshire?",
+   "url": "https://www.muckrock.com/news/archives/2026/sep/18/how-transparent-is-new-hampshire/",
+   "source": "MuckRock",
+   "date": "2026-09-18",
+   "logo": "assets/news/muckrock.svg"
+  },
+  {
+   "kind": "news",
+   "title": "Knight Election Hub alumni helping newsrooms cover the midterms",
+   "url": "https://www.muckrock.com/news/archives/2026/sep/17/knight-election-hub-alumni-helping-newsrooms-cover-the-midterms/",
+   "source": "MuckRock",
+   "date": "2026-09-17",
+   "logo": "assets/news/muckrock.svg"
+  },
+  {
+   "kind": "news",
+   "title": "Nominations Re-Opened for 2026-2028 FOIA Advisory Committee",
+   "url": "https://foia.blogs.archives.gov/2026/09/15/nominations-re-opened-for-2026-2028-foia-advisory-committee/",
+   "source": "NARA FOIA Ombudsman (OGIS)",
+   "date": "2026-09-15",
+   "logo": "assets/news/ogis.png"
+  },
+  {
+   "kind": "news",
+   "title": "“Still Interested” Letters Should Give 30 Working Days for Response",
+   "url": "https://foia.blogs.archives.gov/2026/08/27/still-interested-letters-must-give-30-working-days-for-response/",
+   "source": "NARA FOIA Ombudsman (OGIS)",
+   "date": "2026-08-27",
+   "logo": "assets/news/ogis.png"
+  },
+  {
+   "kind": "news",
+   "title": "Judge throws out DOE’s blanket ‘still interested’ FOIA policy",
+   "url": "https://federalnewsnetwork.com/litigation/2026/08/judge-throws-out-does-blanket-still-interested-foia-policy/",
+   "source": "Federal News Network",
+   "date": "2026-08-05",
+   "logo": "assets/news/fnn.png"
+  }
+ ]
+}

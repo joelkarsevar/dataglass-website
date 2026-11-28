@@ -21,7 +21,7 @@ Repo: `joelkarsevar/dataglass-website` (GitHub Pages, custom domain via `CNAME`)
 
 1. Commit the changes and push to `main`. GitHub Pages republishes in about a minute.
 2. If the live site looks old or unstyled, hard refresh (Ctrl/Cmd+Shift+R) or test in an incognito window. Browsers cache CSS/JS/JSON aggressively.
-3. Cache-busting: every page loads `assets/explore.js?v=2026-11-27a`, `agency.html` loads `assets/agency.js?v=2026-11-27a`, and each page loads its own `assets/pages/<page>.js?v=2026-11-27a`. Every page loads `site.css?v=2026-11-27e`, and every explorer page loads `assets/explore.css?v=2026-11-27c`. When you change any of these files, bump the `?v=` value in every page that loads it, so visitors never pair new HTML with an old cached script (that mismatch left Overview stuck on "Loading..." on Oct 12, 2026). Other stylesheets do not have the tag yet; add it when touching them.
+3. Cache-busting: every page loads `assets/explore.js?v=2026-11-27a`, `agency.html` loads `assets/agency.js?v=2026-11-27a`, and each page loads its own `assets/pages/<page>.js?v=2026-11-27a`. Every page loads `site.css?v=2026-11-28a` (index.html also loads `assets/pages/news.js?v=2026-11-28a`), and every explorer page loads `assets/explore.css?v=2026-11-27c`. When you change any of these files, bump the `?v=` value in every page that loads it, so visitors never pair new HTML with an old cached script (that mismatch left Overview stuck on "Loading..." on Oct 12, 2026). Other stylesheets do not have the tag yet; add it when touching them.
 
 Rules:
 - `index.html` must sit at the repo root, not in a subfolder. (This broke the site once: files ended up in an `index/` folder and the root showed the Jekyll README.)
@@ -56,6 +56,9 @@ Rules:
     agency.js             Agency profile logic
     pages/                One script per page (index.js, overview.js, trends.js, rankings.js, compare.js,
                           exemptions.js, components.js, methodology.js). Pages have NO inline <script>.
+                          news.js: homepage "FOIA in the News" carousel.
+    news/                 Self-hosted source logos for the news cards (ogis, fnn, fedscoop, muckrock, rcfp,
+                          fpf, eff, epic). Downloaded once from each site; never hotlink.
     vendor/
       lottie-player-2.0.12.js   Self-hosted Lottie player (sha384-i8zT4p4C0XG4mPhfz0zuffZpppP8NjlttNsP6srEdEBatwZkcYUBoQtAW7sfKEp2)
   data/
@@ -66,10 +69,17 @@ Rules:
     awards.json           Award winners per category per year (tie aware)
     leaderboards.json     Per-year ratio leaderboards
     components.json       Latest year only: 117 parent agencies and 312 components
+    news.json             "FOIA in the News" items. Generated daily by scripts/fetch_news.py; do not hand-edit
+    news_pinned.json      Hand-edited: featured items and posts on X (format in fetch_news.py docstring)
+    news_blocklist.json   Hand-edited: sources, URLs or title words to exclude
+    foia_bills.json       Generated: FOIA bills tracked from Congress.gov (needs CONGRESS_API_KEY)
+  .github/workflows/
+    news.yml              Daily 11:17 UTC: runs fetch_news.py, commits data/news.json and foia_bills.json if changed
   scripts/                Data pipelines and generators, see section 6
     og-image.html         Design source for og-image.png
     make_og_image.py      Renders og-image.html to og-image.png at 2x, 2400x1260 (needs Playwright; uses installed Edge)
     build_logo.py         Builds dataglass-logo-white.svg and -navy.svg (needs fonttools, uharfbuzz and the Inter TTFs)
+    fetch_news.py         Builds data/news.json from news feeds, Congress.gov bills and pinned items (standard library only)
 ```
 
 Which stylesheet does a page use?
@@ -259,13 +269,16 @@ Not yet previewed:
 Done Nov 27, 2026: new wordmark (section 5, "Logo"). Joel rejected redrawn, less transparent bars and fewer grid lines; keep the original bars.
 Still open, propose before doing: a compact mark for a LinkedIn avatar; one-color (no transparency) versions for print; regenerating the unused PNG logo files with the new wordmark.
 
-### D. FOIA in the News (new homepage section)
-Planned approach (confirm with Joel before building):
-- A scheduled GitHub Action (daily) runs `scripts/fetch_news.py`, reads RSS/Atom feeds from a curated source list, keeps FOIA-relevant items, dedupes, and writes `data/news.json` (headline, source, date, URL only; no article text). It commits only when the file changes.
-- The homepage shows the latest six items, rendered with `textContent` (section 9).
-- Support a manual `data/news_pinned.json` for featured items and a block list for sources or URLs.
-- Candidate sources (verify each feed works): Freedom of the Press Foundation FOIA Feed, DOJ Office of Information Policy, Reporters Committee for Freedom of the Press, FOIA Advisor, MuckRock.
-- Use only Python standard library or a pinned dependency, and handle a failed feed without failing the whole run.
+### D. FOIA in the News (built Nov 28, 2026)
+How it works:
+- Homepage carousel between the Power BI callout and Resources: 10 items, 4 visible on desktop (3 laptop, 2 tablet, 1 phone), max 3 per source, pinned first. Eased arrow glide, gentle scroll snapping, mouse drag with momentum, edge fades, small bounce at the ends, staggered entrance; all motion off under `prefers-reduced-motion`. Hides itself if data/news.json fails to load.
+- Card design approved by Joel (v3): navy banner with glass grid and the source logo in a white badge, uniform white date pill, "Featured" / "Bill" / "Post on X" tag, source name, bold title, footer with publisher domain and Read. No per-source color stripes or dots (Joel found them clunky).
+- Sources (scripts/fetch_news.py SOURCES): NARA OGIS blog, Federal News Network and FedScoop FOIA tags, National Security Archive (all items); MuckRock (broad FOIA keywords); RCFP, Freedom of the Press Foundation, EFF, EPIC (strict: FOIA terms in title or summary opening; EPIC "Outlet: headline" round-ups skipped). Items older than 120 days dropped.
+- Tested and rejected sources: Google News (feed terms are for personal, non-commercial use; Joel chose to leave it out), FOIA Advisor and DOJ OIP (no feed), Open The Government, POGO, American Oversight (feed broken or empty), NFOIC, the FOIA Project (inactive), Nextgov, GovExec, GAO, Knight Institute (no FOIA items). Judicial Watch works but is politically aligned; left out pending Joel's call.
+- Congress: FOIA bills from the official Congress.gov API (title matches FOIA / freedom of information / open government), tracked in data/foia_bills.json, shown while their latest action is recent. Needs the free api.data.gov key as GitHub secret `CONGRESS_API_KEY`; without it the step is skipped. Member press releases are not monitored automatically (no feeds on senate.gov member sites); pin them by hand.
+- Posts on X: cannot be monitored automatically without X's paid API. Pin a specific post link (`x.com/<handle>/status/<id>`) in data/news_pinned.json and the script fills in text, author and date from X's public oEmbed service. A profile link does not work.
+- Not built (Joel chose option 1 only): a watchlist scraper for key offices' news pages (Grassley, Cornyn, Senate Judiciary, House Oversight).
+Setup Joel must do in GitHub: Settings > Actions > General > Workflow permissions > Read and write permissions; and add the `CONGRESS_API_KEY` secret.
 
 ### E. FOIA Data Explorer
 Joel will provide input later. Meanwhile, the known bugs below still apply.
@@ -281,6 +294,7 @@ Agency profile links: `data/agency_detail.json` is keyed by short slugs (`va`, `
 
 ### Known console noise (not bugs)
 - powerbi-reports.html: "Permissions policy violation: unload is not allowed" (four times) comes from Microsoft's embedded Power BI code.
+- index.html: "Permissions policy violation: compute-pressure is not allowed" comes from the embedded YouTube player once it loads (lazy, on scroll).
 
 ### Unverified or pending
 - Overview page was reported "not loading correctly" once and could not be reproduced. Check it in a real browser.
@@ -304,6 +318,12 @@ Agency profile links: `data/agency_detail.json` is keyed by short slugs (`va`, `
 ---
 
 ## 13. Change log
+
+### Nov 28, 2026: FOIA in the News (work queue D)
+- New homepage section `#news` (index.html), styles in site.css ("FOIA in the News" block), script `assets/pages/news.js`. Content inserted with createElement/textContent only; https links only; logos only from assets/news/.
+- `scripts/fetch_news.py` (standard library), `.github/workflows/news.yml` (daily, actions/checkout pinned to the v4.2.2 commit SHA), `data/news.json`, `data/news_pinned.json` (Grassley FOIA Clarification Act release, featured through Dec 31, 2026), `data/news_blocklist.json`, source logos in `assets/news/`.
+- Security policy unchanged: everything loads from the site itself.
+- Tested at 1366, 1100 and 375px: 10 cards, all logos load, no overflow, no policy violations.
 
 ### Nov 27, 2026: logo update (work queue C)
 - New `dataglass-logo-white.svg` and `dataglass-logo-navy.svg` from `scripts/build_logo.py`: original glass bars, wordmark in Inter Bold/Light as outlines, larger and aligned to the bars, viewBox trimmed to the artwork.

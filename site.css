@@ -891,6 +891,130 @@ html, body {
         }
 
         /* Links Section */
+        /* ============================================
+           FOIA in the News (homepage carousel; script: assets/pages/news.js)
+           Plain white section between the Power BI callout and Resources.
+        ============================================ */
+        .news-section { background: #FFFFFF; padding: 64px 0 56px; }
+        .news-section[hidden] { display: none; }
+        .news-section .section-title { margin-bottom: 1.75rem; }
+
+        .news-toolbar { max-width: 1200px; margin: 0 auto 14px; display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
+        .news-sources { display: flex; align-items: center; gap: 10px; margin-right: auto; font-size: 0.875rem; color: #4A5568; }
+        .news-sources-stack { display: flex; }
+        .news-sources-stack span {
+            width: 28px; height: 28px; border-radius: 50%; background: #fff; border: 2px solid #fff;
+            box-shadow: 0 0 0 1px #E2E8F0; display: flex; align-items: center; justify-content: center; margin-left: -7px;
+        }
+        .news-sources-stack span:first-child { margin-left: 0; }
+        .news-sources-stack img, .news-sources-stack svg { width: 16px; height: 16px; object-fit: contain; }
+        .news-progress { width: 120px; height: 3px; border-radius: 3px; background: #E2E8F0; position: relative; overflow: hidden; }
+        .news-progress i { position: absolute; top: 0; bottom: 0; left: 0; border-radius: 3px; background: #1B365D; }
+        .news-count { font-size: 0.875rem; color: #4A5568; min-width: 64px; text-align: right; font-variant-numeric: tabular-nums; }
+        .news-arrow {
+            width: 40px; height: 40px; border-radius: 50%; border: 1px solid #D5DCE5; background: #fff; color: #1B365D;
+            cursor: pointer; display: inline-flex; align-items: center; justify-content: center;
+            transition: background .2s ease, color .2s ease, border-color .2s ease, opacity .2s ease;
+        }
+        .news-arrow svg { width: 18px; height: 18px; }
+        .news-arrow:hover:not(:disabled), .news-arrow:focus-visible { background: #1B365D; border-color: #1B365D; color: #fff; }
+        .news-arrow:disabled { opacity: .35; cursor: default; }
+
+        .news-viewport { position: relative; max-width: 1200px; margin: 0 auto; }
+        /* Soft white fades on the edges that still have more cards. */
+        .news-viewport::before, .news-viewport::after {
+            content: ''; position: absolute; top: 0; bottom: 14px; width: 48px; z-index: 2; pointer-events: none;
+            opacity: 0; transition: opacity .35s ease;
+        }
+        .news-viewport::before { left: 0; background: linear-gradient(90deg, #fff 5%, rgba(255,255,255,0)); }
+        .news-viewport::after { right: 0; background: linear-gradient(270deg, #fff 5%, rgba(255,255,255,0)); }
+        .news-viewport.more-left::before, .news-viewport.more-right::after { opacity: 1; }
+
+        .news-track {
+            --gap: 20px; --per: 4;
+            display: grid; grid-auto-flow: column; gap: var(--gap);
+            grid-auto-columns: calc((100% - (var(--per) - 1) * var(--gap)) / var(--per));
+            overflow-x: auto; overscroll-behavior-x: contain;
+            scroll-snap-type: x proximity; /* settles on a card without yanking trackpad or touch scrolling */
+            padding: 6px 2px 18px; scrollbar-width: none; list-style: none; margin: 0;
+        }
+        .news-track::-webkit-scrollbar { display: none; }
+        .news-track.dragging { cursor: grabbing; scroll-snap-type: none; user-select: none; }
+        .news-track.animating { scroll-snap-type: none; }
+        .news-track:focus-visible { outline: 2px solid #5B8AC4; outline-offset: 4px; border-radius: 12px; }
+        .news-track > li { scroll-snap-align: start; display: flex; }
+        @media (hover: hover) and (pointer: fine) { .news-track { cursor: grab; } }
+        @media (max-width: 1100px) { .news-track { --per: 3; } }
+        @media (max-width: 800px)  { .news-track { --per: 2; } }
+        @media (max-width: 540px)  { .news-track { grid-auto-columns: 84%; --gap: 14px; } .news-progress { display: none; } }
+
+        @keyframes newsBounceEnd { 0% { transform: translateX(0); } 40% { transform: translateX(-10px); } 70% { transform: translateX(3px); } 100% { transform: translateX(0); } }
+        @keyframes newsBounceStart { 0% { transform: translateX(0); } 40% { transform: translateX(10px); } 70% { transform: translateX(-3px); } 100% { transform: translateX(0); } }
+        .news-track.bounce-end { animation: newsBounceEnd .6s cubic-bezier(.25, .8, .35, 1); }
+        .news-track.bounce-start { animation: newsBounceStart .6s cubic-bezier(.25, .8, .35, 1); }
+
+        .nc {
+            flex: 1; display: flex; flex-direction: column; text-decoration: none; color: inherit;
+            background: #fff; border: 1px solid #E6EBF1; border-radius: 12px; overflow: hidden;
+            box-shadow: 0 1px 2px rgba(27,54,93,.05);
+            transition: transform .3s ease, box-shadow .3s ease, border-color .3s ease;
+            -webkit-user-drag: none;
+        }
+        .nc:hover, .nc:focus-visible { transform: translateY(-3px); box-shadow: 0 10px 24px rgba(27,54,93,.10); border-color: #D5DCE5; }
+        .nc:focus-visible { outline: 2px solid #5B8AC4; outline-offset: 2px; }
+        .nc img { -webkit-user-drag: none; }
+        .nc-thumb { position: relative; aspect-ratio: 16 / 7; overflow: hidden; background: linear-gradient(135deg, #1B365D 0%, #2A4A7A 100%); }
+        .nc-thumb::before {
+            content: ''; position: absolute; inset: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20"><path d="M20 .5H.5V20" fill="none" stroke="white" stroke-opacity="0.08"/></svg>') left top / 20px 20px repeat;
+        }
+        /* Glass sheen that sweeps across the banner on hover. */
+        .nc-thumb::after {
+            content: ''; position: absolute; top: 0; bottom: 0; left: -60%; width: 45%;
+            background: linear-gradient(115deg, transparent 0%, rgba(255,255,255,.14) 45%, transparent 100%);
+            transform: skewX(-20deg); transition: left .8s ease;
+        }
+        .nc:hover .nc-thumb::after, .nc:focus-visible .nc-thumb::after { left: 130%; }
+        .nc-badge {
+            position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%);
+            width: 56px; height: 56px; border-radius: 50%; background: #fff; z-index: 1;
+            display: flex; align-items: center; justify-content: center;
+            box-shadow: 0 4px 14px rgba(0,0,0,.22); transition: transform .35s ease;
+        }
+        .nc:hover .nc-badge { transform: translate(-50%, -50%) scale(1.05); }
+        .nc-badge img, .nc-badge svg { width: 32px; height: 32px; object-fit: contain; }
+        /* Uniform banner labels: date on the left, Featured / Bill / Post on X on the right. */
+        .nc-pill {
+            position: absolute; top: 10px; z-index: 1; font-size: .75rem; font-weight: 600; line-height: 1;
+            color: #1B365D; background: rgba(255,255,255,.92); border-radius: 999px; padding: 5px 10px;
+            box-shadow: 0 1px 3px rgba(0,0,0,.12);
+        }
+        .nc-pill.date { left: 10px; }
+        .nc-pill.tag { right: 10px; background: rgba(255,255,255,.16); color: #fff; box-shadow: inset 0 0 0 1px rgba(255,255,255,.35); }
+        .nc-body { flex: 1; display: flex; flex-direction: column; padding: 14px 16px; }
+        .nc-source { font-size: .8125rem; font-weight: 600; color: #4A6283; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+        .nc-title {
+            margin: 6px 0 14px; font-size: 1.0625rem; font-weight: 600; line-height: 1.4; color: #1B365D;
+            display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden;
+        }
+        .nc.post .nc-title { font-weight: 500; font-size: 1rem; -webkit-line-clamp: 4; }
+        .nc-action { margin: -6px 0 14px; font-size: .8125rem; color: #4A5568; line-height: 1.45;
+            display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+        .nc-foot { margin-top: auto; padding-top: 11px; border-top: 1px solid #EDF2F7; display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: .8125rem; }
+        .nc-host { color: #718096; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+        .nc-read { color: #1B365D; font-weight: 600; display: inline-flex; align-items: center; gap: 4px; flex-shrink: 0; }
+        .nc-read svg { width: 14px; height: 14px; transition: transform .25s ease; }
+        .nc:hover .nc-read svg { transform: translate(2px, -2px); }
+        /* Cards fade up one after another when the section scrolls into view. */
+        .news-track.reveal > li { opacity: 0; transform: translateY(12px); }
+        .news-track.reveal.in > li { opacity: 1; transform: none; transition: opacity .6s ease, transform .6s cubic-bezier(.2, .7, .3, 1); transition-delay: calc(var(--i, 0) * 70ms); }
+        .news-credit { max-width: 1200px; margin: 8px auto 0; text-align: center; font-size: 0.75rem; color: #718096; }
+        @media (prefers-reduced-motion: reduce) {
+            .news-track.bounce-end, .news-track.bounce-start { animation: none; }
+            .news-track.reveal > li { opacity: 1; transform: none; }
+            .nc, .nc-badge, .nc-thumb::after, .nc-read svg { transition: none; }
+        }
+
         /* Resources and Services carry the same 40px site grid in faint navy,
            layered over their background. FOIA Data Explorer, NexGen and
            Experience are plain on purpose, as visual breaks between sections. */

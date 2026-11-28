@@ -1,0 +1,51 @@
+# Daily update of the homepage "FOIA in the News" carousel.
+# Runs scripts/fetch_news.py (Python standard library only) and commits data/news.json and
+# data/foia_bills.json only when they changed. Can also be started by hand from the Actions tab.
+#
+# Setup (once): Settings > Actions > General > Workflow permissions > "Read and write permissions".
+# Optional secret for FOIA bills: Settings > Secrets and variables > Actions > New repository secret,
+# name CONGRESS_API_KEY, value = the free key from https://api.data.gov/signup
+name: Update FOIA news
+
+on:
+  schedule:
+    - cron: "17 11 * * *"   # every day at 11:17 UTC (6:17 am Eastern, 7:17 am in summer)
+  workflow_dispatch:
+
+permissions:
+  contents: write   # commit the updated data files
+  pages: write      # ask GitHub Pages to republish after a change
+
+concurrency:
+  group: foia-news
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Check out the site
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+
+      - name: Collect FOIA news
+        env:
+          CONGRESS_API_KEY: ${{ secrets.CONGRESS_API_KEY }}
+        run: python3 scripts/fetch_news.py
+
+      - name: Commit and publish if anything changed
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/news.json
+          [ -f data/foia_bills.json ] && git add data/foia_bills.json
+          if git diff --cached --quiet; then
+            echo "No changes to commit."
+            exit 0
+          fi
+          git commit -m "Update FOIA news"
+          git push
+          gh api --method POST "repos/${{ github.repository }}/pages/builds" \
+            || echo "Pages build request not accepted; GitHub Pages normally republishes on its own after a push."

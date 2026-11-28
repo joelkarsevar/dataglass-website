@@ -20,7 +20,7 @@
     <link rel="icon" type="image/svg+xml" href="dataglass-favicon.svg">
     <!-- Lottie Player Library for Animated Icons -->
     <script src="assets/vendor/lottie-player-2.0.12.js"></script>
-    <link rel="stylesheet" href="site.css?v=2026-11-27e">
+    <link rel="stylesheet" href="site.css?v=2026-11-28a">
     <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.5.1/chart.umd.min.js" integrity="sha512-WoViKhKD4qI2WruSZqv9+kvM4WfFhUMQCLN4QlDTt5aU56fLQy2gYoxWIqlEnXqJy/+Ac5q/hk1oWfqnMDhwMA==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
 </head>
 <body>
@@ -134,6 +134,29 @@
                 </div>
             </div>
         </section>
+
+        <!-- FOIA in the News: carousel filled from data/news.json by assets/pages/news.js
+             (data updated daily by .github/workflows/news.yml running scripts/fetch_news.py) -->
+        <section id="news" class="news-section" aria-labelledby="news-heading">
+            <div class="container">
+                <div class="section-title">
+                    <h2 id="news-heading">FOIA in the News</h2>
+                    <p>Recent developments from FOIA watchdogs, journalists, Congress and the federal FOIA ombudsman</p>
+                </div>
+                <div class="news-toolbar">
+                    <div class="news-sources"><div class="news-sources-stack" id="news-stack"></div><span id="news-sources-label"></span></div>
+                    <div class="news-progress" aria-hidden="true"><i id="news-progress"></i></div>
+                    <span class="news-count" id="news-count" aria-live="polite"></span>
+                    <button type="button" class="news-arrow" id="news-prev" aria-label="Previous stories"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></button>
+                    <button type="button" class="news-arrow" id="news-next" aria-label="Next stories"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg></button>
+                </div>
+                <div class="news-viewport" id="news-viewport">
+                    <ul class="news-track reveal" id="news-track" tabindex="0" aria-label="FOIA news headlines. Scroll sideways for more."></ul>
+                </div>
+                <p class="news-credit" id="news-credit"></p>
+            </div>
+        </section>
+        <script src="assets/pages/news.js?v=2026-11-28a"></script>
 
         <!-- Links / Resources Section -->
         <section id="links" class="links-section">
