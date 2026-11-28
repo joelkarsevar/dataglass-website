@@ -21,7 +21,7 @@ Repo: `joelkarsevar/dataglass-website` (GitHub Pages, custom domain via `CNAME`)
 
 1. Commit the changes and push to `main`. GitHub Pages republishes in about a minute.
 2. If the live site looks old or unstyled, hard refresh (Ctrl/Cmd+Shift+R) or test in an incognito window. Browsers cache CSS/JS/JSON aggressively.
-3. Cache-busting: `overview.html` loads `assets/explore.css?v=2026-10-12b` and `assets/explore.js?v=2026-10-12b`. When you change either asset, bump the `?v=` value in every page that loads it, so visitors never pair new HTML with an old cached script (that mismatch left Overview stuck on "Loading..." on Oct 12, 2026). Other explorer pages do not have the tag yet; add it when touching them.
+3. Cache-busting: every page loads `assets/explore.js?v=2026-11-27a`, `agency.html` loads `assets/agency.js?v=2026-11-27a`, and each page loads its own `assets/pages/<page>.js?v=2026-11-27a`. `overview.html` also loads `assets/explore.css?v=2026-10-12b`. When you change any of these files, bump the `?v=` value in every page that loads it, so visitors never pair new HTML with an old cached script (that mismatch left Overview stuck on "Loading..." on Oct 12, 2026). Other stylesheets do not have the tag yet; add it when touching them.
 
 Rules:
 - `index.html` must sit at the repo root, not in a subfolder. (This broke the site once: files ended up in an `index/` folder and the root showed the Jekyll README.)
@@ -52,6 +52,10 @@ Rules:
     explore.js            Shared `Explorer` global (loaders, formatters, colors, tab bar, search)
     agency.css            Styles used ONLY by agency.html
     agency.js             Agency profile logic
+    pages/                One script per page (index.js, overview.js, trends.js, rankings.js, compare.js,
+                          exemptions.js, components.js, methodology.js). Pages have NO inline <script>.
+    vendor/
+      lottie-player-2.0.12.js   Self-hosted Lottie player (sha384-i8zT4p4C0XG4mPhfz0zuffZpppP8NjlttNsP6srEdEBatwZkcYUBoQtAW7sfKEp2)
   data/
     govtwide_trends.json  13 years of government-wide totals
     agency_scores.json    One row per agency-year with every score component (~1,479 rows)
@@ -68,9 +72,9 @@ Which stylesheet does a page use?
 - Explorer pages (overview, trends, rankings, compare, exemptions, components, methodology): `site.css` (for the nav) plus `assets/explore.css`, and `assets/explore.js` loaded in `<head>`.
 - `agency.html`: all of the above plus `assets/agency.css` and `assets/agency.js`.
 
-Third-party scripts on the homepage:
-- Lottie player, pinned: `https://unpkg.com/@lottiefiles/lottie-player@2.0.12/dist/lottie-player.js`. Never use `@latest`.
-- Chart.js 4.5.1 from cdnjs. No `integrity` attribute yet (see work queue).
+Third-party scripts:
+- Lottie player 2.0.12, self-hosted at `assets/vendor/lottie-player-2.0.12.js` (homepage only). To upgrade, download the new exact version into `assets/vendor/` and update the `<script>` tag.
+- Chart.js 4.5.1 from cdnjs on every page that draws charts (all except powerbi-reports), with `integrity="sha512-WoViKhKD4qI2WruSZqv9+kvM4WfFhUMQCLN4QlDTt5aU56fLQy2gYoxWIqlEnXqJy/+Ac5q/hk1oWfqnMDhwMA=="`, `crossorigin="anonymous"` and `referrerpolicy="no-referrer"`. If Chart.js is ever upgraded, the hash must change on all 9 pages or every chart breaks.
 
 ---
 
@@ -194,7 +198,7 @@ Going forward:
 - Do not size canvases with `getBoundingClientRect` inside 3D-transformed (flipped) cards.
 - Grid columns that hold text use `minmax(0, 1fr)`, not `1fr`, or long labels push the page wider than a phone screen.
 - Anything used on more than one page belongs in `assets/explore.css`, not `agency.css`.
-- `explore.js` must load in `<head>` before any inline page script, or you get `Explorer is not defined`.
+- `explore.js` must load before the page's own `assets/pages/<page>.js`, or you get `Explorer is not defined`. Page scripts sit in the body right after the HTML they fill in, so they run in the same place the old inline scripts did.
 - Disposition totals: always sum the categories (section 4).
 - Tooltips should show full agency names; axis labels can use acronyms.
 
@@ -203,7 +207,9 @@ Going forward:
 ## 9. Security rules
 
 - Pin every third-party script to an exact version. Add an `integrity` (SRI) hash plus `crossorigin="anonymous"` where the CDN publishes one. Never use `@latest`.
-- Any text that comes from outside the repo (news headlines, feed titles, anything not in `data/`) must be inserted with `textContent` or `createElement`, never `innerHTML`. Only build links whose URL starts with `https://`.
+- Any text that comes from outside the repo (news headlines, feed titles, URL parameters, anything not in `data/`) must be inserted with `textContent` or `createElement`, never `innerHTML`. Only build links whose URL starts with `https://`.
+- Data values (agency, component and exemption names, abbreviations, slugs) placed inside an HTML string go through `Explorer.esc()`. Slugs inside a link use `encodeURIComponent()`.
+- Content Security Policy: every page has the same `<meta http-equiv="Content-Security-Policy">` tag right after the viewport meta. It allows scripts only from the site and cdnjs, frames only from youtube-nocookie.com and app.powerbi.com, and form posts only to the site and formsubmit.co. Consequences: no inline `<script>` blocks, no `onclick=` style attributes, no new CDN, image host, font host or embed without adding it to the policy on every page. Inline `style=""` is still allowed. A meta-tag policy cannot block other sites from framing the pages (clickjacking); GitHub Pages cannot send the header that would.
 - Links with `target="_blank"` carry `rel="noopener noreferrer"`.
 - Load images and files from the repo with relative paths, not from raw.githubusercontent.com.
 - The contact form posts to formsubmit.co. It has a hidden `_honey` spam trap and redirects to https://www.data-glass.com/. Keep both.
@@ -217,12 +223,8 @@ Going forward:
 Plan each item and get approval before coding (section 0).
 
 ### A. Security (remaining)
-1. Chart.js `<script>`: add the cdnjs SRI hash for `Chart.js/4.5.1/chart.umd.min.js` with `crossorigin="anonymous"` and `referrerpolicy="no-referrer"`. Verify the hash by downloading the file and computing it (`openssl dgst -sha512 -binary chart.umd.min.js | openssl base64 -A`); a wrong hash breaks every chart. Apply on every page that loads Chart.js.
-2. Pin and add SRI on any other CDN script on any page. Consider self-hosting the Lottie player in `assets/vendor/`.
-3. Audit `site.js`, `assets/explore.js`, `assets/agency.js` and the inline scripts on every page for `innerHTML` with untrusted data, `eval`, and URL parameters (for example `agency.html?a=`) written into the page without escaping.
-4. Content Security Policy via `<meta http-equiv="Content-Security-Policy">` on every page. Inventory everything each page loads first (cdnjs, unpkg, YouTube, Power BI, formsubmit.co, images). Move inline scripts into `.js` files so `script-src` does not need `'unsafe-inline'`. Test every page after adding it.
-5. Contact form: Joel will supply a FormSubmit random-string alias to replace the plain email address in the form `action`.
-6. Apply the section 9 link and image rules to every page, not just `index.html`.
+Items 1 to 4 and 6 were done on Nov 27, 2026 (see change log).
+5. Contact form: Joel will supply a FormSubmit random-string alias to replace the plain email address in the form `action`. Note that `_captcha=false` turns off FormSubmit's own spam check, so `_honey` is the only filter.
 7. Official seals (VA, Army, DOJ, NARA) on a commercial site: these agencies have usage rules meant to prevent implied endorsement. Discuss alternatives with Joel (text labels or neutral images); not a code change until he decides.
 
 ### B. Light visual refresh (homepage first)
@@ -260,11 +262,12 @@ Joel will provide input later. Meanwhile, the known bugs below still apply.
 ## 11. Known issues
 
 ### Confirmed bugs
-1. **Agency profile links break from several pages.** `data/agency_detail.json` is keyed by a short slug based on the abbreviation (`va`, `doj`, `dod`, `treasury`). Some pages build the link from the full agency name with `Explorer.slugify(fullName)` (for example `department-of-veterans-affairs`), which is not a key, so those links land on "No data found".
-   - Still broken: `rankings.html` line ~164 (award winners) and ~188 (rankings table); `exemptions.html` line ~167.
-   - Fixed: `overview.html` top volume list (uses `Explorer.loadSlugMap()`).
-   - Fix: wrap the page loader in `Promise.all([..., Explorer.loadSlugMap()])` and link with `slugs[r.agency] || slugs[r.abbrev]`; render plain text when there is no slug (Office of Personnel Management has scores but no profile).
-2. **Escaped em dashes remain in `assets/agency.js`** (about 12 uses of `\u2014`, lines 63, 75, 92, 109-111, 196, 209, 224, 254, 255, 272 and nearby). Replace with a hyphen or "n/a".
+1. **Compare page is 227px wider than a phone screen** (375px). The agency picker row (260px `<select>` plus the Add button) does not wrap. Present before Nov 27, 2026; not yet fixed.
+
+Agency profile links: `data/agency_detail.json` is keyed by short slugs (`va`, `doj`). Never build a profile link with `Explorer.slugify(fullName)`; use `Explorer.loadSlugMap()` and `slugs[r.agency] || slugs[r.abbrev]`, and render plain text when there is no slug (Office of Personnel Management has scores but no profile). All existing links were fixed and checked on Nov 27, 2026.
+
+### Known console noise (not bugs)
+- powerbi-reports.html: "Permissions policy violation: unload is not allowed" (four times) comes from Microsoft's embedded Power BI code.
 
 ### Unverified or pending
 - Overview page was reported "not loading correctly" once and could not be reproduced. Check it in a real browser.
@@ -288,6 +291,17 @@ Joel will provide input later. Meanwhile, the known bugs below still apply.
 ---
 
 ## 13. Change log
+
+### Nov 27, 2026: security pass, all pages (work queue A1-A4, A6)
+- Script injection fixed: `agency.html?a=<anything>` used to write the URL value into the page with `innerHTML`, so a crafted link could run code on data-glass.com. The "No data found" message now uses `textContent`; `?a=constructor` and similar no longer break the page.
+- New `Explorer.esc()` in `explore.js`; every data value placed into HTML strings on rankings, exemptions, components, compare, trends, overview, agency.js and the search box now goes through it.
+- Inline scripts moved, unchanged apart from the fixes listed here, into `assets/pages/<page>.js`. Content-Security-Policy meta tag added to all 10 pages (section 9).
+- Chart.js 4.5.1 now carries a verified SRI hash on all 9 pages that load it.
+- Lottie player self-hosted in `assets/vendor/` (was unpkg). Removed an unused `@latest` Lottie tag from powerbi-reports.html.
+- Profile links fixed on rankings (award winners, rankings table) and exemptions; tested 504 links on Rankings, Exemptions, Overview and Components, all valid.
+- agency.js: removed the "slug: va" debug text from the profile subtitle; replaced all 12 escaped em dashes (missing values now show "-", headings use a comma).
+- `?v=2026-11-27a` cache-busting on explore.js, agency.js and the page scripts.
+- Tested locally in Edge at 1366px and 375px: no console errors or policy violations on our own code, charts and Lottie animations render.
 
 ### Nov 27, 2026: homepage security pass (`index.html` only)
 - Lottie player pinned to 2.0.12 (was `@latest`).

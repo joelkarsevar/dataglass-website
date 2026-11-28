@@ -3,12 +3,13 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; frame-src https://www.youtube-nocookie.com https://app.powerbi.com; form-action 'self' https://formsubmit.co; object-src 'none'; base-uri 'self'">
     <title>FOIA Scoring Methodology - Data Glass LLC</title>
     <link rel="icon" type="image/svg+xml" href="dataglass-icon-white.svg">
     <link rel="stylesheet" href="site.css">
     <link rel="stylesheet" href="assets/explore.css">
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.5.1/chart.umd.min.js"></script>
-    <script src="assets/explore.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.5.1/chart.umd.min.js" integrity="sha512-WoViKhKD4qI2WruSZqv9+kvM4WfFhUMQCLN4QlDTt5aU56fLQy2gYoxWIqlEnXqJy/+Ac5q/hk1oWfqnMDhwMA==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+    <script src="assets/explore.js?v=2026-11-27a"></script>
     
 </head>
 <body>
@@ -449,7 +450,7 @@
                         </table>
                     </div>
                 </div>
-<script>Explorer.initChrome('methodology_page');</script>
+<script src="assets/pages/methodology.js?v=2026-11-27a"></script>
 
         </div>
     </main>

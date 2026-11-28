@@ -59,8 +59,8 @@
         document.getElementById('agency-badge').setAttribute('title', a.agency);
         document.getElementById('agency-eyebrow').textContent = `FY ${latest.year} Annual FOIA Report`;
         document.getElementById('agency-title').textContent = a.agency;
-        document.getElementById('agency-subtitle').textContent = `${latest.component_count} reporting component${latest.component_count===1?'':'s'} \u00b7 slug: ${a.slug}`;
-        document.title = a.agency + ' \u2014 FOIA Data Explorer';
+        document.getElementById('agency-subtitle').textContent = `${latest.component_count} reporting component${latest.component_count===1?'':'s'}`;
+        document.title = a.agency + ' - FOIA Data Explorer';
 
         const kpiRow = document.getElementById('agency-kpi-row');
         kpiRow.innerHTML = `
@@ -72,7 +72,7 @@
             <div class="agency-kpi-card">
                 <div class="agency-kpi-label"><span>Processed</span></div>
                 <div class="agency-kpi-value">${Explorer.fmtNum(latest.processed)}</div>
-                <div class="agency-kpi-delta" style="color:#888;">${latest.received ? Math.round(latest.processed/latest.received*100) : '\u2014'}% of received</div>
+                <div class="agency-kpi-delta" style="color:#888;">${latest.received ? Math.round(latest.processed/latest.received*100) + '%' : '-'} of received</div>
             </div>
             <div class="agency-kpi-card">
                 <div class="agency-kpi-label"><span>Pending Year-End</span></div>
@@ -89,13 +89,18 @@
             </div>
             <div class="agency-kpi-card">
                 <div class="agency-kpi-label"><span>Staff (FTE)</span></div>
-                <div class="agency-kpi-value">${latest.staff ? latest.staff.toLocaleString() : '\u2014'}</div>
+                <div class="agency-kpi-value">${latest.staff ? latest.staff.toLocaleString() : '-'}</div>
             </div>
         `;
 
         const years = a.years.slice(-8);
         sparkline('spark-received', years.map(y=>y.received), '#2980B9');
         sparkline('spark-backlog', years.map(y=>y.backlog), Explorer.METRIC_COLORS.backlog);
+    }
+
+    // Days value with a "d" suffix, or a plain hyphen when not reported.
+    function days(v) {
+        return (v === null || v === undefined) ? '-' : v + 'd';
     }
 
     function renderOverview(latest) {
@@ -106,9 +111,9 @@
                     <h4>Response Time</h4>
                     <div class="sub">Median days from receipt to closure</div>
                     <div class="response-time-grid">
-                        <div class="response-time-box"><div class="label">Simple</div><div class="value">${rt.simple_median ?? '\u2014'}d</div><div class="meta">avg ${rt.simple_avg ?? '\u2014'}d</div></div>
-                        <div class="response-time-box"><div class="label">Complex</div><div class="value">${rt.complex_median ?? '\u2014'}d</div><div class="meta">avg ${rt.complex_avg ?? '\u2014'}d</div></div>
-                        <div class="response-time-box"><div class="label">Expedited</div><div class="value">${rt.expedited_median ?? '\u2014'}d</div><div class="meta">avg ${rt.expedited_avg ?? '\u2014'}d</div></div>
+                        <div class="response-time-box"><div class="label">Simple</div><div class="value">${days(rt.simple_median)}</div><div class="meta">avg ${days(rt.simple_avg)}</div></div>
+                        <div class="response-time-box"><div class="label">Complex</div><div class="value">${days(rt.complex_median)}</div><div class="meta">avg ${days(rt.complex_avg)}</div></div>
+                        <div class="response-time-box"><div class="label">Expedited</div><div class="value">${days(rt.expedited_median)}</div><div class="meta">avg ${days(rt.expedited_avg)}</div></div>
                     </div>
                 </div>
                 <div class="agency-card">
@@ -190,10 +195,10 @@
     }
 
     function renderComponents(a, latest) {
-        const chips = (latest.components||[]).map(c => `<span class="component-chip">${c}</span>`).join('');
+        const chips = (latest.components||[]).map(c => `<span class="component-chip">${Explorer.esc(c)}</span>`).join('');
         document.getElementById('panel-components').innerHTML = `
             <div class="agency-card">
-                <h4>Reporting Components \u2014 FY${latest.year}</h4>
+                <h4>Reporting Components, FY${latest.year}</h4>
                 <div class="sub">${latest.component_count} subunit${latest.component_count===1?'':'s'} rolled up into this agency's total</div>
                 <div class="component-chip-grid">${chips || '<span class="sub">No subunits reported separately.</span>'}</div>
             </div>
@@ -206,7 +211,7 @@
         const total = disp.total || rows.reduce((s,[,v])=>s+v,0);
         document.getElementById('panel-disposition').innerHTML = `
             <div class="agency-card">
-                <h4>Full Disposition Breakdown \u2014 FY${latest.year}</h4>
+                <h4>Full Disposition Breakdown, FY${latest.year}</h4>
                 <div class="sub">${Explorer.fmtNum(total)} total processed requests</div>
                 ${rows.map(([k,v]) => `
                     <div class="bar-list-row">
@@ -221,7 +226,7 @@
     function renderExemptions(latest) {
         document.getElementById('panel-exemptions').innerHTML = `
             <div class="agency-card">
-                <h4>Exemptions Used \u2014 FY${latest.year}</h4>
+                <h4>Exemptions Used, FY${latest.year}</h4>
                 <div class="sub">Counts of each exemption cited (b(n))</div>
                 ${exemptionBarListHtml(latest.exemptions, null)}
             </div>
@@ -251,8 +256,8 @@
         const lcpr = latest.received ? (latest.litigation_cost||0)/latest.received : null;
         document.getElementById('panel-cost').innerHTML = `
             <div class="agency-cards-row">
-                <div class="agency-card"><h4>Cost Per Request</h4><div class="agency-kpi-value">${cpr!==null?Explorer.fmtCurrency(cpr):'\u2014'}</div><div class="sub">Total cost \u00f7 requests processed</div></div>
-                <div class="agency-card"><h4>Litigation Cost Per Request</h4><div class="agency-kpi-value">${lcpr!==null?Explorer.fmtCurrency(lcpr):'\u2014'}</div><div class="sub">Litigation cost \u00f7 requests received</div></div>
+                <div class="agency-card"><h4>Cost Per Request</h4><div class="agency-kpi-value">${cpr!==null?Explorer.fmtCurrency(cpr):'-'}</div><div class="sub">Total cost \u00f7 requests processed</div></div>
+                <div class="agency-card"><h4>Litigation Cost Per Request</h4><div class="agency-kpi-value">${lcpr!==null?Explorer.fmtCurrency(lcpr):'-'}</div><div class="sub">Litigation cost \u00f7 requests received</div></div>
                 <div class="agency-card"><h4>Fees Collected</h4><div class="agency-kpi-value">${Explorer.fmtCurrency(latest.fees_collected)}</div><div class="sub">FY${latest.year}</div></div>
             </div>
             <div class="agency-card"><h4>Total Cost Over Time</h4><div class="chart-canvas-wrap"><canvas id="agency-chart-cost2"></canvas></div></div>
@@ -269,7 +274,7 @@
         document.getElementById('panel-appeals').innerHTML = `
             <div class="agency-cards-row">
                 <div class="agency-card"><h4>Appeals Received</h4><div class="agency-kpi-value">${Explorer.fmtNum(ap.received)}</div><div class="sub">FY${latest.year}</div></div>
-                <div class="agency-card"><h4>Appeals Processed</h4><div class="agency-kpi-value">${Explorer.fmtNum(ap.processed)}</div><div class="sub">Median response: ${ap.median_days ?? '\u2014'} days</div></div>
+                <div class="agency-card"><h4>Appeals Processed</h4><div class="agency-kpi-value">${Explorer.fmtNum(ap.processed)}</div><div class="sub">Median response: ${(ap.median_days === null || ap.median_days === undefined) ? '-' : ap.median_days + ' days'}</div></div>
                 <div class="agency-card"><h4>Appeals Backlog</h4><div class="agency-kpi-value">${Explorer.fmtNum(ap.backlog)}</div><div class="sub">Pending at FY${latest.year} end</div></div>
             </div>
             <div class="agency-card">
@@ -303,9 +308,13 @@
             return;
         }
         Explorer.loadAgencyDetail().then(agencies => {
-            const a = agencies[slug];
-            if (!a || !a.years.length) {
-                document.getElementById('agency-root').innerHTML = `<div class="agency-not-found">No data found for "${slug}". <a href="overview.html">Go to the Data Explorer</a></div>`;
+            // Own keys only, so values like "constructor" in ?a= are not treated as agencies.
+            const a = Object.prototype.hasOwnProperty.call(agencies, slug) ? agencies[slug] : null;
+            if (!a || !a.years || !a.years.length) {
+                // The slug comes from the URL, so it is set with textContent, never innerHTML.
+                const root = document.getElementById('agency-root');
+                root.innerHTML = '<div class="agency-not-found"><span></span> <a href="overview.html">Go to the Data Explorer</a></div>';
+                root.querySelector('.agency-not-found span').textContent = `No data found for "${slug}".`;
                 return;
             }
             const latest = a.years[a.years.length - 1];

@@ -74,6 +74,15 @@ const Explorer = (() => {
         return (name || '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '') || 'agency';
     }
 
+    // Escape text before placing it inside an HTML string (element text or a
+    // quoted attribute). Use for every data value (agency names, abbreviations,
+    // component names, slugs) that goes into innerHTML.
+    function esc(value) {
+        return String(value === null || value === undefined ? '' : value)
+            .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+            .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+    }
+
     const NAVY = '#1B365D';
     const STEEL = '#2A4A7A';
     // High-contrast qualitative palette, spread across the color wheel with
@@ -151,7 +160,7 @@ const Explorer = (() => {
             const names = Object.values(agencies).map(a => a.agency).sort();
             const datalist = document.getElementById('agency-datalist');
             if (datalist) {
-                datalist.innerHTML = names.map(n => `<option value="${n}">`).join('');
+                datalist.innerHTML = names.map(n => `<option value="${esc(n)}">`).join('');
             }
         }).catch(() => {});
 
@@ -170,7 +179,7 @@ const Explorer = (() => {
 
     return {
         loadTrends, loadAgencyScores, loadExemptions, loadAgencyDetail, loadAwards,
-        fmtNum, fmtCurrency, fmtCompact, fmtPct, scoreClass, slugify, loadSlugMap,
+        fmtNum, fmtCurrency, fmtCompact, fmtPct, scoreClass, slugify, esc, loadSlugMap,
         NAVY, STEEL, CHART_COLORS, METRIC_COLORS, baseChartOptions, initChrome
     };
 })();

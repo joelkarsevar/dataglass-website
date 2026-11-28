@@ -3,13 +3,14 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; frame-src https://www.youtube-nocookie.com https://app.powerbi.com; form-action 'self' https://formsubmit.co; object-src 'none'; base-uri 'self'">
     <title>Data Glass LLC - Federal FOIA Data Solutions</title>
     <!-- Favicon -->
     <link rel="icon" type="image/svg+xml" href="dataglass-icon-white.svg">
     <!-- Lottie Player Library for Animated Icons -->
-    <script src="https://unpkg.com/@lottiefiles/lottie-player@2.0.12/dist/lottie-player.js"></script>
+    <script src="assets/vendor/lottie-player-2.0.12.js"></script>
     <link rel="stylesheet" href="site.css">
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.5.1/chart.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.5.1/chart.umd.min.js" integrity="sha512-WoViKhKD4qI2WruSZqv9+kvM4WfFhUMQCLN4QlDTt5aU56fLQy2gYoxWIqlEnXqJy/+Ac5q/hk1oWfqnMDhwMA==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
 </head>
 <body>
     <!-- Navigation Bar -->
@@ -109,51 +110,8 @@
             </div>
         </section>
 
-        <script src="assets/explore.js"></script>
-        <script>
-        (function() {
-            Explorer.loadTrends().then(rows => {
-                const latest = rows[rows.length - 1];
-                document.getElementById('def-stats').innerHTML = `
-                    <div class="def-stat">
-                        <div class="def-stat-value">${Explorer.fmtNum(latest.requests_received)}</div>
-                        <div class="def-stat-label">Requests Received, FY${latest.year}</div>
-                    </div>
-                    <div class="def-stat">
-                        <div class="def-stat-value">${Explorer.fmtNum(latest.backlog)}</div>
-                        <div class="def-stat-label">Backlog at FY${latest.year} End</div>
-                    </div>
-                    <div class="def-stat">
-                        <div class="def-stat-value">${Explorer.fmtCurrency(latest.total_cost)}</div>
-                        <div class="def-stat-label">Total Program Cost</div>
-                    </div>
-                `;
-
-                new Chart(document.getElementById('def-chart'), {
-                    type: 'line',
-                    data: {
-                        labels: rows.map(r => 'FY' + String(r.year).slice(2)),
-                        datasets: [{
-                            data: rows.map(r => r.requests_received),
-                            borderColor: '#FFFFFF',
-                            backgroundColor: 'rgba(255,255,255,0.12)',
-                            fill: true, tension: 0.3, pointRadius: 0, borderWidth: 2.5,
-                        }]
-                    },
-                    options: {
-                        responsive: true, maintainAspectRatio: false,
-                        plugins: { legend: { display: false }, tooltip: { callbacks: { label: (ctx) => Explorer.fmtNum(ctx.parsed.y) + ' requests' } } },
-                        scales: {
-                            x: { ticks: { color: 'rgba(255,255,255,0.7)', font: { size: 11 } }, grid: { color: 'rgba(255,255,255,0.08)' } },
-                            y: { ticks: { color: 'rgba(255,255,255,0.7)', font: { size: 11 }, callback: v => Explorer.fmtNum(v) }, grid: { color: 'rgba(255,255,255,0.08)' } }
-                        }
-                    }
-                });
-            }).catch(() => {
-                document.getElementById('def-stats').innerHTML = '';
-            });
-        })();
-        </script>
+        <script src="assets/explore.js?v=2026-11-27a"></script>
+        <script src="assets/pages/index.js?v=2026-11-27a"></script>
 
         <!-- Power BI Capability Demo - compact callout -->
         <section id="powerbi-demo-callout" class="powerbi-demo-callout">
