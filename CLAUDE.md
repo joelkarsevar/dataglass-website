@@ -21,7 +21,7 @@ Repo: `joelkarsevar/dataglass-website` (GitHub Pages, custom domain via `CNAME`)
 
 1. Commit the changes and push to `main`. GitHub Pages republishes in about a minute.
 2. If the live site looks old or unstyled, hard refresh (Ctrl/Cmd+Shift+R) or test in an incognito window. Browsers cache CSS/JS/JSON aggressively.
-3. Cache-busting: every page loads `assets/explore.js?v=2026-11-27a`, `agency.html` loads `assets/agency.js?v=2026-11-27a`, and each page loads its own `assets/pages/<page>.js?v=2026-11-27a`. `overview.html` also loads `assets/explore.css?v=2026-10-12b`. When you change any of these files, bump the `?v=` value in every page that loads it, so visitors never pair new HTML with an old cached script (that mismatch left Overview stuck on "Loading..." on Oct 12, 2026). Other stylesheets do not have the tag yet; add it when touching them.
+3. Cache-busting: every page loads `assets/explore.js?v=2026-11-27a`, `agency.html` loads `assets/agency.js?v=2026-11-27a`, and each page loads its own `assets/pages/<page>.js?v=2026-11-27a`. Every page loads `site.css?v=2026-11-27d`, and every explorer page loads `assets/explore.css?v=2026-11-27c`. When you change any of these files, bump the `?v=` value in every page that loads it, so visitors never pair new HTML with an old cached script (that mismatch left Overview stuck on "Loading..." on Oct 12, 2026). Other stylesheets do not have the tag yet; add it when touching them.
 
 Rules:
 - `index.html` must sit at the repo root, not in a subfolder. (This broke the site once: files ended up in an `index/` folder and the root showed the Jekyll README.)
@@ -47,6 +47,8 @@ Rules:
   site.css / site.js      Homepage and shared top-nav styles and behavior
   CLAUDE.md               This file
   CNAME                   Custom domain (do not delete)
+  dataglass-favicon.svg   Browser-tab icon on every page: navy on light tabs, white on dark tabs (media query inside the SVG)
+  og-image.png            1200x630 link-preview image for LinkedIn etc. (og:image in index.html). Generated, do not hand-edit
   assets/
     explore.css           Shared styles for ALL explorer pages
     explore.js            Shared `Explorer` global (loaders, formatters, colors, tab bar, search)
@@ -64,7 +66,9 @@ Rules:
     awards.json           Award winners per category per year (tie aware)
     leaderboards.json     Per-year ratio leaderboards
     components.json       Latest year only: 117 parent agencies and 312 components
-  scripts/                (to be created) data pipelines and generators, see section 6
+  scripts/                Data pipelines and generators, see section 6
+    og-image.html         Design source for og-image.png
+    make_og_image.py      Renders og-image.html to og-image.png (needs Playwright; uses installed Edge)
 ```
 
 Which stylesheet does a page use?
@@ -144,8 +148,19 @@ Delta colors on KPI cards: backlog or cost going up is red, down is green. Volum
 - Axis ticks on large counts use `fmtAxis` in overview.html, which drops trailing zeros ($750M, 1.5M, 200K). `Explorer.fmtCompact` always shows two decimals for millions, so do not use it for axes.
 - Secondary links styled as buttons use `.ov-link-btn` (outlined navy, fills on hover), for example "See Full Exemption Explorer".
 
-### Homepage effects
-- `.data-explorer-feature`: plain navy gradient (a subtle data-inspired texture is a pending idea, see work queue).
+### Grid texture (one pattern, everywhere)
+- Every textured section uses the same 40px square grid with a fixed `background-size: 40px 40px`. Never use a grid image without a fixed size: the browser stretches it to each section's height and the squares come out different sizes (that was the original bug: hero ~44px, About ~106px).
+- Navy sections with the grid (homepage hero, About, `.explorer-hero` on explorer pages): `::before` with 1px white lines at 7% opacity.
+- Light sections with the grid (Resources `.links-section`, `.services`): the same grid in navy `#1B365D` at 6% opacity, as an extra background layer.
+- Deliberately plain, as visual breaks between sections (Joel's choice): FOIA Data Explorer feature, NexGen, Experience. Homepage order is grid, plain, grid, plain, grid, plain, grid. Do not add the grid back to these.
+- A dot-grid texture was tried on the Explorer feature and dropped because it clashed with the hero grid.
+- `og-image.png` uses the same grid (60px squares, since LinkedIn shows it at about half size).
+
+### Type scale
+`site.css` uses 7 sizes in `rem`: 2rem (section titles, hero h1), 1.5rem, 1.25rem (card titles), 1.125rem (intro text), 1rem (body), 0.875rem (small text, lists, buttons), 0.75rem (labels). Hero h1 is 1.5rem on phones. Only icons and arrows stay in `em` (they scale with their text), plus the mobile "Menu" button. Use these steps for new text; do not add new sizes.
+
+### Logo sizing workaround
+`dataglass-logo-white.svg` has a 520x150 canvas with empty space around the artwork (150 units left, ~170 right, 20 top, 50 bottom). Negative margins trim it in `.nav-logo img` (visible logo ~30px tall in the 48px nav), `.hero-logo`, `.footer-brand img` and `scripts/og-image.html`. If the logo's viewBox is tightened in work queue C, remove all four sets of margins.
 - Staggered fade-in, and a glass sheen that runs once when the chart panel scrolls into view (`glass-sweep-active` on `.def-chart-panel`). A `prefers-reduced-motion` fallback disables it.
 
 ### Overview KPI flip cards
@@ -228,17 +243,12 @@ Items 1 to 4 and 6 were done on Nov 27, 2026 (see change log).
 7. Official seals (VA, Army, DOJ, NARA) on a commercial site: these agencies have usage rules meant to prevent implied endorsement. Discuss alternatives with Joel (text labels or neutral images); not a code change until he decides.
 
 ### B. Light visual refresh (homepage first)
-- Add a real `<h1>` to the hero (the page currently has none).
-- Favicon: `dataglass-icon-white.svg` is likely invisible on light browser tabs. Make it adaptive (navy by default, white under `prefers-color-scheme: dark` inside the SVG).
-- Add `<meta name="description">`, Open Graph and Twitter card tags with a branded preview image (1200x630) so LinkedIn shares look right.
-- Resource cards: three cards repeat the FOIA.gov logo, and image sizing uses hacks like `width: 175%`. Normalize icon sizing; consider small category tags (Official, Research, Community).
-- Lottie icons: play once or on hover instead of looping forever; respect `prefers-reduced-motion`.
+Done Nov 27, 2026: favicon, link-preview tags and image, footer, consistent grid texture, hero `<h1>`, type scale, bigger nav logo (see change log).
+Joel declined (do not propose again): new resource card style and category tags; changing the Lottie icons (keep them looping).
+Not yet previewed:
 - Move inline `style=""` attributes into `site.css`.
 - Rename image files with spaces in their names (update every reference).
 - Mobile menu button: add `aria-expanded` and `aria-controls`.
-- Footer: add nav links, LinkedIn and contact.
-- Typography and spacing: review `site.css` and propose one consistent type scale; tighten hero spacing.
-- Explorer section background: subtle data-inspired texture, same blue, simple.
 
 ### C. Logo
 Joel wants small improvements to the Data Glass logo (`dataglass-logo-white.svg`, `dataglass-logo-navy.svg`, `dataglass-icon-white.svg`). Show two or three options side by side before changing anything:
@@ -291,6 +301,21 @@ Agency profile links: `data/agency_detail.json` is keyed by short slugs (`va`, `
 ---
 
 ## 13. Change log
+
+### Nov 27, 2026: light refresh, part 2 (work queue B)
+- One 40px grid texture on every textured section (section 5, "Grid texture"); replaces the stretched grids and the Explorer dot grid. Grid on hero, Resources, Services and About; FOIA Data Explorer, NexGen and Experience left plain as section breaks. `scripts/og-image.html` and `og-image.png` switched to the grid too.
+- Homepage hero: "Federal FOIA Data Solutions" is now the page's `<h1>` (was `<h2>`; the page had no h1). Logo 220px to 170px, tighter padding; inline styles moved to `.hero-logo`.
+- Type scale applied to 52 font sizes in `site.css` (section 5, "Type scale"); gray secondary text on section intros, resource cards and service lists darkened from #666 to #4A5568.
+- Nav logo: visible logo about 30px tall (was about 17px). The inline `style=""` on the nav logo in all 10 pages moved to `.nav-logo img`.
+- Phone fixes (both were on the live site before): the FOIA Data Explorer section was 51px wider than the screen and cut off its text (`.def-grid` now `minmax(0, 1fr)`); the closed mobile menu left a 40px strip under the nav and the open menu sat 22px too low (now `top: 48px`, padding only when open).
+- Cache-busting: `site.css?v=2026-11-27d` and `assets/explore.css?v=2026-11-27c` on every page that loads them.
+
+### Nov 27, 2026: light refresh, part 1 (work queue B)
+- New footer on all 10 pages: logo, short description, FOIA Data / Site / Connect link columns, and "Independent site. Not affiliated with any government agency." Index uses `#anchor` links, other pages `index.html#anchor`. Styles: `.footer-grid`, `.footer-brand`, `.footer-col`, `.footer-bottom` in `site.css`. The footer logo uses negative margins to offset the empty space in the logo SVG; remove them if the logo's viewBox is tightened.
+- Favicon on every page is now `dataglass-favicon.svg` (navy on light tabs, white on dark). `dataglass-icon-white.svg` is kept for now but no longer used by any page.
+- index.html: meta description, Open Graph and Twitter card tags pointing to `https://www.data-glass.com/og-image.png`. LinkedIn caches previews; after deploying, refresh it with LinkedIn's Post Inspector (linkedin.com/post-inspector).
+- FOIA Data Explorer homepage section: faint dot-grid texture.
+- `site.css?v=2026-11-27b` cache-busting on every page.
 
 ### Nov 27, 2026: security pass, all pages (work queue A1-A4, A6)
 - Script injection fixed: `agency.html?a=<anything>` used to write the URL value into the page with `innerHTML`, so a crafted link could run code on data-glass.com. The "No data found" message now uses `textContent`; `?a=constructor` and similar no longer break the page.

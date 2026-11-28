@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Data Glass link preview image (source for og-image.png)</title>
+<style>
+    /* 1200x630 is the size LinkedIn, Facebook and X use for link previews.
+       Render with scripts/make_og_image.py; it saves og-image.png in the repo root. */
+    html, body { margin: 0; padding: 0; }
+    .og {
+        width: 1200px; height: 630px; box-sizing: border-box; position: relative; overflow: hidden;
+        background: linear-gradient(135deg, #1B365D 0%, #2A4A7A 100%);
+        display: flex; flex-direction: column; justify-content: center; padding: 0 96px;
+        color: #FFFFFF; font-family: 'Segoe UI', -apple-system, Roboto, Arial, sans-serif;
+    }
+    /* Same grid texture as the site's navy sections. Squares are drawn at 60px
+       because LinkedIn shows this image at roughly half size. */
+    .og::before {
+        content: ''; position: absolute; inset: 0;
+        background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="60" height="60"><path d="M60 1H1V60" fill="none" stroke="white" stroke-opacity="0.08" stroke-width="2"/></svg>') left top / 60px 60px repeat;
+    }
+    .og > * { position: relative; }
+    /* The logo SVG has 150 units of empty space on the left of a 150-unit-tall
+       canvas, so a negative left margin equal to its height lines it up. */
+    .logo { height: 230px; width: auto; margin: -20px 0 -40px -230px; display: block; align-self: flex-start; }
+    .line { font-size: 50px; font-weight: 600; letter-spacing: -0.5px; margin-top: 22px; }
+    .sub { font-size: 27px; color: rgba(255,255,255,0.82); margin-top: 12px; }
+    .url { position: absolute; left: 96px; bottom: 52px; font-size: 24px; letter-spacing: 0.5px; color: rgba(255,255,255,0.65); }
+</style>
+</head>
+<body>
+    <div class="og">
+        <img class="logo" src="../dataglass-logo-white.svg" alt="">
+        <div class="line">Federal FOIA Data Solutions</div>
+        <div class="sub">FOIA data analysis, reporting and agency benchmarks since FY 2013</div>
+        <div class="url">www.data-glass.com</div>
+    </div>
+</body>
+</html>

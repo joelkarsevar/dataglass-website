@@ -5,9 +5,9 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; frame-src https://www.youtube-nocookie.com https://app.powerbi.com; form-action 'self' https://formsubmit.co; object-src 'none'; base-uri 'self'">
     <title>Agency Profile - FOIA Data Explorer</title>
-    <link rel="icon" type="image/svg+xml" href="dataglass-icon-white.svg">
-    <link rel="stylesheet" href="site.css">
-    <link rel="stylesheet" href="assets/explore.css">
+    <link rel="icon" type="image/svg+xml" href="dataglass-favicon.svg">
+    <link rel="stylesheet" href="site.css?v=2026-11-27d">
+    <link rel="stylesheet" href="assets/explore.css?v=2026-11-27c">
     <link rel="stylesheet" href="assets/agency.css">
     <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.5.1/chart.umd.min.js" integrity="sha512-WoViKhKD4qI2WruSZqv9+kvM4WfFhUMQCLN4QlDTt5aU56fLQy2gYoxWIqlEnXqJy/+Ac5q/hk1oWfqnMDhwMA==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
     <script src="assets/explore.js?v=2026-11-27a"></script>
@@ -17,7 +17,7 @@
     <nav>
         <div class="nav-container">
             <a href="index.html#home" class="nav-logo">
-                <img src="dataglass-logo-white.svg" alt="Data Glass LLC" style="height: 32px; width: auto; display: block; vertical-align: middle; padding: 0; margin-top: 8px;">
+                <img src="dataglass-logo-white.svg" alt="Data Glass LLC">
             </a>
             <button class="mobile-menu-toggle" aria-label="Toggle menu">Menu</button>
             <ul class="nav-menu">
@@ -109,15 +109,40 @@
 
     <footer>
         <div class="container">
-            <div class="footer-content">
-                <div class="footer-section">
-                    <h3>Data Glass LLC</h3>
-                    <p>Federal FOIA Data Solutions</p>
-                    <p>Transforming government transparency through data</p>
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <img src="dataglass-logo-white.svg" alt="Data Glass LLC">
+                    <p>Federal FOIA data solutions: analytics, reporting and tools for FOIA programs.</p>
+                </div>
+                <div class="footer-col">
+                    <h4>FOIA Data</h4>
+                    <ul>
+                        <li><a href="overview.html">Overview</a></li>
+                        <li><a href="trends.html">Trends</a></li>
+                        <li><a href="rankings.html">Rankings</a></li>
+                        <li><a href="compare.html">Compare Agencies</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Site</h4>
+                    <ul>
+                        <li><a href="index.html#links">Resources</a></li>
+                        <li><a href="index.html#services">Services</a></li>
+                        <li><a href="powerbi-reports.html">Power BI Demo</a></li>
+                        <li><a href="index.html#about">About</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Connect</h4>
+                    <ul>
+                        <li><a href="index.html#about">Send a message</a></li>
+                        <li><a href="https://www.linkedin.com/in/joelkarsevar/" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
+                    </ul>
                 </div>
             </div>
             <div class="footer-bottom">
-                <p>&copy; 2026 Data Glass LLC. All rights reserved.</p>
+                <span>&copy; 2026 Data Glass LLC. All rights reserved.</span>
+                <span>Independent site. Not affiliated with any government agency.</span>
             </div>
         </div>
     </footer>

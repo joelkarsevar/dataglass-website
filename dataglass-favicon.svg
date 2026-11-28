@@ -1,0 +1,12 @@
+<svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
+  <!-- Browser-tab icon: navy on light tabs, white on dark tabs. -->
+  <style>
+    .bar { fill: #1B365D; }
+    @media (prefers-color-scheme: dark) { .bar { fill: #FFFFFF; } }
+  </style>
+  <g transform="translate(15, 10)">
+    <rect class="bar" x="0" y="55" width="45" height="35" rx="5" opacity="0.45"/>
+    <rect class="bar" x="15" y="35" width="45" height="55" rx="5" opacity="0.7"/>
+    <rect class="bar" x="30" y="10" width="45" height="80" rx="5"/>
+  </g>
+</svg>
