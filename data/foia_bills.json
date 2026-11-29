@@ -1,9 +1,21 @@
 {
- "last_run": null,
- "bills": {},
+ "last_run": "2026-11-29",
+ "bills": {
+  "119-s-5033": {
+   "title": "Judicial FOIA Expansion Act",
+   "label": "S. 5033",
+   "url": "https://www.congress.gov/bill/119th-congress/senate-bill/5033",
+   "action": "Read twice and referred to the Committee on the Judiciary.",
+   "action_date": "2026-07-20"
+  },
+  "119-hr-9778": {
+   "title": "Judicial FOIA Expansion Act",
+   "label": "H.R. 9778",
+   "url": "https://www.congress.gov/bill/119th-congress/house-bill/9778",
+   "action": "Referred to the House Committee on Oversight and Government Reform.",
+   "action_date": "2026-07-20"
+  }
+ },
  "congress": 119,
- "resume": {
-  "since": null,
-  "offset": 13750
- }
+ "resume": null
 }
