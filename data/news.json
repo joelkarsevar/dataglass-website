@@ -1,5 +1,5 @@
 {
- "updated": "2026-11-28",
+ "updated": "2026-12-02",
  "items": [
   {
    "kind": "news",
@@ -19,20 +19,13 @@
    "logo": "assets/news/ogis.png"
   },
   {
-   "kind": "news",
-   "title": "PRESS RELEASE: EPIC acquires Signaling System Seven (SS7) security assessment report after two-year FOIA battle",
-   "url": "https://epic.org/press-release-epic-acquires-signaling-system-seven-ss7-security-assessment-report-after-two-year-foia-battle-2/",
-   "source": "EPIC",
+   "kind": "bill",
+   "title": "FOIA Clarification Act",
+   "url": "https://www.congress.gov/bill/119th-congress/senate-bill/5807",
+   "source": "Congress.gov, S. 5807",
    "date": "2026-11-19",
-   "logo": "assets/news/epic.svg"
-  },
-  {
-   "kind": "news",
-   "title": "CISA Report Obtained by EPIC Confirms Critical Vulnerabilities in U.S. Telecommunication Networks",
-   "url": "https://epic.org/cisa-report-obtained-by-epic-confirms-critical-vulnerabilities-in-u-s-telecommunication-networks/",
-   "source": "EPIC",
-   "date": "2026-11-19",
-   "logo": "assets/news/epic.svg"
+   "action": "Read twice and referred to the Committee on the Judiciary.",
+   "icon": "capitol"
   },
   {
    "kind": "news",
