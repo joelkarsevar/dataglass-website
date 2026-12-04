@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-02",
+ "updated": "2026-12-04",
  "items": [
   {
    "kind": "news",
@@ -130,14 +130,6 @@
    "source": "NARA FOIA Ombudsman (OGIS)",
    "date": "2026-08-27",
    "logo": "assets/news/ogis.png"
-  },
-  {
-   "kind": "news",
-   "title": "Judge throws out DOE’s blanket ‘still interested’ FOIA policy",
-   "url": "https://federalnewsnetwork.com/litigation/2026/08/judge-throws-out-does-blanket-still-interested-foia-policy/",
-   "source": "Federal News Network",
-   "date": "2026-08-05",
-   "logo": "assets/news/fnn.png"
   }
  ]
 }
