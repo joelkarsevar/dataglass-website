@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-11",
+ "updated": "2026-12-12",
  "items": [
   {
    "kind": "news",
@@ -42,14 +42,6 @@
    "source": "Reporters Committee for Freedom of the Press",
    "date": "2026-11-09",
    "logo": "assets/news/rcfp.png"
-  },
-  {
-   "kind": "news",
-   "title": "Postal Service Surveilled Protest Activities Online With Little Rules, Oversight",
-   "url": "https://www.eff.org/deeplinks/2026/11/postal-service-surveilled-protest-activities-online-little-rules-oversight",
-   "source": "Electronic Frontier Foundation",
-   "date": "2026-11-03",
-   "logo": "assets/news/eff.png"
   },
   {
    "kind": "news",
