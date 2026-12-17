@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-15",
+ "updated": "2026-12-17",
  "items": [
   {
    "kind": "news",
@@ -9,6 +9,14 @@
    "date": "2026-11-25",
    "pinned": true,
    "icon": "capitol"
+  },
+  {
+   "kind": "news",
+   "title": "Exclusive: Newly released records show feds wanted to seize far more from Washington Post reporter than federal judge allowed",
+   "url": "https://reporterscommittee.org/2026/natanson-raid-feds-search-warrant-foia",
+   "source": "Reporters Committee for Freedom of the Press",
+   "date": "2026-12-16",
+   "logo": "assets/news/rcfp.png"
   },
   {
    "kind": "news",
