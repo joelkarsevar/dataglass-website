@@ -18,10 +18,10 @@
     <meta name="twitter:card" content="summary_large_image">
     <!-- Favicon -->
     <link rel="icon" type="image/svg+xml" href="dataglass-favicon.svg">
-    <!-- Lottie Player Library for Animated Icons -->
-    <script src="assets/vendor/lottie-player-2.0.12.js"></script>
-    <link rel="stylesheet" href="site.css?v=2026-11-28a">
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.5.1/chart.umd.min.js" integrity="sha512-WoViKhKD4qI2WruSZqv9+kvM4WfFhUMQCLN4QlDTt5aU56fLQy2gYoxWIqlEnXqJy/+Ac5q/hk1oWfqnMDhwMA==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+    <!-- Lottie player (animated Services icons) is loaded by site.js only when Services nears the screen. -->
+    <link rel="stylesheet" href="site.css?v=2026-12-27a">
+    <!-- defer: download in parallel, run after the page is drawn (in order: Chart.js, explore.js, index.js) -->
+    <script defer src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.5.1/chart.umd.min.js" integrity="sha512-WoViKhKD4qI2WruSZqv9+kvM4WfFhUMQCLN4QlDTt5aU56fLQy2gYoxWIqlEnXqJy/+Ac5q/hk1oWfqnMDhwMA==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
 </head>
 <body>
     <!-- Navigation Bar -->
@@ -119,8 +119,8 @@
             </div>
         </section>
 
-        <script src="assets/explore.js?v=2026-11-27a"></script>
-        <script src="assets/pages/index.js?v=2026-11-27a"></script>
+        <script defer src="assets/explore.js?v=2026-11-27a"></script>
+        <script defer src="assets/pages/index.js?v=2026-11-27a"></script>
 
         <!-- Power BI Capability Demo - compact callout -->
         <section id="powerbi-demo-callout" class="powerbi-demo-callout">
@@ -145,18 +145,20 @@
                 </div>
                 <div class="news-toolbar">
                     <div class="news-sources"><div class="news-sources-stack" id="news-stack"></div><span id="news-sources-label"></span></div>
-                    <div class="news-progress" aria-hidden="true"><i id="news-progress"></i></div>
                     <span class="news-count" id="news-count" aria-live="polite"></span>
-                    <button type="button" class="news-arrow" id="news-prev" aria-label="Previous stories"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></button>
-                    <button type="button" class="news-arrow" id="news-next" aria-label="Next stories"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg></button>
                 </div>
-                <div class="news-viewport" id="news-viewport">
-                    <ul class="news-track reveal" id="news-track" tabindex="0" aria-label="FOIA news headlines. Scroll sideways for more."></ul>
+                <div class="news-stage">
+                    <button type="button" class="news-arrow prev" id="news-prev" aria-label="Previous stories"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></button>
+                    <div class="news-viewport" id="news-viewport">
+                        <ul class="news-track reveal" id="news-track" tabindex="0" aria-label="FOIA news headlines. Scroll sideways for more."></ul>
+                    </div>
+                    <button type="button" class="news-arrow next" id="news-next" aria-label="Next stories"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg></button>
                 </div>
+                <div class="news-scrollbar" id="news-scrollbar" aria-hidden="true"><i id="news-progress"></i></div>
                 <p class="news-credit" id="news-credit"></p>
             </div>
         </section>
-        <script src="assets/pages/news.js?v=2026-11-28a"></script>
+        <script src="assets/pages/news.js?v=2026-12-27a"></script>
 
         <!-- Links / Resources Section -->
         <section id="links" class="links-section">
@@ -170,7 +172,7 @@
                     <!-- Card 1: NexGen FOIA Tech Showcase 3.0 -->
                     <div class="link-card">
                         <div class="link-icon link-icon-large">
-                            <img src="FOIA Logo.png" alt="FOIA.gov Logo" style="width: 175%; height: 175%; object-fit: contain;">
+                            <img loading="lazy" decoding="async" src="FOIA Logo.png" alt="FOIA.gov Logo" style="width: 175%; height: 175%; object-fit: contain;">
                         </div>
                         <div class="link-content">
                             <h3>NexGen FOIA Tech Showcase 3.0</h3>
@@ -182,7 +184,7 @@
                     <!-- Card 2: The FOIA Project -->
                     <div class="link-card">
                         <div class="link-icon">
-                            <img src="FOIA Project.jpg" alt="The FOIA Project" style="width: 90%; height: 90%; object-fit: contain;">
+                            <img loading="lazy" decoding="async" src="FOIA Project.jpg" alt="The FOIA Project" style="width: 90%; height: 90%; object-fit: contain;">
                         </div>
                         <div class="link-content">
                             <h3>The FOIA Project</h3>
@@ -194,7 +196,7 @@
                     <!-- Card 3: Sunshine Week -->
                     <div class="link-card">
                         <div class="link-icon">
-                            <img src="sunshine week logo.png" alt="Sunshine Week">
+                            <img loading="lazy" decoding="async" src="sunshine week logo.png" alt="Sunshine Week">
                         </div>
                         <div class="link-content">
                             <h3>Sunshine Week</h3>
@@ -206,7 +208,7 @@
                     <!-- Card 4: Annual FOIA Reports -->
                     <div class="link-card">
                         <div class="link-icon link-icon-large">
-                            <img src="FOIA Logo.png" alt="FOIA.gov Logo" style="width: 175%; height: 175%; object-fit: contain;">
+                            <img loading="lazy" decoding="async" src="FOIA Logo.png" alt="FOIA.gov Logo" style="width: 175%; height: 175%; object-fit: contain;">
                         </div>
                         <div class="link-content">
                             <h3>Annual FOIA Reports</h3>
@@ -218,7 +220,7 @@
                     <!-- Card 5: Annual and Chief FOIA Officer Reports (DOJ) -->
                     <div class="link-card">
                         <div class="link-icon">
-                            <img src="DOJ Seal.svg" alt="Department of Justice Seal" style="width: 90%; height: 90%; object-fit: contain;">
+                            <img loading="lazy" decoding="async" src="DOJ Seal.svg" alt="Department of Justice Seal" style="width: 90%; height: 90%; object-fit: contain;">
                         </div>
                         <div class="link-content">
                             <h3>Annual and Chief FOIA Officer Reports</h3>
@@ -230,7 +232,7 @@
                     <!-- Card 9: FOIA.gov Wizard -->
                     <div class="link-card">
                         <div class="link-icon link-icon-large">
-                            <img src="FOIA Logo.png" alt="FOIA.gov Logo" style="width: 175%; height: 175%; object-fit: contain;">
+                            <img loading="lazy" decoding="async" src="FOIA Logo.png" alt="FOIA.gov Logo" style="width: 175%; height: 175%; object-fit: contain;">
                         </div>
                         <div class="link-content">
                             <h3>FOIA.gov Request Wizard</h3>
@@ -242,7 +244,7 @@
                     <!-- Card 10: FOIA Ball -->
                     <div class="link-card">
                         <div class="link-icon link-icon-large">
-                            <img src="FOIA Ball Logo.avif" alt="FOIA Ball" style="width: 90%; height: 90%; object-fit: contain;">
+                            <img loading="lazy" decoding="async" src="FOIA Ball Logo.avif" alt="FOIA Ball" style="width: 90%; height: 90%; object-fit: contain;">
                         </div>
                         <div class="link-content">
                             <h3>FOIA Ball</h3>
@@ -255,7 +257,7 @@
                     <!-- Card 6: FY26 FOIA Hiring Toolkit (DOJ) -->
                     <div class="link-card">
                         <div class="link-icon">
-                            <img src="DOJ Seal.svg" alt="Department of Justice Seal" style="width: 90%; height: 90%; object-fit: contain;">
+                            <img loading="lazy" decoding="async" src="DOJ Seal.svg" alt="Department of Justice Seal" style="width: 90%; height: 90%; object-fit: contain;">
                         </div>
                         <div class="link-content">
                             <h3>FY26 FOIA Hiring Toolkit</h3>
@@ -267,7 +269,7 @@
                     <!-- Card 7: FOIA Advisor -->
                     <div class="link-card">
                         <div class="link-icon link-icon-large">
-                            <img src="FOIA Advisor Logo.webp" alt="FOIA Advisor" style="width: 90%; height: 90%; object-fit: contain;">
+                            <img loading="lazy" decoding="async" src="FOIA Advisor Logo.webp" alt="FOIA Advisor" style="width: 90%; height: 90%; object-fit: contain;">
                         </div>
                         <div class="link-content">
                             <h3>FOIA Advisor</h3>
@@ -279,7 +281,7 @@
                     <!-- Card 8: NARA OGIS FOIA Resources -->
                     <div class="link-card">
                         <div class="link-icon link-icon-large">
-                            <img src="NARA Logo.svg" alt="National Archives OGIS" style="width: 90%; height: 90%; object-fit: contain;">
+                            <img loading="lazy" decoding="async" src="NARA Logo.svg" alt="National Archives OGIS" style="width: 90%; height: 90%; object-fit: contain;">
                         </div>
                         <div class="link-content">
                             <h3>NARA OGIS FOIA Resources</h3>
@@ -453,7 +455,7 @@
                 <div class="experience-grid">
                     <div class="experience-card">
                         <div class="experience-logo">
-                            <img src="dataglass-logo-navy.svg?v=2026-11-27" alt="Data Glass LLC" style="max-height: 72px; max-width: 100%; object-fit: contain; filter: grayscale(20%);">
+                            <img loading="lazy" decoding="async" src="dataglass-logo-navy.svg?v=2026-11-27" alt="Data Glass LLC" style="max-height: 72px; max-width: 100%; object-fit: contain; filter: grayscale(20%);">
                         </div>
                         <h3>Data Glass LLC</h3>
                         <h4>Federal FOIA Solutions | 2025–Present</h4>
@@ -461,7 +463,7 @@
                     </div>
                     <div class="experience-card">
                         <div class="experience-logo">
-                            <img src="VA Seal.svg.png" alt="Department of Veterans Affairs" class="logo-img">
+                            <img loading="lazy" decoding="async" src="VA Seal.svg.png" alt="Department of Veterans Affairs" class="logo-img">
                         </div>
                         <h3>Department of Veterans Affairs</h3>
                         <h4>Functional Analyst: Compliance Risk &amp; Remediation | 2024–2026</h4>
@@ -469,7 +471,7 @@
                     </div>
                     <div class="experience-card">
                         <div class="experience-logo">
-                            <img src="Army Seal.svg.png" alt="US Army" class="logo-img">
+                            <img loading="lazy" decoding="async" src="Army Seal.svg.png" alt="US Army" class="logo-img">
                         </div>
                         <h3>United States Army</h3>
                         <h4>Avionic Equipment Repairer | 2013–2017</h4>
@@ -477,7 +479,7 @@
                     </div>
                     <div class="experience-card">
                         <div class="experience-logo">
-                            <img src="American_Eagles_logo.svg.png" alt="American University" class="logo-img">
+                            <img loading="lazy" decoding="async" src="American_Eagles_logo.svg.png" alt="American University" class="logo-img">
                         </div>
                         <h3>American University</h3>
                         <h4>Kogod School of Business | Washington, D.C.</h4>
@@ -555,7 +557,7 @@
         <div class="container">
             <div class="footer-grid">
                 <div class="footer-brand">
-                    <img src="dataglass-logo-white.svg?v=2026-11-27" alt="Data Glass LLC">
+                    <img loading="lazy" decoding="async" src="dataglass-logo-white.svg?v=2026-11-27" alt="Data Glass LLC">
                     <p>Federal FOIA data solutions: analytics, reporting and tools for FOIA programs.</p>
                 </div>
                 <div class="footer-col">
@@ -591,6 +593,6 @@
         </div>
     </footer>
 
-    <script src="site.js"></script>
+    <script src="site.js?v=2026-12-27a"></script>
 </body>
 </html>

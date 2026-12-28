@@ -23,7 +23,9 @@ Editing by hand (no code changes needed)
   * a post on X: just the post link, e.g. {"url": "https://x.com/ChuckGrassley/status/1234567890",
     "until": "2026-12-31"}. Text, author and date are filled in automatically.
   * anything else: {"title", "url", "source", "date" (YYYY-MM-DD)}.
-  Optional on any entry: "until" (YYYY-MM-DD, stop featuring after this date),
+  Pins expire 30 days after their date (MAX_PIN_DAYS), whatever "until" says; after that the
+  item can still appear as an ordinary story while it is under MAX_AGE_DAYS old.
+  Optional on any entry: "until" (YYYY-MM-DD, stop featuring sooner than 30 days),
   "icon": "capitol" (Capitol icon, for congressional items) or "logo": "assets/news/<file>".
 - data/news_blocklist.json: {"sources": [...], "urls": [...], "title_contains": [...]}.
 """
@@ -72,6 +74,7 @@ STRICT = re.compile(r"\bFOIA\b|freedom of information|public records? requests?|
 BILL_TITLE = re.compile(r"\bFOIA\b|freedom of information|open government|\bOPEN Government\b", re.I)
 
 MAX_AGE_DAYS = 120
+MAX_PIN_DAYS = 30       # a pinned item stops being featured 30 days after its date, even if "until" is later
 BILL_SCAN_SECONDS = 240  # at most about 4 minutes of Congress.gov paging per run
 MAX_ITEMS = 30          # stored; the homepage carousel shows 10
 MAX_BYTES = 5_000_000   # refuse unusually large responses
@@ -301,6 +304,16 @@ def x_post(url):
             "date": d.isoformat() if d else None}
 
 
+def expired_pin(entry_date, cached):
+    """A pin is featured for at most MAX_PIN_DAYS after its date (the entry's own date, or for a
+    post on X the date filled in on an earlier run). Undated pins rely on "until" alone."""
+    d = entry_date or (cached or {}).get("date")
+    try:
+        return bool(d) and date.fromisoformat(d) + timedelta(days=MAX_PIN_DAYS) < TODAY
+    except ValueError:
+        return False
+
+
 def pinned_items(previous_pinned):
     cache = {p["url"]: p for p in previous_pinned}
     out = []
@@ -311,8 +324,9 @@ def pinned_items(previous_pinned):
             continue
         if until and date.fromisoformat(until) < TODAY:
             continue
+        # Past 30 days: no longer featured, but kept as an ordinary story (subject to MAX_AGE_DAYS).
         item = {"kind": "news", "title": clean(p.get("title", "")), "url": url, "source": clean(p.get("source", ""), 80),
-                "date": p.get("date"), "pinned": True}
+                "date": p.get("date"), "pinned": not expired_pin(p.get("date"), cache.get(url))}
         if X_POST.match(url):
             item["kind"] = "post"
             if not item["title"]:
@@ -366,6 +380,13 @@ def main():
         print("skip  Congress.gov: no CONGRESS_API_KEY set")
         collected.extend(bill_items(load_json(BILLS, {})))
 
+    hand_picked = pinned_items([i for i in prev_items if i.get("pinned") or i.get("hand_picked")])
+    for i in hand_picked:
+        if not i["pinned"]:
+            i.pop("pinned")
+            i["hand_picked"] = True  # remembered so a post on X keeps its cached text next run
+            collected.append(i)
+
     block = load_json(BLOCKLIST, {})
     b_sources = set(block.get("sources", []))
     b_urls = set(block.get("urls", []))
@@ -384,7 +405,7 @@ def main():
         seen_urls.add(i["url"]); seen_titles.add(key_t)
         items.append(i)
 
-    pinned = pinned_items([i for i in prev_items if i.get("pinned")])
+    pinned = [i for i in hand_picked if i.get("pinned")]
     pinned_urls = {p["url"] for p in pinned}
     items = (pinned + [i for i in items if i["url"] not in pinned_urls])[:MAX_ITEMS]
     items = [{k: v for k, v in i.items() if v is not None} for i in items]

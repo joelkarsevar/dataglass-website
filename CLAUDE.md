@@ -8,8 +8,8 @@ Repo: `joelkarsevar/dataglass-website` (GitHub Pages, custom domain via `CNAME`)
 
 ## 0. How to work with Joel (read first)
 
-- **Plan before code.** Before editing any file, list the changes you intend to make (which files, what changes, why) and wait for approval. Small follow-up fixes inside an approved plan are fine.
-- **Show visual options before committing to one.** For design and logo work, produce two or three options side by side (for example a throwaway `preview_*.html`) so Joel can pick. Never commit `preview_*.html` files.
+- **Just do it.** When Joel asks for something, make the changes without asking for approval first, then summarize what changed. Joel reviews every change in GitHub Desktop before pushing, so that is the checkpoint. Only stop and ask for: a big design direction with no obvious best answer, deleting content or features, anything that costs money or needs an account, or a request that is genuinely unclear. (Changed Dec 27, 2026 at Joel's request; previously every change needed approval.)
+- **Visual options only for big redesigns.** For a large redesign (new logo, new page layout) a throwaway `preview_*.html` with two or three options is still useful. For tweaks, pick the best option and say what you chose. Never commit `preview_*.html` files.
 - **Test before saying it is done.** Serve the site locally (`python -m http.server 8000` from the repo root, then open http://localhost:8000) and check the changed pages in a browser at desktop width and at about 375px phone width. Check the browser console for errors.
 - **Do not commit or push unless asked.** Joel reviews and pushes.
 - **Pull first.** The news workflow commits `data/news.json` and `data/foia_bills.json` to `main` most days. At the start of every session, check that the local copy is up to date (GitHub Desktop: Fetch origin, then Pull origin) before editing, or Joel's next push will be rejected.
@@ -22,7 +22,7 @@ Repo: `joelkarsevar/dataglass-website` (GitHub Pages, custom domain via `CNAME`)
 
 1. Commit the changes and push to `main`. GitHub Pages republishes in about a minute.
 2. If the live site looks old or unstyled, hard refresh (Ctrl/Cmd+Shift+R) or test in an incognito window. Browsers cache CSS/JS/JSON aggressively.
-3. Cache-busting: every page loads `assets/explore.js?v=2026-11-27a`, `agency.html` loads `assets/agency.js?v=2026-11-27a`, and each page loads its own `assets/pages/<page>.js?v=2026-11-27a`. Every page loads `site.css?v=2026-11-28a` (index.html also loads `assets/pages/news.js?v=2026-11-28a`), and every explorer page loads `assets/explore.css?v=2026-11-27c`. When you change any of these files, bump the `?v=` value in every page that loads it, so visitors never pair new HTML with an old cached script (that mismatch left Overview stuck on "Loading..." on Oct 12, 2026). Other stylesheets do not have the tag yet; add it when touching them.
+3. Cache-busting: every page loads `assets/explore.js?v=2026-11-27a`, `agency.html` loads `assets/agency.js?v=2026-11-27a`, and each page loads its own `assets/pages/<page>.js?v=2026-11-27a`. Every page loads `site.css?v=2026-12-27a` and `site.js?v=2026-12-27a` (index.html also loads `assets/pages/news.js?v=2026-12-27a`), and every explorer page loads `assets/explore.css?v=2026-11-27c`. When you change any of these files, bump the `?v=` value in every page that loads it, so visitors never pair new HTML with an old cached script (that mismatch left Overview stuck on "Loading..." on Oct 12, 2026). Other stylesheets do not have the tag yet; add it when touching them.
 
 Rules:
 - `index.html` must sit at the repo root, not in a subfolder. (This broke the site once: files ended up in an `index/` folder and the root showed the Jekyll README.)
@@ -89,7 +89,9 @@ Which stylesheet does a page use?
 - `agency.html`: all of the above plus `assets/agency.css` and `assets/agency.js`.
 
 Third-party scripts:
-- Lottie player 2.0.12, self-hosted at `assets/vendor/lottie-player-2.0.12.js` (homepage only). To upgrade, download the new exact version into `assets/vendor/` and update the `<script>` tag.
+- Lottie player 2.0.12, self-hosted at `assets/vendor/lottie-player-2.0.12.js` (homepage only). There is no `<script>` tag for it: `site.js` injects it when the first `<lottie-player>` comes within 800px of the screen (it is about 380 KB). To upgrade, download the new exact version into `assets/vendor/` and update the path in `site.js`.
+- On index.html, Chart.js, `explore.js` and `index.js` load with `defer` (they run in that order after the page is drawn). Keep all three deferred, or none: a deferred Chart.js with a non-deferred index.js gives `Chart is not defined`.
+- Images below the news section on index.html carry `loading="lazy" decoding="async"`; add the same to new below-the-fold images.
 - Chart.js 4.5.1 from cdnjs on every page that draws charts (all except powerbi-reports), with `integrity="sha512-WoViKhKD4qI2WruSZqv9+kvM4WfFhUMQCLN4QlDTt5aU56fLQy2gYoxWIqlEnXqJy/+Ac5q/hk1oWfqnMDhwMA=="`, `crossorigin="anonymous"` and `referrerpolicy="no-referrer"`. If Chart.js is ever upgraded, the hash must change on all 9 pages or every chart breaks.
 
 ---
@@ -174,7 +176,7 @@ Delta colors on KPI cards: backlog or cost going up is red, down is green. Volum
 ### Logo
 - `dataglass-logo-white.svg` and `dataglass-logo-navy.svg` are generated by `scripts/build_logo.py`; do not hand-edit them. Joel's choice (Nov 2026): the original glass bars unchanged (transparency and all 15 grid lines are the point, they "resemble glass"), with the wordmark in Inter, "DATA" Bold and "GLASS" Light, converted to outlines so it renders the same on every device. Inter is SIL OFL 1.1, which allows this.
 - Layout: bars in a 75x80 box; wordmark 18 units to the right; top of "DATA" capitals = top of the tallest bar, "GLASS" baseline = bottom of the bars. The viewBox is trimmed to the artwork (no built-in empty space), so CSS `height` is the visible size.
-- Sizes in use: nav 34px (30px at laptop width), hero 104px (76px on phones), footer 68px, Experience card max-height 72px, og-image 140px.
+- Sizes in use: nav 40px (36px at laptop width), hero 104px (76px on phones), footer 68px, Experience card max-height 72px, og-image 140px.
 - Logo `<img>` tags carry `?v=2026-11-27`; bump it whenever the logo files change.
 - Not updated yet (no page uses them): `dataglass-icon-white.svg`, `dataglass-logo-navy-on-white.png`, `dataglass-logo-white-on-navy.png`, `data-glass-logo-400x150-icon.png` still show the old wordmark.
 - Staggered fade-in, and a glass sheen that runs once when the chart panel scrolls into view (`glass-sweep-active` on `.def-chart-panel`). A `prefers-reduced-motion` fallback disables it.
@@ -251,7 +253,7 @@ Going forward:
 
 ## 10. Work queue (from the Nov 27, 2026 review)
 
-Plan each item and get approval before coding (section 0).
+Work through items directly (section 0); ask only for big design calls.
 
 ### A. Security (remaining)
 Items 1 to 4 and 6 were done on Nov 27, 2026 (see change log).
@@ -272,7 +274,8 @@ Still open, propose before doing: a compact mark for a LinkedIn avatar; one-colo
 
 ### D. FOIA in the News (built Nov 28, 2026)
 How it works:
-- Homepage carousel between the Power BI callout and Resources: 10 items, 4 visible on desktop (3 laptop, 2 tablet, 1 phone), max 3 per source, pinned first. Eased arrow glide, gentle scroll snapping, mouse drag with momentum, edge fades, small bounce at the ends, staggered entrance; all motion off under `prefers-reduced-motion`. Hides itself if data/news.json fails to load.
+- Homepage carousel between the Power BI callout and Resources: 10 items, 4 visible on desktop (3 laptop, 2 tablet, 1 phone), max 3 per source, pinned first. Arrows sit left and right of the cards (`.news-stage` grid; on phones under 640px they float over the card edges); a full-width scroll bar under the cards (`#news-scrollbar`) can be dragged or clicked. Eased arrow glide, gentle scroll snapping, mouse drag with momentum, wide soft edge fades (96px, 56px on phones), small bounce at the ends, staggered entrance; all motion off under `prefers-reduced-motion`.
+- Pinned items are featured for at most 30 days from their date (`MAX_PIN_DAYS` in fetch_news.py), even if `until` is later; after that they stay as ordinary stories (marked `hand_picked` in news.json) until the 120-day cutoff. Hides itself if data/news.json fails to load.
 - Card design approved by Joel (v3): navy banner with glass grid and the source logo in a white badge, uniform white date pill, "Featured" / "Bill" / "Post on X" tag, source name, bold title, footer with publisher domain and Read. No per-source color stripes or dots (Joel found them clunky).
 - Sources (scripts/fetch_news.py SOURCES): NARA OGIS blog, Federal News Network and FedScoop FOIA tags, National Security Archive (all items); MuckRock (broad FOIA keywords); RCFP, Freedom of the Press Foundation, EFF, EPIC (strict: FOIA terms in title or summary opening; EPIC "Outlet: headline" round-ups skipped). Items older than 120 days dropped.
 - Tested and rejected sources: Google News (feed terms are for personal, non-commercial use; Joel chose to leave it out), FOIA Advisor and DOJ OIP (no feed), Open The Government, POGO, American Oversight (feed broken or empty), NFOIC, the FOIA Project (inactive), Nextgov, GovExec, GAO, Knight Institute (no FOIA items). Judicial Watch works but is politically aligned; left out pending Joel's call.
@@ -319,6 +322,15 @@ Agency profile links: `data/agency_detail.json` is keyed by short slugs (`va`, `
 ---
 
 ## 13. Change log
+
+### Dec 27, 2026: news carousel, logo, speed
+- Working rule changed (section 0): make requested changes without asking first; Joel reviews in GitHub Desktop.
+- FOIA in the News: softer, wider edge fades; arrows moved from the toolbar to the sides of the cards; new draggable/clickable scroll bar under the cards (replaces the small toolbar progress line). Files: index.html, site.css, assets/pages/news.js.
+- fetch_news.py: pins expire 30 days after their date; expired pins stay as ordinary stories. Tested with the current Grassley pin (featured through Dec 25). The live news.json updates on the next daily run.
+- Nav logo 34px to 40px (36px at laptop width).
+- Speed: Lottie player loads on demand from site.js instead of blocking in `<head>`; Chart.js, explore.js and index.js deferred; VA seal, Army seal, American University and Sunshine Week PNGs resized to 256px (about 1.3 MB down to 0.25 MB); below-the-fold homepage images lazy-load.
+- Cache tags: site.css and site.js `?v=2026-12-27a` on all 10 pages; news.js `?v=2026-12-27a`.
+- Tested with headless Edge at 1366px, 768px and 375px: chart and stats load with the deferred scripts, cards and arrows lay out correctly, no horizontal page scroll.
 
 ### Nov 28, 2026: FOIA in the News (work queue D)
 - New homepage section `#news` (index.html), styles in site.css ("FOIA in the News" block), script `assets/pages/news.js`. Content inserted with createElement/textContent only; https links only; logos only from assets/news/.

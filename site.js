@@ -1,3 +1,22 @@
+// Lottie player (about 380 KB) is only needed for the animated Services icons, so load it
+// when the first <lottie-player> comes within about one screen of view, not on page load.
+(function () {
+    var first = document.querySelector('lottie-player');
+    if (!first) return;
+    var loaded = false;
+    function load() {
+        if (loaded) return; loaded = true;
+        var s = document.createElement('script');
+        s.src = 'assets/vendor/lottie-player-2.0.12.js';
+        document.head.appendChild(s);
+    }
+    if (!('IntersectionObserver' in window)) { load(); return; }
+    var io = new IntersectionObserver(function (entries) {
+        if (entries.some(function (e) { return e.isIntersecting; })) { io.disconnect(); load(); }
+    }, { rootMargin: '800px 0px' });
+    io.observe(first);
+})();
+
 // Service cards hover effect
         document.querySelectorAll('.service-card').forEach(card => {
             card.addEventListener('mouseenter', function() {

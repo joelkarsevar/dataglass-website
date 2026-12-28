@@ -85,6 +85,7 @@
     var track = document.getElementById('news-track'), viewport = document.getElementById('news-viewport');
     var prev = document.getElementById('news-prev'), next = document.getElementById('news-next');
     var count = document.getElementById('news-count'), bar = document.getElementById('news-progress');
+    var scrollbar = document.getElementById('news-scrollbar');
     var atStart = true, atEnd = false, moved = false, settleTimer = null, anim = null;
 
     function maxLeft() { return track.scrollWidth - track.clientWidth; }
@@ -160,6 +161,35 @@
     }, { passive: true });
     window.addEventListener('resize', update);
 
+    // Scroll bar under the cards: drag the thumb to scrub, click the bar to glide there.
+    var scrub = null;
+    scrollbar.addEventListener('pointerdown', function (e) {
+        if (e.button !== 0) return;
+        var rect = scrollbar.getBoundingClientRect(), ratio = track.scrollWidth / rect.width;
+        if (e.target === bar) {
+            if (anim) { cancelAnimationFrame(anim); anim = null; track.classList.remove('animating'); }
+            scrub = { x: e.clientX, left: track.scrollLeft, ratio: ratio, id: e.pointerId };
+            scrollbar.setPointerCapture(e.pointerId);
+            scrollbar.classList.add('dragging'); track.classList.add('animating'); // no snapping mid-scrub
+        } else {
+            // Center the visible window on the click point.
+            glideTo((e.clientX - rect.left) * ratio - track.clientWidth / 2);
+        }
+        e.preventDefault();
+    });
+    scrollbar.addEventListener('pointermove', function (e) {
+        if (!scrub || e.pointerId !== scrub.id) return;
+        track.scrollLeft = scrub.left + (e.clientX - scrub.x) * scrub.ratio;
+    });
+    function endScrub(e) {
+        if (!scrub || e.pointerId !== scrub.id) return;
+        scrub = null;
+        scrollbar.classList.remove('dragging'); track.classList.remove('animating');
+        glideTo(nearestStart(track.scrollLeft));
+    }
+    scrollbar.addEventListener('pointerup', endScrub);
+    scrollbar.addEventListener('pointercancel', endScrub);
+
     // Click-and-drag with momentum for mouse users (touch and trackpads scroll natively).
     var drag = null, suppressClick = false;
     track.addEventListener('pointerdown', function (e) {
@@ -203,7 +233,7 @@
         // Logo stack and credit line: every feed source in the list (pinned posts and bills excluded).
         var seen = {}, stack = document.getElementById('news-stack'), names = [];
         items.forEach(function (i) {
-            if (i.kind === 'post' || i.kind === 'bill' || i.pinned || !i.source || seen[i.source]) return;
+            if (i.kind === 'post' || i.kind === 'bill' || i.pinned || i.hand_picked || !i.source || seen[i.source]) return;
             seen[i.source] = 1; names.push(i.source);
             if (stack.children.length < 6) { var s = el('span'); s.title = i.source; s.appendChild(logoEl(i)); stack.appendChild(s); }
         });
