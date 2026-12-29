@@ -929,11 +929,12 @@ html, body {
         /* Soft white fades on the edges that still have more cards. Wide, with an
            eased curve, so cards dissolve gradually instead of hitting a hard edge. */
         .news-viewport::before, .news-viewport::after {
-            content: ''; position: absolute; top: 0; bottom: 14px; width: 96px; z-index: 2; pointer-events: none;
+            content: ''; position: absolute; top: 0; bottom: 14px; width: 56px; z-index: 2; pointer-events: none;
             opacity: 0; transition: opacity .6s ease;
         }
-        .news-viewport::before { left: 0; background: linear-gradient(90deg, rgba(255,255,255,.92) 0%, rgba(255,255,255,.7) 25%, rgba(255,255,255,.35) 55%, rgba(255,255,255,.1) 80%, rgba(255,255,255,0) 100%); }
-        .news-viewport::after { right: 0; background: linear-gradient(270deg, rgba(255,255,255,.92) 0%, rgba(255,255,255,.7) 25%, rgba(255,255,255,.35) 55%, rgba(255,255,255,.1) 80%, rgba(255,255,255,0) 100%); }
+        /* Kept light on purpose (Joel, Dec 28): a hint that more cards follow, not a wall. */
+        .news-viewport::before { left: 0; background: linear-gradient(90deg, rgba(255,255,255,.6) 0%, rgba(255,255,255,.3) 45%, rgba(255,255,255,0) 100%); }
+        .news-viewport::after { right: 0; background: linear-gradient(270deg, rgba(255,255,255,.6) 0%, rgba(255,255,255,.3) 45%, rgba(255,255,255,0) 100%); }
         .news-viewport.more-left::before, .news-viewport.more-right::after { opacity: 1; }
 
         /* Scroll bar under the cards: shows position, click to jump, drag the thumb. */
@@ -956,7 +957,7 @@ html, body {
             .news-arrow.next { right: 4px; }
             .news-arrow:disabled { opacity: 0; pointer-events: none; }
             .news-scrollbar { max-width: none; }
-            .news-viewport::before, .news-viewport::after { width: 56px; }
+            .news-viewport::before, .news-viewport::after { width: 36px; }
         }
 
         .news-track {
