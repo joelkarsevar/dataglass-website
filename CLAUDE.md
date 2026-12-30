@@ -22,7 +22,7 @@ Repo: `joelkarsevar/dataglass-website` (GitHub Pages, custom domain via `CNAME`)
 
 1. Commit the changes and push to `main`. GitHub Pages republishes in about a minute.
 2. If the live site looks old or unstyled, hard refresh (Ctrl/Cmd+Shift+R) or test in an incognito window. Browsers cache CSS/JS/JSON aggressively.
-3. Cache-busting: every page loads `assets/explore.js?v=2026-11-27a`, `agency.html` loads `assets/agency.js?v=2026-11-27a`, and each page loads its own `assets/pages/<page>.js?v=2026-11-27a`. Every page loads `site.css?v=2026-12-29e` and `site.js?v=2026-12-29a` (index.html also loads `assets/pages/news.js?v=2026-12-27a`, and its own `assets/pages/index.js?v=2026-12-29e`), and every explorer page loads `assets/explore.css?v=2026-12-29a`. When you change any of these files, bump the `?v=` value in every page that loads it, so visitors never pair new HTML with an old cached script (that mismatch left Overview stuck on "Loading..." on Oct 12, 2026). Other stylesheets do not have the tag yet; add it when touching them.
+3. Cache-busting: every page loads `assets/explore.js?v=2026-11-27a`, `agency.html` loads `assets/agency.js?v=2026-11-27a`, and each page loads its own `assets/pages/<page>.js?v=2026-11-27a`. Every page loads `site.css?v=2026-12-29f` and `site.js?v=2026-12-29a` (index.html also loads `assets/pages/news.js?v=2026-12-27a`, and its own `assets/pages/index.js?v=2026-12-29e`), and every explorer page loads `assets/explore.css?v=2026-12-29a`. When you change any of these files, bump the `?v=` value in every page that loads it, so visitors never pair new HTML with an old cached script (that mismatch left Overview stuck on "Loading..." on Oct 12, 2026). Other stylesheets do not have the tag yet; add it when touching them.
 
 Rules:
 - `index.html` must sit at the repo root, not in a subfolder. (This broke the site once: files ended up in an `index/` folder and the root showed the Jekyll README.)
@@ -341,7 +341,8 @@ Agency profile links: `data/agency_detail.json` is keyed by short slugs (`va`, `
 - Footnote under the columns is fixed text: "Fiscal years run from October 1 to September 30. Source: United States Department of Justice, Annual FOIA Reports."
 - Homepage agency search uses a custom dark suggestion list (`.fx-suggest`, ARIA combobox with arrow keys, Enter, Escape) instead of a `<datalist>`, which browsers always draw white. Matches names and abbreviations, names starting with the text first, 8 at most.
 - Previews made, not committed: `preview_title.html` (title options A, B, C), `preview_dark.html` and `preview_dark_overview.html` (whole-site dark mode sample).
-- Cache tags: site.css `?v=2026-12-29e` and site.js `?v=2026-12-29a` on all 10 pages; explore.css `?v=2026-12-29a` on the 8 explorer-style pages; index.js `?v=2026-12-29e`.
+- Resources: the three FOIA.gov seals now fill their 95px box like the other logos. `FOIA Logo.png` is 1200x800 with the 600x600 seal in the middle, so it is shown at 200% width (`.link-icon-seal`) and the blank margin is clipped; the old inline `width: 175%` left the seal about 83px.
+- Cache tags: site.css `?v=2026-12-29f` and site.js `?v=2026-12-29a` on all 10 pages; explore.css `?v=2026-12-29a` on the 8 explorer-style pages; index.js `?v=2026-12-29e`.
 - Tested in headless Edge at 1366px and 375px, every year FY2021 to FY2025 checked for numbers, sentences and label placement; 127 agency names load in the search; news carousel unaffected.
 
 ### Dec 28, 2026: news fade, skills, Explorer homepage preview

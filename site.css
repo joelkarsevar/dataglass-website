@@ -1312,6 +1312,16 @@ html, body {
             object-fit: contain;
         }
 
+        /* FOIA Logo.png is 1200x800 with the seal (600x600) in the middle and blank space
+           around it. At 200% width the seal itself fills the 95px box like the other logos;
+           the blank margin is clipped by the box's overflow: hidden. */
+        .link-icon img.link-icon-seal {
+            width: 200%;
+            height: auto;
+            max-width: none;
+            flex-shrink: 0;
+        }
+
         .link-content {
             flex: 1;
             display: flex;
