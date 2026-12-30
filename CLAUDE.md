@@ -22,7 +22,7 @@ Repo: `joelkarsevar/dataglass-website` (GitHub Pages, custom domain via `CNAME`)
 
 1. Commit the changes and push to `main`. GitHub Pages republishes in about a minute.
 2. If the live site looks old or unstyled, hard refresh (Ctrl/Cmd+Shift+R) or test in an incognito window. Browsers cache CSS/JS/JSON aggressively.
-3. Cache-busting: every page loads `assets/explore.js?v=2026-11-27a`, `agency.html` loads `assets/agency.js?v=2026-11-27a`, and each page loads its own `assets/pages/<page>.js?v=2026-11-27a`. Every page loads `site.css?v=2026-12-28a` and `site.js?v=2026-12-27a` (index.html also loads `assets/pages/news.js?v=2026-12-27a`), and every explorer page loads `assets/explore.css?v=2026-11-27c`. When you change any of these files, bump the `?v=` value in every page that loads it, so visitors never pair new HTML with an old cached script (that mismatch left Overview stuck on "Loading..." on Oct 12, 2026). Other stylesheets do not have the tag yet; add it when touching them.
+3. Cache-busting: every page loads `assets/explore.js?v=2026-11-27a`, `agency.html` loads `assets/agency.js?v=2026-11-27a`, and each page loads its own `assets/pages/<page>.js?v=2026-11-27a`. Every page loads `site.css?v=2026-12-29e` and `site.js?v=2026-12-29a` (index.html also loads `assets/pages/news.js?v=2026-12-27a`, and its own `assets/pages/index.js?v=2026-12-29e`), and every explorer page loads `assets/explore.css?v=2026-12-29a`. When you change any of these files, bump the `?v=` value in every page that loads it, so visitors never pair new HTML with an old cached script (that mismatch left Overview stuck on "Loading..." on Oct 12, 2026). Other stylesheets do not have the tag yet; add it when touching them.
 
 Rules:
 - `index.html` must sit at the repo root, not in a subfolder. (This broke the site once: files ended up in an `index/` folder and the root showed the Jekyll README.)
@@ -35,7 +35,7 @@ Rules:
 
 ```
 / (repo root)
-  index.html              Homepage (hero, FOIA Data feature, Power BI callout, resources, NexGen, services, experience, about/contact)
+  index.html              Homepage (hero, "The state of FOIA" findings, "Explore for yourself", Power BI callout, resources, NexGen, services, experience, about/contact)
   overview.html           Explorer: Overview (KPI flip cards, charts, storylines)
   trends.html             Explorer: Trends (government-wide over time, compare tool)
   rankings.html           Explorer: Rankings (scores, awards, leaderboards, heat map)
@@ -48,6 +48,8 @@ Rules:
   site.css / site.js      Homepage and shared top-nav styles and behavior
   CLAUDE.md               This file
   CNAME                   Custom domain (do not delete)
+  .gitignore              Keeps preview_*.html and __pycache__ out of commits
+  .claude/skills/         data-glass-design/SKILL.md: design and data-storytelling playbook for this site
   dataglass-favicon.svg   Browser-tab icon on every page: navy on light tabs, white on dark tabs (media query inside the SVG)
   og-image.png            1200x630 link-preview image for LinkedIn etc. (og:image in index.html). Generated, do not hand-edit
   assets/
@@ -90,9 +92,9 @@ Which stylesheet does a page use?
 
 Third-party scripts:
 - Lottie player 2.0.12, self-hosted at `assets/vendor/lottie-player-2.0.12.js` (homepage only). There is no `<script>` tag for it: `site.js` injects it when the first `<lottie-player>` comes within 800px of the screen (it is about 380 KB). To upgrade, download the new exact version into `assets/vendor/` and update the path in `site.js`.
-- On index.html, Chart.js, `explore.js` and `index.js` load with `defer` (they run in that order after the page is drawn). Keep all three deferred, or none: a deferred Chart.js with a non-deferred index.js gives `Chart is not defined`.
+- index.html does not load Chart.js (since Dec 29, 2026): its five-year lines are inline SVG drawn by `index.js`. `explore.js` and `index.js` load with `defer`, in that order; keep both deferred.
 - Images below the news section on index.html carry `loading="lazy" decoding="async"`; add the same to new below-the-fold images.
-- Chart.js 4.5.1 from cdnjs on every page that draws charts (all except powerbi-reports), with `integrity="sha512-WoViKhKD4qI2WruSZqv9+kvM4WfFhUMQCLN4QlDTt5aU56fLQy2gYoxWIqlEnXqJy/+Ac5q/hk1oWfqnMDhwMA=="`, `crossorigin="anonymous"` and `referrerpolicy="no-referrer"`. If Chart.js is ever upgraded, the hash must change on all 9 pages or every chart breaks.
+- Chart.js 4.5.1 from cdnjs on every page that draws charts (all except index and powerbi-reports), with `integrity="sha512-WoViKhKD4qI2WruSZqv9+kvM4WfFhUMQCLN4QlDTt5aU56fLQy2gYoxWIqlEnXqJy/+Ac5q/hk1oWfqnMDhwMA=="`, `crossorigin="anonymous"` and `referrerpolicy="no-referrer"`. If Chart.js is ever upgraded, the hash must change on all 8 pages or every chart breaks.
 
 ---
 
@@ -103,11 +105,12 @@ Third-party scripts:
 - Explorer tab bar (sticky, under the nav): Overview, Trends, Rankings, Compare, Exemptions, Components. It also holds the agency search (datalist, Enter button, "/" keyboard shortcut). Wired up by `Explorer.initChrome()` in `explore.js`. Search navigates to `agency.html?a=<slug>`.
 - The nav and tab bar are repeated in every HTML file. There is no include system. A nav change means editing every page.
 
-Nav height is currently 48px with a 32px logo. These four values must change together or the sticky tab bar will overlap or leave a gap:
-1. `site.css` nav height (around line 53)
-2. `site.css` page `padding-top` (around line 251)
-3. `assets/explore.css` sticky tab bar `top: 48px`
-4. `site.js` `navHeight = 48`
+Nav height is 56px (since Dec 29, 2026; was 48px) with a 40px logo (36px at laptop width), centered with even space above and below. These values must change together or the sticky tab bar will overlap or leave a gap:
+1. `site.css` `.nav-container` height
+2. `site.css` page `padding-top`
+3. `site.css` mobile `.nav-menu` `top`
+4. `assets/explore.css` sticky tab bar `.explorer-tabbar-wrap` `top: 56px`
+5. `site.js` `navHeight = 56`
 
 ---
 
@@ -166,12 +169,12 @@ Delta colors on KPI cards: backlog or cost going up is red, down is green. Volum
 - Every textured section uses the same 40px square grid with a fixed `background-size: 40px 40px`. Never use a grid image without a fixed size: the browser stretches it to each section's height and the squares come out different sizes (that was the original bug: hero ~44px, About ~106px).
 - Navy sections with the grid (homepage hero, About, `.explorer-hero` on explorer pages): `::before` with 1px white lines at 7% opacity.
 - Light sections with the grid (Resources `.links-section`, `.services`): the same grid in navy `#1B365D` at 6% opacity, as an extra background layer.
-- Deliberately plain, as visual breaks between sections (Joel's choice): FOIA Data Explorer feature, NexGen, Experience. Homepage order is grid, plain, grid, plain, grid, plain, grid. Do not add the grid back to these.
+- Deliberately plain, as visual breaks between sections (Joel's choice): FOIA Data Explorer feature, NexGen, Experience. Do not add the grid back to these. On the homepage hero the grid fades out toward the dark Explorer feature below (CSS mask on `.hero.home-hero::before`).
 - A dot-grid texture was tried on the Explorer feature and dropped because it clashed with the hero grid.
 - `og-image.png` uses the same grid (60px squares, since LinkedIn shows it at about half size).
 
 ### Type scale
-`site.css` uses 7 sizes in `rem`: 2rem (section titles, hero h1), 1.5rem, 1.25rem (card titles), 1.125rem (intro text), 1rem (body), 0.875rem (small text, lists, buttons), 0.75rem (labels). Hero h1 is 1.5rem on phones. Only icons and arrows stay in `em` (they scale with their text), plus the mobile "Menu" button. Use these steps for new text; do not add new sizes.
+`site.css` uses 7 sizes in `rem`: 2rem (section titles, hero h1), 1.5rem, 1.25rem (card titles), 1.125rem (intro text), 1rem (body), 0.875rem (small text, lists, buttons), 0.75rem (labels). Hero h1 is 1.5rem on phones. Only icons and arrows stay in `em` (they scale with their text), plus the mobile "Menu" button. Use these steps for new text; do not add new sizes. Exceptions: 3.25rem (2.75rem on phones) for the big number in each homepage "state of FOIA" column (`.fs-big`), and 2.5rem for that section's title (`.fs-title`).
 
 ### Logo
 - `dataglass-logo-white.svg` and `dataglass-logo-navy.svg` are generated by `scripts/build_logo.py`; do not hand-edit them. Joel's choice (Nov 2026): the original glass bars unchanged (transparency and all 15 grid lines are the point, they "resemble glass"), with the wordmark in Inter, "DATA" Bold and "GLASS" Light, converted to outlines so it renders the same on every device. Inter is SIL OFL 1.1, which allows this.
@@ -179,7 +182,6 @@ Delta colors on KPI cards: backlog or cost going up is red, down is green. Volum
 - Sizes in use: nav 40px (36px at laptop width), hero 104px (76px on phones), footer 68px, Experience card max-height 72px, og-image 140px.
 - Logo `<img>` tags carry `?v=2026-11-27`; bump it whenever the logo files change.
 - Not updated yet (no page uses them): `dataglass-icon-white.svg`, `dataglass-logo-navy-on-white.png`, `dataglass-logo-white-on-navy.png`, `data-glass-logo-400x150-icon.png` still show the old wordmark.
-- Staggered fade-in, and a glass sheen that runs once when the chart panel scrolls into view (`glass-sweep-active` on `.def-chart-panel`). A `prefers-reduced-motion` fallback disables it.
 
 ### Overview KPI flip cards
 `.kpi-flip` > `.kpi-flip-inner` > front and back faces, 206px tall, `perspective` + `rotateY(180deg)` + `backface-visibility: hidden`. Flips on hover and on keyboard focus (`tabindex="0"`). Built by `flipCard(front, backTitle, back)` in overview.html. The grid uses `.kpi-grid-flip`: 4 across, 2 across under 1100px, 1 across under 768px.
@@ -284,6 +286,9 @@ How it works:
 - Not built (Joel chose option 1 only): a watchlist scraper for key offices' news pages (Grassley, Cornyn, Senate Judiciary, House Oversight).
 Setup Joel must do in GitHub: Settings > Actions > General > Workflow permissions > Read and write permissions; and add the `CONGRESS_API_KEY` secret.
 
+### F. Dark mode (later, Joel's call on Dec 29, 2026)
+Joel likes the whole-site dark mode sample (`preview_dark.html`, `preview_dark_overview.html`, built on the homepage "state of FOIA" navy palette) and wants it on the homepage, but only after the current light version is final; he has adjustments to make first. When picking it up: the overview charts hard-code light colors (`#666` ticks, `#F5F5F5` grid, `#555` legend in overview.js and `Explorer.baseChartOptions`), so a real dark mode needs those moved into shared settings, plus brighter `METRIC_COLORS` on dark.
+
 ### E. FOIA Data Explorer
 Joel will provide input later. Meanwhile, the known bugs below still apply.
 
@@ -305,7 +310,6 @@ Agency profile links: `data/agency_detail.json` is keyed by short slugs (`va`, `
 - Overview FY2025 Storylines: Joel was revising these separately.
 - Processing vs litigation colors disagree across pages (see section 5). Pick one scheme and apply it to `METRIC_COLORS`, the Overview donut and split bar, trends.html, and agency.js.
 - Overview chart changes from Oct 2026 were never checked with real Chart.js. Confirm the donuts, legends and dual axes in a browser.
-- Top nav thickness (48px): confirm it looks right.
 - Numbers Joel flagged as possibly incorrect: verify against source reports.
 - Rename ideas for the explorer section (not applied): The Glass House, Looking Glass, Sunlight Index, Full Disclosure, The Open Record, Clear Record, Through the Glass, Glass Ledger, The Transparency Lens, Data Unfiltered.
 
@@ -322,6 +326,29 @@ Agency profile links: `data/agency_detail.json` is keyed by short slugs (`va`, `
 ---
 
 ## 13. Change log
+
+### Dec 29, 2026: homepage leads with the FOIA Data Explorer
+- Replaced the homepage hero and the old Explorer feature (`.def-*` styles, Chart.js line chart, three stat tiles). New order: a shorter hero (logo plus the h1 "Federal FOIA data, made clear") whose grid fades into a deep-navy "The state of FOIA, FY2025" section, then a darker "Explore for yourself" band. Joel picked this layout from several previews (cards, scroll story, chapters, ledger, spotlight were shown and not chosen; he does not want card-style boxes here).
+- "The state of FOIA": three open columns divided by thin lines (no cards): requests received, requests past the legal deadline (backlog), total FOIA cost. Each has a big number, a context sentence and a five-year line. Year buttons (last five fiscal years) switch every number, sentence and chart. The change vs the prior year is labelled on the chart, always above the line (never in a bubble). Numbers count up and lines draw in once when the section comes into view; off under reduced motion.
+- Context sentences (Joel's preference: perspective, not a repeat of the YoY number) are generated in `assets/pages/index.js` from `data/govtwide_trends.json`: each year gets the most telling comparison rather than a fixed lookback: a record gets "double the volume of FY2021" (most recent year it has at least doubled), else "N% above the previous high in FYxx", else growth since FY2013; non-records get "second-highest on record since FY2013" or "the most since FYxx". Backlog records read "The highest year-end backlog on record since FY2013, more than double FY2021." Cost keeps "$405 per processed request, the lowest in 13 years of data". They roll forward automatically when a fiscal year is added.
+- Total cost replaced a FOIA staff finding at Joel's request (he will verify the `staff` field later). Colors on dark: requests #8FB8EA, backlog #FF9C94, cost #7FD3A8.
+- "Explore for yourself": larger white "Open the FOIA Data Explorer" button, agency search ("Or go straight to one agency", short slugs, message for unknown names), and a text list of the six views with Joel's wording (no illustrations).
+- Chart.js removed from index.html.
+- Top nav 48px to 56px so the logo has room above and below (section 3 lists every value that moved).
+- Title "The state of FOIA FY2025" echoes the logo wordmark: lead in bold, year in light weight with a frosted-glass gradient that glides in when the year changes (2.5rem, 2rem on phones; the year drops to its own line on phones).
+- The five-year lines are to scale: the vertical axis starts at zero (it used to zoom to the five-year range, which exaggerated changes, most visibly on cost).
+- Nav container is full width (was a centered 1400px box), so the logo sits at the left edge on wide screens too; 24px side padding.
+- Footnote under the columns is fixed text: "Fiscal years run from October 1 to September 30. Source: United States Department of Justice, Annual FOIA Reports."
+- Homepage agency search uses a custom dark suggestion list (`.fx-suggest`, ARIA combobox with arrow keys, Enter, Escape) instead of a `<datalist>`, which browsers always draw white. Matches names and abbreviations, names starting with the text first, 8 at most.
+- Previews made, not committed: `preview_title.html` (title options A, B, C), `preview_dark.html` and `preview_dark_overview.html` (whole-site dark mode sample).
+- Cache tags: site.css `?v=2026-12-29e` and site.js `?v=2026-12-29a` on all 10 pages; explore.css `?v=2026-12-29a` on the 8 explorer-style pages; index.js `?v=2026-12-29e`.
+- Tested in headless Edge at 1366px and 375px, every year FY2021 to FY2025 checked for numbers, sentences and label placement; 127 agency names load in the search; news carousel unaffected.
+
+### Dec 28, 2026: news fade, skills, Explorer homepage preview
+- FOIA in the News edge fades lighter and narrower (56px at 60% white, 36px on phones). site.css `?v=2026-12-28a` on all 10 pages.
+- The three FOIA.gov logos in Resources load eagerly again (no `loading="lazy"`) after Joel saw them look small; not reproduced locally.
+- Added `.gitignore` (preview_*.html, __pycache__) and the project skill `.claude/skills/data-glass-design/SKILL.md` (design and data-storytelling playbook; read it before design, chart or copy work). Joel installed the frontend-design and design plugins.
+- `preview_explorer.html` (not committed): homepage layout options; Joel picked option C (built Dec 29).
 
 ### Dec 27, 2026: news carousel, logo, speed
 - Working rule changed (section 0): make requested changes without asking first; Joel reviews in GitHub Desktop.
@@ -351,7 +378,7 @@ Agency profile links: `data/agency_detail.json` is keyed by short slugs (`va`, `
 - Type scale applied to 52 font sizes in `site.css` (section 5, "Type scale"); gray secondary text on section intros, resource cards and service lists darkened from #666 to #4A5568.
 - Nav logo: visible logo about 30px tall (was about 17px). The inline `style=""` on the nav logo in all 10 pages moved to `.nav-logo img`.
 - Phone fixes (both were on the live site before): the FOIA Data Explorer section was 51px wider than the screen and cut off its text (`.def-grid` now `minmax(0, 1fr)`); the closed mobile menu left a 40px strip under the nav and the open menu sat 22px too low (now `top: 48px`, padding only when open).
-- Cache-busting: `site.css?v=2026-11-27d` and `assets/explore.css?v=2026-11-27c` on every page that loads them.
+- Cache-busting: `site.css?v=2026-11-27d` and `assets/explore.css?v=2026-12-29a` on every page that loads them.
 
 ### Nov 27, 2026: light refresh, part 1 (work queue B)
 - New footer on all 10 pages: logo, short description, FOIA Data / Site / Connect link columns, and "Independent site. Not affiliated with any government agency." Index uses `#anchor` links, other pages `index.html#anchor`. Styles: `.footer-grid`, `.footer-brand`, `.footer-col`, `.footer-bottom` in `site.css`. The footer logo uses negative margins to offset the empty space in the logo SVG; remove them if the logo's viewBox is tightened.

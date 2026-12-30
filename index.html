@@ -19,9 +19,7 @@
     <!-- Favicon -->
     <link rel="icon" type="image/svg+xml" href="dataglass-favicon.svg">
     <!-- Lottie player (animated Services icons) is loaded by site.js only when Services nears the screen. -->
-    <link rel="stylesheet" href="site.css?v=2026-12-28a">
-    <!-- defer: download in parallel, run after the page is drawn (in order: Chart.js, explore.js, index.js) -->
-    <script defer src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.5.1/chart.umd.min.js" integrity="sha512-WoViKhKD4qI2WruSZqv9+kvM4WfFhUMQCLN4QlDTt5aU56fLQy2gYoxWIqlEnXqJy/+Ac5q/hk1oWfqnMDhwMA==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+    <link rel="stylesheet" href="site.css?v=2026-12-29e">
 </head>
 <body>
     <!-- Navigation Bar -->
@@ -84,43 +82,80 @@
     </nav>
 
     <main>
-        <section id="home" class="hero">
+        <section id="home" class="hero home-hero">
             <div class="full-width-container">
                 <div class="hero-content">
                     <img class="hero-logo" src="dataglass-logo-white.svg?v=2026-11-27" alt="Data Glass LLC">
-                    <h1>Federal FOIA Data Solutions</h1>
-                    <p>Transforming government transparency through advanced data analysis</p>
+                    <h1>Federal FOIA data, made clear</h1>
                 </div>
             </div>
         </section>
 
-
         <!-- ============================================
-             FOIA Data Explorer - premiere feature section
+             FOIA Data Explorer feature: "The state of FOIA" findings + "Explore for yourself".
+             The numbers below are the FY2025 values; assets/pages/index.js recalculates every
+             number, sentence and chart from data/govtwide_trends.json and lets visitors switch years.
         ============================================ -->
-        <section id="data-explorer-feature" class="data-explorer-feature">
+        <section id="data-explorer-feature" class="foia-story" aria-labelledby="foia-story-heading">
             <div class="container">
-                <div class="def-grid">
-                    <div class="def-copy">
-                        <h2>FOIA Data Explorer</h2>
-                        <p>Explore annual FOIA data dating back to FY 2013 across categories like request volume, backlog, cost, exemptions, and more.</p>
-                        <a href="overview.html" class="def-cta">Take Me to the Data →</a>
-                        <div class="def-stats" id="def-stats">
-                            <div class="def-stat"><div class="def-stat-label">Loading…</div></div>
-                        </div>
+                <div class="fs-head">
+                    <h2 id="foia-story-heading" class="fs-title"><span class="fs-title-lead">The state of FOIA</span> <span class="fs-title-year" id="fs-year">FY2025</span></h2>
+                    <div class="fs-years" id="fs-years" role="group" aria-label="Choose a fiscal year"></div>
+                </div>
+                <div class="fs-cols" aria-live="polite">
+                    <div class="fs-col" style="--c: #8FB8EA">
+                        <div class="fs-kicker">Requests received</div>
+                        <div class="fs-big" id="fs-received-big">1,707,197</div>
+                        <p id="fs-received-text">A record 1.7 million requests in FY2025, double the volume of FY2021.</p>
+                        <div class="fs-chart" id="fs-received-chart"></div>
                     </div>
-                    <div class="def-chart-panel">
-                        <div class="def-chart-label">Requests Received, FY2013-Present</div>
-                        <div class="def-chart-canvas-wrap">
-                            <canvas id="def-chart"></canvas>
-                        </div>
+                    <div class="fs-col" style="--c: #FF9C94">
+                        <div class="fs-kicker">Requests past the legal deadline</div>
+                        <div class="fs-big" id="fs-backlog-big">339,671</div>
+                        <p id="fs-backlog-text">The highest year-end backlog on record since FY2013, more than double FY2021.</p>
+                        <div class="fs-chart" id="fs-backlog-chart"></div>
+                    </div>
+                    <div class="fs-col" style="--c: #7FD3A8">
+                        <div class="fs-kicker">Total FOIA cost</div>
+                        <div class="fs-big" id="fs-cost-big">$661.4M</div>
+                        <p id="fs-cost-text">Agencies spent $661.4 million on FOIA in FY2025, or $405 per processed request, the lowest in 13 years of data.</p>
+                        <div class="fs-chart" id="fs-cost-chart"></div>
                     </div>
                 </div>
+                <p class="fs-foot" id="fs-foot">Fiscal years run from October 1 to September 30. Source: United States Department of Justice, Annual FOIA Reports.</p>
+            </div>
+        </section>
+
+        <section class="foia-explore" aria-labelledby="foia-explore-heading">
+            <div class="container fx-grid">
+                <div class="fx-intro">
+                    <h2 id="foia-explore-heading">Explore for yourself</h2>
+                    <p>Explore 13 years of federal FOIA data with the Data Glass FOIA Data Explorer. Pick a view, or go straight to one agency.</p>
+                    <a class="fx-open" href="overview.html">Open the FOIA Data Explorer
+                        <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11M11 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+                    <p class="fx-or">Or go straight to one agency</p>
+                    <form class="fx-search" id="fx-search" role="search">
+                        <div class="fx-combo">
+                            <input type="text" id="fx-search-input" placeholder="Look up an agency" aria-label="Look up an agency" autocomplete="off"
+                                role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="fx-agency-list">
+                            <ul class="fx-suggest" id="fx-agency-list" role="listbox" aria-label="Matching agencies" hidden></ul>
+                        </div>
+                        <button type="submit">Go</button>
+                    </form>
+                </div>
+                <ul class="fx-views">
+                    <li><a href="overview.html"><b>Overview</b><span>High-level federal FOIA data</span></a></li>
+                    <li><a href="trends.html"><b>Trends</b><span>FOIA data over time</span></a></li>
+                    <li><a href="rankings.html"><b>Rankings</b><span>Which agencies perform best</span></a></li>
+                    <li><a href="compare.html"><b>Compare</b><span>Compare agencies side by side</span></a></li>
+                    <li><a href="exemptions.html"><b>Exemptions</b><span>Why records are withheld</span></a></li>
+                    <li><a href="components.html"><b>Components</b><span>Explore offices inside each agency</span></a></li>
+                </ul>
             </div>
         </section>
 
         <script defer src="assets/explore.js?v=2026-11-27a"></script>
-        <script defer src="assets/pages/index.js?v=2026-11-27a"></script>
+        <script defer src="assets/pages/index.js?v=2026-12-29e"></script>
 
         <!-- Power BI Capability Demo - compact callout -->
         <section id="powerbi-demo-callout" class="powerbi-demo-callout">
@@ -593,6 +628,6 @@
         </div>
     </footer>
 
-    <script src="site.js?v=2026-12-27a"></script>
+    <script src="site.js?v=2026-12-29a"></script>
 </body>
 </html>

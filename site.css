@@ -43,14 +43,16 @@ html, body {
             box-shadow: 0 2px 10px rgba(0,0,0,0.1);
         }
 
+        /* Full width: the logo sits at the left edge on every screen size
+           (it used to be centered in a 1400px box, so it drifted inward on wide screens). */
         .nav-container {
-            max-width: 1400px;
-            margin: 0 auto;
-            padding: 0 20px;
+            max-width: none;
+            margin: 0;
+            padding: 0 24px;
             display: flex;
             justify-content: space-between;
             align-items: center;
-            height: 48px;
+            height: 56px;
         }
 
         .nav-logo {
@@ -68,7 +70,8 @@ html, body {
         }
 
         /* Logo file is trimmed to the artwork (scripts/build_logo.py), so the
-           height is the visible size. 40px in the 48px nav (was 34px; Joel found it small). */
+           height is the visible size. 40px in the 56px nav, 8px of space above and below
+           (nav was 48px until Dec 29, 2026; Joel found the logo cramped). */
         .nav-logo img {
             height: 40px;
             width: auto;
@@ -201,11 +204,11 @@ html, body {
                 display: block;
             }
 
-            /* Sits directly under the 48px nav. Padding only when open, so the
+            /* Sits directly under the 56px nav. Padding only when open, so the
                closed menu does not leave a 40px strip across the page. */
             .nav-menu {
                 position: fixed;
-                top: 48px;
+                top: 56px;
                 left: 0;
                 right: 0;
                 background: linear-gradient(135deg, #1B365D 0%, #2A4A7A 100%);
@@ -259,7 +262,7 @@ html, body {
 
         /* Add padding to body to account for fixed nav */
         body {
-            padding-top: 48px;
+            padding-top: 56px;
         }
 
         /* Laptop-scale tightening: shrink nav spacing before the mobile
@@ -287,163 +290,317 @@ html, body {
         }
 
         /* ============================================
-           FOIA Data Explorer - premiere feature section
+           Homepage hero + FOIA Data Explorer feature (Dec 29, 2026, option C)
+           Navy hero with the site grid fades into a deep-navy "state of FOIA"
+           section (three open columns with a year switch), then a darker
+           "Explore for yourself" band. Colors on dark: requests #8FB8EA,
+           backlog #FF9C94 (soft backlog red, as on the Overview flip cards),
+           total cost #7FD3A8 (light cost green). One motion moment: numbers
+           count up and the lines draw in once (fs-in class from
+           assets/pages/index.js); off under prefers-reduced-motion.
         ============================================ */
-        .data-explorer-feature {
-            background: linear-gradient(135deg, #1B365D 0%, #2A4A7A 100%);
-            padding: 56px 0;
-            position: relative;
-            overflow: hidden;
+        .hero.home-hero {
+            background: linear-gradient(180deg, #1B365D 0%, #0D1D35 100%);
+            padding-bottom: 56px;
+        }
+        /* Fade the grid out toward the dark section below. */
+        .hero.home-hero::before {
+            -webkit-mask-image: linear-gradient(180deg, #000 45%, transparent 100%);
+            mask-image: linear-gradient(180deg, #000 45%, transparent 100%);
+        }
+        .hero.home-hero h1 {
+            font-size: 1.25rem;
+            font-weight: 400;
+            color: #C9D7EA;
+            margin: 0;
+            animation: none;
+            opacity: 1;
         }
 
-
-        .def-grid {
-            display: grid;
-            grid-template-columns: 1.1fr 1fr;
-            gap: 40px;
-            align-items: center;
-            position: relative;
-            z-index: 2;
+        .foia-story {
+            background: #0D1D35;
+            color: #E8EEF6;
+            padding: 16px 0 56px;
         }
-
-        /* Gentle one-time entrance: content settles in rather than popping,
-           and never repeats or loops so it stays out of the way. */
-        @keyframes defFadeUp {
-            from { opacity: 0; transform: translateY(14px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
-
-        .def-copy h2,
-        .def-copy p,
-        .def-copy .def-tagline,
-        .def-copy .def-cta,
-        .def-copy .def-stats,
-        .def-chart-panel {
-            opacity: 0;
-            animation: defFadeUp 0.7s ease-out forwards;
-        }
-
-        .def-copy h2 { animation-delay: 0.05s; }
-        .def-copy p { animation-delay: 0.15s; }
-        .def-copy .def-tagline { animation-delay: 0.25s; }
-        .def-copy .def-cta { animation-delay: 0.35s; }
-        .def-copy .def-stats { animation-delay: 0.45s; }
-        .def-chart-panel { animation-delay: 0.3s; }
-
-        /* Single glass-reflection sweep across the chart panel on load,
-           echoing the glass-card shimmer used elsewhere on the site. Runs once. */
-        .def-chart-panel {
-            position: relative;
-        }
-
-        .def-chart-panel::after {
-            content: '';
-            position: absolute;
-            top: 0; left: -60%;
-            width: 45%; height: 100%;
-            background: linear-gradient(115deg, transparent 0%, rgba(255,255,255,0.16) 45%, transparent 100%);
-            transform: skewX(-20deg);
-            animation: defGlassSweep 0.8s ease-out 0.5s 1 forwards;
-            pointer-events: none;
-        }
-
-        @keyframes defGlassSweep {
-            from { left: -60%; }
-            to { left: 130%; }
-        }
-
-        @media (prefers-reduced-motion: reduce) {
-            .def-copy h2, .def-copy p, .def-copy .def-tagline, .def-copy .def-cta, .def-copy .def-stats, .def-chart-panel {
-                animation: none; opacity: 1;
-            }
-            .def-chart-panel::after { animation: none; display: none; }
-        }
-
-        .def-copy h2 {
-            color: #FFFFFF;
-            font-size: 2rem;
-            font-weight: 700;
-            margin-bottom: 14px;
-        }
-
-        .def-copy p {
-            color: rgba(255,255,255,0.88);
-            font-size: 1.125rem;
-            line-height: 1.7;
-            margin-bottom: 10px;
-            max-width: 520px;
-        }
-
-        .def-tagline {
-            color: rgba(255,255,255,0.65);
-            font-size: 0.875rem;
-            font-style: italic;
-            margin-bottom: 22px;
-        }
-
-        .def-cta {
-            display: inline-block;
-            background: #FFFFFF;
-            color: #1B365D;
-            padding: 14px 28px;
-            border-radius: 8px;
-            text-decoration: none;
-            font-weight: 700;
-            font-size: 1rem;
-            transition: all 0.3s ease;
-            margin-bottom: 28px;
-        }
-
-        .def-cta:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 8px 20px rgba(0,0,0,0.25);
-        }
-
-        .def-stats {
+        .fs-head {
             display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            gap: 20px;
             flex-wrap: wrap;
-            gap: 14px;
         }
-
-        .def-stat {
-            flex: 1 1 150px;
-            background: rgba(255,255,255,0.1);
-            border: 1px solid rgba(255,255,255,0.2);
-            border-radius: 12px;
-            padding: 16px 18px;
-        }
-
-        .def-stat-value {
-            color: #FFFFFF;
-            font-size: 1.5rem;
+        /* Title echoes the logo wordmark: "DATA" bold, "GLASS" light. The year is
+           light weight with a frosted-glass fill and glides in when it changes. */
+        .foia-story h2.fs-title {
+            font-size: 2.5rem;
             font-weight: 700;
-            line-height: 1.2;
+            line-height: 1.1;
+            letter-spacing: -0.02em;
+            color: #FFFFFF;
+            margin: 0;
         }
-
-        .def-stat-label {
-            color: rgba(255,255,255,0.75);
-            font-size: 0.875rem;
-            margin-top: 4px;
+        .fs-title-year {
+            display: inline-block;
+            font-weight: 300;
+            letter-spacing: 0;
+            color: #C9D7EA;
+            background: linear-gradient(180deg, #FFFFFF 0%, #A9C6EC 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
         }
-
-        .def-chart-panel {
-            background: rgba(255,255,255,0.08);
-            border: 1px solid rgba(255,255,255,0.18);
-            border-radius: 14px;
-            padding: 20px 22px;
+        .fs-title-year.fs-swap { animation: fs-year-in 0.45s ease-out; }
+        @keyframes fs-year-in {
+            from { opacity: 0; transform: translateY(0.25em); filter: blur(4px); }
+            to { opacity: 1; transform: none; filter: none; }
         }
-
-        .def-chart-label {
-            color: rgba(255,255,255,0.8);
+        @media (prefers-reduced-motion: reduce) {
+            .fs-title-year.fs-swap { animation: none; }
+        }
+        .fs-years {
+            display: inline-flex;
+            flex-wrap: wrap;
+            gap: 2px;
+            padding: 4px;
+            border-radius: 999px;
+            background: rgba(255,255,255,0.06);
+            border: 1px solid rgba(148,180,220,0.18);
+        }
+        .fs-years button {
+            font: inherit;
             font-size: 0.875rem;
             font-weight: 600;
-            margin-bottom: 12px;
+            color: #A9BDD8;
+            background: transparent;
+            border: 0;
+            padding: 6px 12px;
+            min-height: 36px;
+            border-radius: 999px;
+            cursor: pointer;
+        }
+        .fs-years button:hover { color: #FFFFFF; }
+        .fs-years button[aria-pressed="true"] { background: #FFFFFF; color: #1B365D; }
+        /* Three open columns divided by thin lines (no cards). */
+        .fs-cols {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            margin-top: 36px;
+        }
+        .fs-col {
+            display: flex;
+            flex-direction: column;
+            padding: 0 32px;
+            border-left: 1px solid rgba(148,180,220,0.18);
+        }
+        .fs-col:first-child { padding-left: 0; border-left: 0; }
+        .fs-col:last-child { padding-right: 0; }
+        .fs-kicker {
+            font-size: 0.875rem;
+            font-weight: 600;
+            color: var(--c);
+        }
+        /* Display size for the one big number per column (the only size outside the type scale). */
+        .fs-big {
+            margin-top: 6px;
+            font-size: 3.25rem;
+            font-weight: 700;
+            line-height: 1.05;
+            letter-spacing: -0.02em;
+            color: #FFFFFF;
+            font-variant-numeric: tabular-nums;
+        }
+        .fs-col p {
+            margin-top: 10px;
+            font-size: 1rem;
+            line-height: 1.6;
+            color: #A9BDD8;
+            min-height: 4.8em;
+        }
+        .fs-chart {
+            margin-top: auto;
+            padding-top: 8px;
+        }
+        .fs-chart svg {
+            display: block;
+            width: 100%;
+            height: auto;
+            overflow: visible;
+        }
+        .fs-chart text { font-family: inherit; }
+        .fs-foot {
+            margin-top: 28px;
+            font-size: 0.75rem;
+            color: #A9BDD8;
+        }
+        .fs-draw { stroke-dasharray: 1; stroke-dashoffset: 1; }
+        .fs-fade { opacity: 0; }
+        .fs-in .fs-draw { transition: stroke-dashoffset 1.3s cubic-bezier(.4, 0, .2, 1); stroke-dashoffset: 0; }
+        .fs-in .fs-fade { transition: opacity 0.5s ease 1s; opacity: 1; }
+        .fs-instant .fs-draw, .fs-instant .fs-fade { transition: none; }
+        @media (prefers-reduced-motion: reduce) {
+            .fs-draw { stroke-dasharray: none; stroke-dashoffset: 0; }
+            .fs-fade { opacity: 1; }
+            .fs-in .fs-draw, .fs-in .fs-fade { transition: none; }
         }
 
-        .def-chart-canvas-wrap {
-            position: relative;
-            height: 260px;
-            width: 100%;
+        .foia-explore {
+            background: #091628;
+            color: #E8EEF6;
+            padding: 64px 0 80px;
+            border-top: 1px solid rgba(148,180,220,0.18);
+        }
+        .fx-grid {
+            display: grid;
+            grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+            gap: 56px;
+            align-items: start;
+        }
+        .fx-intro h2 {
+            font-size: 2rem;
+            font-weight: 700;
+            line-height: 1.2;
+            letter-spacing: -0.01em;
+            color: #FFFFFF;
+        }
+        .fx-intro > p {
+            margin: 12px 0 28px;
+            max-width: 44ch;
+            font-size: 1.125rem;
+            line-height: 1.6;
+            color: #A9BDD8;
+        }
+        .fx-open {
+            display: inline-flex;
+            align-items: center;
+            gap: 14px;
+            padding: 16px 26px;
+            border-radius: 12px;
+            background: #FFFFFF;
+            color: #1B365D;
+            font-size: 1.125rem;
+            font-weight: 700;
+            text-decoration: none;
+            box-shadow: 0 0 0 1px rgba(255,255,255,0.6), 0 10px 30px -8px rgba(143,184,234,0.55);
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        .fx-open svg { width: 20px; height: 20px; flex: none; transition: transform 0.2s; }
+        .fx-open:hover { transform: translateY(-2px); box-shadow: 0 0 0 1px #FFFFFF, 0 16px 36px -8px rgba(143,184,234,0.7); }
+        .fx-open:hover svg { transform: translateX(3px); }
+        .fx-intro .fx-or {
+            margin: 26px 0 10px;
+            font-size: 0.875rem;
+            color: #A9BDD8;
+        }
+        .fx-search {
+            display: flex;
+            gap: 8px;
+            max-width: 440px;
+        }
+        .fx-search input {
+            flex: 1;
+            min-width: 0;
+            font: inherit;
+            font-size: 1rem;
+            padding: 12px 14px;
+            border-radius: 10px;
+            border: 1px solid rgba(148,180,220,0.3);
+            background: rgba(255,255,255,0.06);
+            color: #FFFFFF;
+        }
+        .fx-search input::placeholder { color: #8DA3C0; }
+        .fx-combo { position: relative; flex: 1; min-width: 0; display: flex; }
+        .fx-combo input { width: 100%; }
+        .fx-search input:focus { outline: 2px solid #9CC3FF; outline-offset: 2px; }
+        /* Agency suggestions: same deep navy as the section, not the browser's white list. */
+        .fx-suggest {
+            position: absolute;
+            top: calc(100% + 6px);
+            left: 0;
+            right: 0;
+            z-index: 20;
+            margin: 0;
+            padding: 6px;
+            list-style: none;
+            max-height: 320px;
+            overflow-y: auto;
+            background: #0F2240;
+            border: 1px solid rgba(148,180,220,0.3);
+            border-radius: 10px;
+            box-shadow: 0 16px 36px rgba(0,0,0,0.45);
+        }
+        .fx-suggest[hidden] { display: none; }
+        .fx-suggest li {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            gap: 12px;
+            padding: 9px 10px;
+            border-radius: 6px;
+            font-size: 0.875rem;
+            color: #E8EEF6;
+            cursor: pointer;
+        }
+        .fx-suggest li small { font-size: 0.75rem; color: #8DA3C0; flex-shrink: 0; }
+        .fx-suggest li[aria-selected="true"] { background: rgba(143,184,234,0.16); color: #FFFFFF; }
+        .fx-suggest li.fx-suggest-none { color: #A9BDD8; cursor: default; }
+        .fx-search button {
+            font: inherit;
+            font-size: 1rem;
+            font-weight: 700;
+            padding: 0 18px;
+            min-height: 44px;
+            border-radius: 10px;
+            border: 1px solid rgba(148,180,220,0.4);
+            background: transparent;
+            color: #FFFFFF;
+            cursor: pointer;
+        }
+        .fx-search button:hover { background: rgba(255,255,255,0.08); }
+        .fx-views {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 0 32px;
+            border-bottom: 1px solid rgba(148,180,220,0.18);
+        }
+        .fx-views li { border-top: 1px solid rgba(148,180,220,0.18); }
+        .fx-views a {
+            display: block;
+            padding: 18px 4px;
+            border-radius: 6px;
+            text-decoration: none;
+            transition: background 0.2s, padding 0.2s;
+        }
+        .fx-views a:hover { background: rgba(255,255,255,0.04); padding-left: 12px; }
+        .fx-views b { display: block; font-size: 1.125rem; color: #FFFFFF; }
+        .fx-views span { display: block; margin-top: 2px; font-size: 1rem; color: #A9BDD8; }
+        .foia-story button:focus-visible,
+        .foia-explore a:focus-visible,
+        .foia-explore input:focus-visible,
+        .foia-explore button:focus-visible {
+            outline: 3px solid #9CC3FF;
+            outline-offset: 3px;
+        }
+        @media (prefers-reduced-motion: reduce) {
+            .fx-open, .fx-open svg, .fx-views a { transition: none; }
+        }
+        @media (max-width: 900px) {
+            .fs-cols { grid-template-columns: minmax(0, 1fr); gap: 28px; }
+            .fs-col { padding: 28px 0 0; border-left: 0; border-top: 1px solid rgba(148,180,220,0.18); }
+            .fs-col:first-child { padding-top: 0; border-top: 0; }
+            .fs-col p { min-height: 0; }
+            .fx-grid { grid-template-columns: minmax(0, 1fr); gap: 36px; }
+        }
+        @media (max-width: 768px) {
+            .hero.home-hero h1 { font-size: 1.125rem; }
+            .foia-story h2.fs-title { font-size: 2rem; }
+            .fx-intro h2 { font-size: 1.5rem; }
+            .fs-big { font-size: 2.75rem; }
+        }
+        @media (max-width: 560px) {
+            .fx-views { grid-template-columns: minmax(0, 1fr); }
         }
 
         /* Power BI capability demo callout */
@@ -494,10 +651,6 @@ html, body {
         }
 
         @media (max-width: 768px) {
-            /* minmax(0, 1fr), not 1fr: the chart canvas otherwise widens the
-               column past the screen edge and cuts off the text. */
-            .def-grid { grid-template-columns: minmax(0, 1fr); }
-            .def-copy p { max-width: none; }
             .pbi-callout-card { flex-direction: column; text-align: center; }
         }
 

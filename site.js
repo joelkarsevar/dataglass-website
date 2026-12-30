@@ -103,7 +103,7 @@
                 e.preventDefault();
                 const target = document.querySelector(this.getAttribute('href'));
                 if (target) {
-                    const navHeight = 48; // Height of fixed nav
+                    const navHeight = 56; // Height of fixed nav (keep in step with .nav-container in site.css)
                     const targetPosition = target.offsetTop - navHeight;
                     
                     window.scrollTo({

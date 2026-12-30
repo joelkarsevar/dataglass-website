@@ -1,0 +1,4 @@
+# Throwaway design previews (CLAUDE.md: never commit preview_*.html)
+preview_*.html
+# Python cache from local script tests
+__pycache__/
