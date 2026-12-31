@@ -341,7 +341,7 @@ Agency profile links: `data/agency_detail.json` is keyed by short slugs (`va`, `
 - Footnote under the columns is fixed text: "Fiscal years run from October 1 to September 30. Source: United States Department of Justice, Annual FOIA Reports."
 - Homepage agency search uses a custom dark suggestion list (`.fx-suggest`, ARIA combobox with arrow keys, Enter, Escape) instead of a `<datalist>`, which browsers always draw white. Matches names and abbreviations, names starting with the text first, 8 at most.
 - Previews made, not committed: `preview_title.html` (title options A, B, C), `preview_dark.html` and `preview_dark_overview.html` (whole-site dark mode sample).
-- Resources: the three FOIA.gov seals now fill their 95px box like the other logos. `FOIA Logo.png` is 1200x800 with the 600x600 seal in the middle, so it is shown at 200% width (`.link-icon-seal`) and the blank margin is clipped; the old inline `width: 175%` left the seal about 83px.
+- Resources: the three FOIA.gov seals now fill their 95px box like the other logos. `FOIA Logo.png` is 1200x800 with the 600x600 seal in the middle, so it is shown at 200% width (`.link-icon-seal`) and the blank margin is clipped; the old inline `width: 175%` left the seal about 83px. The two DOJ seals (Annual and Chief FOIA Officer Reports, FY26 Hiring Toolkit) went from 90% to the full box (inline style removed), so all seals match.
 - Cache tags: site.css `?v=2026-12-29f` and site.js `?v=2026-12-29a` on all 10 pages; explore.css `?v=2026-12-29a` on the 8 explorer-style pages; index.js `?v=2026-12-29e`.
 - Tested in headless Edge at 1366px and 375px, every year FY2021 to FY2025 checked for numbers, sentences and label placement; 127 agency names load in the search; news carousel unaffected.
 
