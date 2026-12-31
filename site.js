@@ -74,16 +74,25 @@
         const mobileMenuToggle = document.querySelector('.mobile-menu-toggle');
         const navMenu = document.querySelector('.nav-menu');
         
+        function setMenuOpen(open) {
+            if (!navMenu) return;
+            navMenu.classList.toggle('active', open);
+            if (mobileMenuToggle) mobileMenuToggle.setAttribute('aria-expanded', String(open));
+        }
+
         if (mobileMenuToggle) {
             mobileMenuToggle.addEventListener('click', function() {
-                navMenu.classList.toggle('active');
+                setMenuOpen(!navMenu.classList.contains('active'));
             });
         }
 
-        // Close mobile menu when clicking a link
-        document.querySelectorAll('.nav-link').forEach(link => {
+        // Close the mobile menu when a link is followed. On phones the "FOIA Data"
+        // link opens its dropdown instead, so it must not close the menu
+        // (it used to, which made the dropdown impossible to open on a phone).
+        document.querySelectorAll('.nav-menu a').forEach(link => {
             link.addEventListener('click', function() {
-                navMenu.classList.remove('active');
+                if (this.classList.contains('dropdown-toggle') && window.innerWidth <= 768) return;
+                setMenuOpen(false);
             });
         });
 
@@ -92,7 +101,8 @@
             link.addEventListener('click', function(e) {
                 if (window.innerWidth <= 768) {
                     e.preventDefault();
-                    this.parentElement.classList.toggle('active');
+                    const open = this.parentElement.classList.toggle('active');
+                    this.setAttribute('aria-expanded', String(open));
                 }
             });
         });

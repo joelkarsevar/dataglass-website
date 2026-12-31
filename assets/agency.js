@@ -265,7 +265,7 @@
         const years = a.years;
         new Chart(document.getElementById('agency-chart-cost2'), { type: 'bar', data: { labels: years.map(y=>'FY'+y.year), datasets: [
             { label: 'Total Cost', data: years.map(y=>y.cost), backgroundColor: Explorer.NAVY },
-            { label: 'Litigation Cost', data: years.map(y=>y.litigation_cost), backgroundColor: '#C0392B' },
+            { label: 'Litigation Cost', data: years.map(y=>y.litigation_cost), backgroundColor: Explorer.METRIC_COLORS.litigation_cost },
         ]}, options: Explorer.baseChartOptions() });
     }
 

@@ -200,14 +200,15 @@
     justify-content: center;
 }
 
-.kpi-flip-front::before {
-    content: '';
-    position: absolute;
-    top: 0; left: 0; right: 0;
-    height: 3px;
-    border-radius: 12px 12px 0 0;
-    background: linear-gradient(90deg, #1B365D, #5B8AC4);
-}
+/* Front face (Dec 30, 2026): no top colour bar. A faint five-year line runs along the
+   bottom of the card instead (.kf-trend, drawn by overview.js), and the label is in
+   sentence case rather than capitals. */
+.kpi-flip-front { overflow: hidden; justify-content: flex-start; padding-top: 24px; }
+.kpi-flip-front > :not(.kf-trend) { position: relative; z-index: 1; }
+.kpi-flip-front .kpi-label { text-transform: none; letter-spacing: 0; font-size: 0.95rem; font-weight: 600; color: #4A5568; }
+.kpi-flip-front .kpi-value { font-size: 2rem; margin: 4px 0 2px; }
+.kpi-flip-front .kpi-flip-hint { color: #8A9AB0; font-size: 0.75rem; letter-spacing: 0; margin-top: 8px; }
+.kf-trend { position: absolute; left: 0; right: 0; bottom: 0; width: 100%; height: 25%; z-index: 0; pointer-events: none; }
 
 .kpi-flip:hover .kpi-flip-front {
     box-shadow: 0 10px 26px rgba(27,54,93,0.16);
@@ -439,12 +440,20 @@
 
 /* Keyboard and tap access: flip on focus as well as hover */
 .kpi-flip:focus { outline: none; }
+/* No see-through: some browsers let positioned children of a backface-hidden face show
+   through the other side. Each face is also hidden outright at the midpoint of the flip
+   (0.32s of 0.65s), when the card is edge-on, so only the facing side is ever drawn. */
+.kpi-flip-front, .kpi-flip-back { -webkit-backface-visibility: hidden; transition: visibility 0s linear 0.32s; }
+.kpi-flip-back { visibility: hidden; }
+.kpi-flip:hover .kpi-flip-back, .kpi-flip:focus .kpi-flip-back { visibility: visible; }
+.kpi-flip:hover .kpi-flip-front, .kpi-flip:focus .kpi-flip-front { visibility: hidden; }
 .kpi-flip:focus-visible .kpi-flip-inner,
 .kpi-flip:focus .kpi-flip-inner { transform: rotateY(180deg); }
 .kpi-flip:focus-visible .kpi-flip-back { outline: 2px solid #5B8AC4; outline-offset: 2px; }
 
 @media (prefers-reduced-motion: reduce) {
     .kpi-flip-inner { transition: none; }
+    .kpi-flip-front, .kpi-flip-back { transition: none; }
     .kpi-flip:hover .kpi-flip-back::after { animation: none; }
 }
 
@@ -907,8 +916,14 @@ table.data-table tbody tr:last-child td {
 
 .agency-add {
     display: flex;
+    flex-wrap: wrap;
     gap: 10px;
     align-items: center;
+}
+/* Phones: search, list and button each take a full row (the row used to be 227px wider than a 375px screen). */
+@media (max-width: 600px) {
+    .agency-add > * { flex: 1 1 100%; min-width: 0; }
+    .agency-add select, .agency-add .agency-search-input { min-width: 0; }
 }
 
 .agency-add select {
@@ -1206,3 +1221,158 @@ table.data-table tbody tr:last-child td {
     table.data-table { font-size: 0.82em; }
     table.data-table thead th, table.data-table tbody td { padding: 9px 10px; }
 }
+
+/* ---------- Overview chapters (Dec 30, 2026) ----------
+   The page follows the life of a request: Demand, Keeping up, Outcomes, Appeals, Cost.
+   A sticky chapter list sits on the left on wide screens; it hides under 1100px. */
+.ov-story {
+    display: grid;
+    grid-template-columns: 176px minmax(0, 1fr);
+    gap: 36px;
+    margin-top: 12px;
+}
+.ov-rail {
+    position: sticky;
+    top: 148px;               /* 56px nav + the explorer tab bar + breathing room */
+    align-self: start;
+    display: flex;
+    flex-direction: column;
+    border-left: 2px solid #E3E8EF;
+}
+.ov-rail a {
+    display: block;
+    padding: 9px 0 9px 16px;
+    margin-left: -2px;
+    border-left: 2px solid transparent;
+    color: #6B7C93;
+    text-decoration: none;
+    font-size: 0.8rem;
+    line-height: 1.35;
+    transition: color 0.2s ease, border-color 0.2s ease;
+}
+.ov-rail a b { display: block; font-size: 0.95rem; color: inherit; }
+.ov-rail a:hover { color: #1B365D; }
+.ov-rail a.on { color: #1B365D; border-left-color: #1B365D; }
+.ov-rail a:focus-visible { outline: 2px solid #5B8AC4; outline-offset: 2px; }
+
+.ov-ch { scroll-margin-top: 140px; padding-top: 8px; margin-bottom: 20px; }
+.ov-ch + .ov-ch { border-top: 1px solid #E3E8EF; padding-top: 36px; }
+.ov-ch-num { font-size: 0.85rem; color: #6B7C93; margin: 0 0 4px; }
+.ov-ch h2 { font-size: 1.6rem; line-height: 1.25; color: #1B365D; margin: 0 0 8px; }
+.ov-ch-answer { font-size: 1.125rem; line-height: 1.55; color: #1F2D3D; margin: 0 0 22px; max-width: 70ch; }
+.ov-ch-answer strong { color: #1B365D; }
+
+.ov-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 24px; }
+.ov-grid-wide { grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); }
+.ov-panel-cta { display: flex; flex-direction: column; }
+.ov-panel-cta .ov-link-btn { align-self: flex-start; }
+/* Side-by-side panels share a height; the chart grows to fill it instead of leaving
+   empty space under the blurb, and blurbs sit at the bottom of their panel. */
+.ov-grid > .chart-panel { display: flex; flex-direction: column; }
+.ov-grid > .chart-panel > .chart-canvas-wrap { flex: 1 1 auto; min-height: 300px; height: auto; }
+.ov-grid > .chart-panel > .chart-blurb { margin-top: auto; }
+.ov-grid > .chart-panel > .chart-canvas-wrap + .chart-blurb { margin-top: 12px; }
+.ov-grid > .chart-panel > .chart-canvas-wrap canvas { position: absolute; inset: 0; max-height: none; }
+.ov-clear { margin-top: 8px; padding-top: 16px; border-top: 1px solid #EDF1F5; }
+.ov-clear b { display: block; font-size: 1.6rem; color: #1B365D; font-variant-numeric: tabular-nums; }
+.ov-clear span { font-size: 0.85rem; color: #4A5568; line-height: 1.45; }
+.ov-grid-appeals { grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); }
+.ov-intro { font-size: 0.9rem; line-height: 1.55; color: #4A5568; margin: -4px 0 16px; }
+.ov-intro span { color: #1B365D; font-weight: 600; }
+/* Page end: the source as a quiet footnote, and the way onward */
+.ov-end { display: flex; justify-content: space-between; align-items: center; gap: 24px; flex-wrap: wrap; border-top: 1px solid #E3E8EF; padding-top: 20px; margin-top: 8px; }
+.ov-source { font-size: 0.8rem; line-height: 1.55; color: #6B7C93; margin: 0; max-width: 80ch; }
+.ov-end .ov-link-btn { margin-top: 0; }
+
+/* Open figures (no boxes), used for the appeals numbers */
+.ov-figs {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    border-top: 1px solid #EDF1F5;
+    border-bottom: 1px solid #EDF1F5;
+    margin: 6px 0 22px;
+}
+.ov-figs > div { padding: 14px 20px; border-left: 1px solid #EDF1F5; }
+.ov-figs > div:first-child { border-left: 0; padding-left: 0; }
+.ov-figs .k { font-size: 0.85rem; color: #4A5568; }
+.ov-figs .v { font-size: 1.5rem; font-weight: 700; color: #1B365D; margin: 2px 0; font-variant-numeric: tabular-nums; }
+.ov-figs .s { font-size: 0.78rem; color: #6B7C93; }
+.ov-figs .kpi-delta { font-size: 0.78rem; margin: 0; }
+
+/* How fast requests close */
+.ov-speed-row { margin-bottom: 18px; }
+.ov-speed-row .bar-list-track { height: 10px; }
+.ov-speed-sub { font-size: 0.8rem; color: #6B7C93; margin-top: 6px; }
+
+/* Cost: donut with the total inside | its key | cost over time */
+.ov-cost {
+    display: grid;
+    grid-template-columns: 210px minmax(0, 1fr) minmax(0, 1.25fr);
+    gap: 32px;
+    align-items: center;
+    margin-top: 6px;
+}
+.ov-donut { position: relative; height: 210px; }
+.ov-donut-center {
+    position: absolute; inset: 0;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    pointer-events: none; text-align: center;
+}
+.ov-donut-center b { font-size: 1.5rem; color: #1B365D; font-variant-numeric: tabular-nums; }
+.ov-donut-center span { font-size: 0.8rem; color: #6B7C93; }
+.ov-key { width: 100%; border-collapse: collapse; }
+.ov-key td { padding: 10px 0; border-bottom: 1px solid #EDF1F5; color: #1F2D3D; font-size: 0.95rem; }
+.ov-key td.pct { text-align: right; color: #6B7C93; width: 64px; font-variant-numeric: tabular-nums; }
+.ov-key td.amt { text-align: right; font-weight: 700; color: #1B365D; width: 96px; font-variant-numeric: tabular-nums; }
+.ov-key tr.total td { border-bottom: 2px solid #1B365D; font-weight: 700; }
+.ov-key .dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 8px; }
+.ov-key-extra { display: grid; gap: 12px; margin-top: 16px; }
+.ov-key-extra > div { display: grid; grid-template-columns: 84px minmax(0, 1fr); gap: 12px; align-items: baseline; }
+.ov-key-extra b { font-size: 1.25rem; color: #1B365D; font-variant-numeric: tabular-nums; }
+.ov-key-extra span { font-size: 0.85rem; color: #4A5568; line-height: 1.45; }
+
+/* Small "i" button with a note that shows on hover, keyboard focus or tap */
+.ov-tipwrap { position: relative; display: inline-block; vertical-align: 1px; }
+.ov-info {
+    width: 17px; height: 17px; border-radius: 50%;
+    border: 1.5px solid #5B8AC4; background: #FFFFFF; color: #1B365D;
+    font: 700 11px/1 Georgia, serif; cursor: help; padding: 0; margin-left: 2px;
+}
+.ov-info:hover, .ov-info:focus-visible { background: #1B365D; border-color: #1B365D; color: #FFFFFF; outline: none; }
+.ov-tip {
+    position: absolute; bottom: calc(100% + 10px); left: 50%; transform: translateX(-50%);
+    width: 260px; padding: 10px 12px; border-radius: 8px;
+    background: #1B365D; color: #FFFFFF !important; font-size: 0.8rem !important; line-height: 1.45;
+    box-shadow: 0 8px 22px rgba(27,54,93,0.25);
+    opacity: 0; visibility: hidden; transition: opacity 0.15s ease; z-index: 20;
+}
+.ov-tip::after { content: ""; position: absolute; top: 100%; left: 50%; margin-left: -6px; border: 6px solid transparent; border-top-color: #1B365D; }
+.ov-tipwrap:hover .ov-tip, .ov-info:focus + .ov-tip { opacity: 1; visibility: visible; }
+
+@media (max-width: 1250px) {
+    .ov-cost { grid-template-columns: 200px minmax(0, 1fr); }
+    .ov-cost-line { grid-column: 1 / -1; }
+}
+@media (max-width: 1100px) {
+    .ov-story { grid-template-columns: minmax(0, 1fr); }
+    .ov-rail { display: none; }
+}
+@media (max-width: 900px) {
+    .ov-grid, .ov-grid-wide, .ov-grid-appeals { grid-template-columns: minmax(0, 1fr); gap: 0; }
+}
+@media (max-width: 600px) {
+    .ov-cost { grid-template-columns: minmax(0, 1fr); }
+    .ov-donut { height: 190px; max-width: 220px; margin: 0 auto; width: 100%; }
+    .ov-figs { grid-template-columns: minmax(0, 1fr); }
+    .ov-figs > div { border-left: 0; padding: 12px 0; border-top: 1px solid #EDF1F5; }
+    .ov-figs > div:first-child { border-top: 0; }
+    .ov-tip { left: auto; right: -40px; transform: none; width: 230px; }
+    .ov-tip::after { left: auto; right: 42px; }
+    .ov-ch h2 { font-size: 1.35rem; }
+}
+
+/* Overview headlines: bold lead + one supporting sentence, two columns, no icons */
+.ov-headlines { list-style: none; margin: 4px 0 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 40px; }
+.ov-headlines li { padding: 14px 0; border-bottom: 1px solid #EDF1F5; color: #1F2D3D; line-height: 1.55; font-size: 0.95rem; }
+.ov-headlines li b { color: #1B365D; }
+@media (max-width: 800px) { .ov-headlines { grid-template-columns: minmax(0, 1fr); } }

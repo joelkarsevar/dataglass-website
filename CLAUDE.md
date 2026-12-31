@@ -22,7 +22,7 @@ Repo: `joelkarsevar/dataglass-website` (GitHub Pages, custom domain via `CNAME`)
 
 1. Commit the changes and push to `main`. GitHub Pages republishes in about a minute.
 2. If the live site looks old or unstyled, hard refresh (Ctrl/Cmd+Shift+R) or test in an incognito window. Browsers cache CSS/JS/JSON aggressively.
-3. Cache-busting: every page loads `assets/explore.js?v=2026-11-27a`, `agency.html` loads `assets/agency.js?v=2026-11-27a`, and each page loads its own `assets/pages/<page>.js?v=2026-11-27a`. Every page loads `site.css?v=2026-12-29f` and `site.js?v=2026-12-29a` (index.html also loads `assets/pages/news.js?v=2026-12-27a`, and its own `assets/pages/index.js?v=2026-12-29e`), and every explorer page loads `assets/explore.css?v=2026-12-29a`. When you change any of these files, bump the `?v=` value in every page that loads it, so visitors never pair new HTML with an old cached script (that mismatch left Overview stuck on "Loading..." on Oct 12, 2026). Other stylesheets do not have the tag yet; add it when touching them.
+3. Cache-busting: every page loads `assets/explore.js?v=2026-12-30a`, `agency.html` loads `assets/agency.js?v=2026-12-30a`, and each page loads its own `assets/pages/<page>.js` (overview.js `?v=2026-12-30f`, trends.js `?v=2026-12-30a`, the rest `?v=2026-11-27a`). Every page loads `site.css?v=2026-12-30a` and `site.js?v=2026-12-30a` (index.html also loads `assets/pages/news.js?v=2026-12-27a`, and its own `assets/pages/index.js?v=2026-12-29e`), and every explorer page loads `assets/explore.css?v=2026-12-30h`. When you change any of these files, bump the `?v=` value in every page that loads it, so visitors never pair new HTML with an old cached script (that mismatch left Overview stuck on "Loading..." on Oct 12, 2026). Other stylesheets do not have the tag yet; add it when touching them.
 
 Rules:
 - `index.html` must sit at the repo root, not in a subfolder. (This broke the site once: files ended up in an `index/` folder and the root showed the Jekyll README.)
@@ -100,7 +100,8 @@ Third-party scripts:
 
 ## 3. Navigation
 
-- Top nav (`site.css`): logo, links, and a "FOIA Data" dropdown listing Overview, Trends, Rankings, Components, Compare Agencies, Exemptions, Scoring Methodology, and the Capability Demo: Power BI Reports.
+- Top nav (`site.css`): logo, links, and a "FOIA Data" dropdown with two items only (Joel's choice, Dec 30, 2026): FOIA Data Explorer (overview.html) and Power BI Reports. The individual explorer views are reached from the explorer tab bar.
+- Mobile menu: the button has `aria-expanded` / `aria-controls="site-nav-menu"`, kept in step by `setMenuOpen()` in site.js. On phones, tapping "FOIA Data" opens its dropdown and must not close the menu.
 - On non-index pages, in-page anchors are written `index.html#anchor`, not `#anchor`.
 - Explorer tab bar (sticky, under the nav): Overview, Trends, Rankings, Compare, Exemptions, Components. It also holds the agency search (datalist, Enter button, "/" keyboard shortcut). Wired up by `Explorer.initChrome()` in `explore.js`. Search navigates to `agency.html?a=<slug>`.
 - The nav and tab bar are repeated in every HTML file. There is no include system. A nav change means editing every page.
@@ -146,8 +147,8 @@ Use the same color for the same metric on every chart.
 | Appeals backlog | #6A4C93 (purple) |
 | Total cost | #1B4332 (dark green) |
 | Cost per request | #52B788 (lighter green; pairs with total cost on Overview) |
-| Processing cost | Overview donut: teal #0D9488. VERIFY: `METRIC_COLORS.processing_cost` and trends.html use #1B4332 |
-| Litigation cost | Overview donut: amber #F4A100. VERIFY: `METRIC_COLORS.litigation_cost` and trends.html use #74C69D, agency.js uses #C0392B |
+| Processing cost | #0D9488 (teal), everywhere via `METRIC_COLORS.processing_cost` (unified Dec 30, 2026) |
+| Litigation cost | #F4A100 (amber), everywhere via `METRIC_COLORS.litigation_cost` |
 | Grant | #2A9D8F |
 | Partial | #F4A100 |
 | Denial | #9B2226 |
@@ -184,7 +185,7 @@ Delta colors on KPI cards: backlog or cost going up is red, down is green. Volum
 - Not updated yet (no page uses them): `dataglass-icon-white.svg`, `dataglass-logo-navy-on-white.png`, `dataglass-logo-white-on-navy.png`, `data-glass-logo-400x150-icon.png` still show the old wordmark.
 
 ### Overview KPI flip cards
-`.kpi-flip` > `.kpi-flip-inner` > front and back faces, 206px tall, `perspective` + `rotateY(180deg)` + `backface-visibility: hidden`. Flips on hover and on keyboard focus (`tabindex="0"`). Built by `flipCard(front, backTitle, back)` in overview.html. The grid uses `.kpi-grid-flip`: 4 across, 2 across under 1100px, 1 across under 768px.
+Front face (Dec 30, 2026): no top bar; sentence-case label, big number, delta, a short hint, and a faint five-year line along the bottom (`.kf-trend`, inline SVG from `frontTrend()` in overview.js, zero-based, in the metric color, 25% of the card height so it stays clear of the text). `.kpi-flip` > `.kpi-flip-inner` > front and back faces, 206px tall, `perspective` + `rotateY(180deg)` + `backface-visibility: hidden`. Flips on hover and on keyboard focus (`tabindex="0"`). Built by `flipCard(front, backTitle, back)` in overview.html. The grid uses `.kpi-grid-flip`: 4 across, 2 across under 1100px, 1 across under 768px.
 
 | Tile | Back |
 | --- | --- |
@@ -268,7 +269,6 @@ Joel declined (do not propose again): new resource card style and category tags;
 Not yet previewed:
 - Move inline `style=""` attributes into `site.css`.
 - Rename image files with spaces in their names (update every reference).
-- Mobile menu button: add `aria-expanded` and `aria-controls`.
 
 ### C. Logo
 Done Nov 27, 2026: new wordmark (section 5, "Logo"). Joel rejected redrawn, less transparent bars and fewer grid lines; keep the original bars.
@@ -286,10 +286,14 @@ How it works:
 - Not built (Joel chose option 1 only): a watchlist scraper for key offices' news pages (Grassley, Cornyn, Senate Judiciary, House Oversight).
 Setup Joel must do in GitHub: Settings > Actions > General > Workflow permissions > Read and write permissions; and add the `CONGRESS_API_KEY` secret.
 
+### G. Panel style (later, Joel's note Dec 30, 2026)
+The explorer pages put nearly everything in white boxes on a white or near-white page with a soft shadow (`.chart-panel`, `.panel`, flip-card fronts, headline list). It looks clean, but it is the common look of AI-built sites. Joel wants something more distinctive and personal. When picking it up, show two or three alternatives in a preview (for example open sections divided by rules, a tinted band per chapter, a glass/grid motif tied to the logo) before changing any page. Do it after the explorer pages are reworked, and consider it together with dark mode (F).
+
 ### F. Dark mode (later, Joel's call on Dec 29, 2026)
 Joel likes the whole-site dark mode sample (`preview_dark.html`, `preview_dark_overview.html`, built on the homepage "state of FOIA" navy palette) and wants it on the homepage, but only after the current light version is final; he has adjustments to make first. When picking it up: the overview charts hard-code light colors (`#666` ticks, `#F5F5F5` grid, `#555` legend in overview.js and `Explorer.baseChartOptions`), so a real dark mode needs those moved into shared settings, plus brighter `METRIC_COLORS` on dark.
 
 ### E. FOIA Data Explorer
+Working one page at a time (Joel, Dec 30, 2026). Overview done (chapters, see change log); FY2025 Headlines reworked Dec 30, 2026. Trends next: options in `preview_trends.html` (A three acts, B then and now, C pick a question; simple sky blue #1E88E5, complex raspberry #C2185B proposed), waiting on Joel's pick. Idea to keep: the "annual briefing" format (short report text written from the data, charts between paragraphs) as a newsletter or LinkedIn post, not a page.
 Joel will provide input later. Meanwhile, the known bugs below still apply.
 
 ---
@@ -297,7 +301,7 @@ Joel will provide input later. Meanwhile, the known bugs below still apply.
 ## 11. Known issues
 
 ### Confirmed bugs
-1. **Compare page is 227px wider than a phone screen** (375px). The agency picker row (260px `<select>` plus the Add button) does not wrap. Present before Nov 27, 2026; not yet fixed.
+None open. (The Compare page phone overflow was fixed Dec 30, 2026.)
 
 Agency profile links: `data/agency_detail.json` is keyed by short slugs (`va`, `doj`). Never build a profile link with `Explorer.slugify(fullName)`; use `Explorer.loadSlugMap()` and `slugs[r.agency] || slugs[r.abbrev]`, and render plain text when there is no slug (Office of Personnel Management has scores but no profile). All existing links were fixed and checked on Nov 27, 2026.
 
@@ -308,7 +312,6 @@ Agency profile links: `data/agency_detail.json` is keyed by short slugs (`va`, `
 ### Unverified or pending
 - Overview page was reported "not loading correctly" once and could not be reproduced. Check it in a real browser.
 - Overview FY2025 Storylines: Joel was revising these separately.
-- Processing vs litigation colors disagree across pages (see section 5). Pick one scheme and apply it to `METRIC_COLORS`, the Overview donut and split bar, trends.html, and agency.js.
 - Overview chart changes from Oct 2026 were never checked with real Chart.js. Confirm the donuts, legends and dual axes in a browser.
 - Numbers Joel flagged as possibly incorrect: verify against source reports.
 - Rename ideas for the explorer section (not applied): The Glass House, Looking Glass, Sunlight Index, Full Disclosure, The Open Record, Clear Record, Through the Glass, Glass Ledger, The Transparency Lens, Data Unfiltered.
@@ -326,6 +329,35 @@ Agency profile links: `data/agency_detail.json` is keyed by short slugs (`va`, `
 ---
 
 ## 13. Change log
+
+### Dec 30, 2026: Overview cards and FY2025 Headlines
+- Flip cards no longer show one side through the other: each face is hidden outright at the midpoint of the flip (`visibility` with a 0.32s delay), on top of `backface-visibility`. explore.css `?v=2026-12-30h`.
+- Flip cards: the blue gradient bar on the front is gone. Fronts now carry a faint, to-scale five-year line along the bottom in each metric's color, sentence-case labels ("Requests received, FY2025", "Year-end backlog", "Total FOIA cost") and a short hint. The flip and the backs are unchanged.
+- "FY2025 Storylines" is now "FY2025 Headlines": a two-column list (one column under 800px), each item a bold headline plus one sentence, no icons. overview.js scores candidate headlines from the data and shows the top six, so they update with each year's data: appeals surge, less (or more) released with record or run length, cheaper (or costlier) per request, backlog outpacing demand (or shrinking), simple vs complex speed, a new most-cited exemption (plain names, e.g. "personal privacy (Ex 6)"), with record demand and litigation cost as fallbacks. Long-standing facts (e.g. DHS receiving most requests) are no longer headlines (Joel's note: headlines should be news).
+- Checked: "seventh drop in a row" is correct (share getting records fell every year from 65.7% in FY2018 to 47.3% in FY2025).
+- Cache tags: overview.js `?v=2026-12-30f`, explore.css `?v=2026-12-30h`.
+
+### Dec 30, 2026: Overview as chapters
+- Joel picked option 1A from `preview_overview.html` (not committed). Below the summary cards and Storylines, the page now follows the life of a request in five chapters: Demand, Keeping up, Outcomes, Appeals, Cost. Each has "Chapter N of 5", a plain question as the heading and a one-line answer written from the data by overview.js (records, change vs prior year, "double FY2021", 1 in N requests appealed, share reversed, lowest cost per request).
+- Sticky chapter list on the left (`.ov-rail`, a div with role="navigation": a `<nav>` tag would pick up the site nav styles), highlights the chapter on screen; hidden under 1100px.
+- New "How Fast Requests Close" panel in Keeping up: share of simple and complex requests closed within 20 days, median and average days (fields `simple_/complex_pct_under_20`, `_median_days`, `_average_days`).
+- Outcomes: disposition bar full width, then closure reasons and Exemptions Snapshot side by side.
+- Appeals: the three boxed figures became open figures (`.ov-figs`); decisions donut and appeals backlog side by side; the "Browse Agencies & Components" button uses `.ov-link-btn` (it had lost its styling and covered the blurb).
+- Cost: donut with the total in its centre, a key table beside it (processing, litigation, total), cost per request and fees collected under the key, cost-over-time chart on the right (wraps below under 1250px). The four cost cards are gone. Fees collected has an "i" note (hover, focus or tap): fees go to the U.S. Treasury's General Fund, not the agency or FOIA office.
+- Second pass (Joel's notes): chapter 2 is "Can agencies keep up?", chapter 4 "What happens when requesters appeal?" with full-sentence answers; "reversed" share is of appeals that reached a decision (affirmed + partly reversed + reversed), not of all appeals received, so the text says "of the N appeals that reached a decision". Backlog chart subtitle defines the backlog (year-end snapshot of requests past the 20-working-day deadline, 30 with unusual circumstances). Exemptions panel has a short introduction and the total citations. Speed panel adds "N months of work to clear the backlog at this year's pace". Appeals donut legend on the right with counts; donut 2/5 width, backlog chart 3/5.
+- Paired panels share a height and the chart grows to fill it (canvas absolutely positioned, `max-height` lifted) so there is no empty space under blurbs.
+- The source note is now a plain footnote at the end (`.ov-end`, `.ov-source`) with the "Browse Agencies & Components" button beside it; it is no longer inside Appeals. Other pages still use the old `.note-banner`; restyle them when each page is reworked.
+- Styles in explore.css ("Overview chapters" block). Cache tags: overview.js `?v=2026-12-30d`, explore.css `?v=2026-12-30d` on all explorer pages.
+
+### Dec 30, 2026: nav dropdown, softer section edges, small fixes
+- "FOIA Data" dropdown cut to two items, FOIA Data Explorer and Power BI Reports, on all 10 pages; tighter padding (8px menu, 12px 16px items, rounded hover); also opens on keyboard focus.
+- Homepage: gray sections fade in from the white ones (Resources fades in and out, Services fades in, Experience continues from Services, the Power BI callout fades into the news section). All vertical gradients now, replacing the 135deg ones that left hard seams.
+- Phone menu: `aria-expanded` and `aria-controls` on the button; fixed a bug where tapping "FOIA Data" on a phone closed the whole menu.
+- Compare page: agency picker wraps; on phones the search, list and button each take a full row (page now 372px wide at 375px).
+- Processing vs litigation cost: teal #0D9488 and amber #F4A100 on every page (explore.js METRIC_COLORS, overview.js, trends.js, agency.js).
+- DOJ seals fill their box like the other seals.
+- Cache tags: site.css and site.js `?v=2026-12-30a`; explore.js, explore.css, agency.js, overview.js, trends.js `?v=2026-12-30a`.
+- Tested in headless Edge: desktop dropdown, phone menu and dropdown, Compare at 375px, full homepage, Overview and Trends cost charts.
 
 ### Dec 29, 2026: homepage leads with the FOIA Data Explorer
 - Replaced the homepage hero and the old Explorer feature (`.def-*` styles, Chart.js line chart, three stat tiles). New order: a shorter hero (logo plus the h1 "Federal FOIA data, made clear") whose grid fades into a deep-navy "The state of FOIA, FY2025" section, then a darker "Explore for yourself" band. Joel picked this layout from several previews (cards, scroll story, chapters, ledger, spotlight were shown and not chosen; he does not want card-style boxes here).

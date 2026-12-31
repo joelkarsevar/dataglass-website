@@ -30,8 +30,8 @@
                     new Chart(document.getElementById('chart-t-cost'), {
                         type: 'bar',
                         data: { labels: years, datasets: [
-                            { label: 'Processing Cost', data: rows.map(r=>r.processing_cost), backgroundColor: '#1B4332', stack: 'cost' },
-                            { label: 'Litigation Cost', data: rows.map(r=>r.litigation_cost), backgroundColor: '#74C69D', stack: 'cost' }
+                            { label: 'Processing Cost', data: rows.map(r=>r.processing_cost), backgroundColor: Explorer.METRIC_COLORS.processing_cost, stack: 'cost' },
+                            { label: 'Litigation Cost', data: rows.map(r=>r.litigation_cost), backgroundColor: Explorer.METRIC_COLORS.litigation_cost, stack: 'cost' }
                         ]}, options: Object.assign({}, opt, {
                             plugins: Object.assign({}, opt.plugins, {
                                 tooltip: Object.assign({}, opt.plugins.tooltip, {

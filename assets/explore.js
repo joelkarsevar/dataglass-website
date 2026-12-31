@@ -98,8 +98,8 @@ const Explorer = (() => {
         backlog: '#9B2226',          // same red as Full denial, per Overview review
         appeals_backlog: '#6A4C93',
         total_cost: '#1B4332',
-        processing_cost: '#1B4332',
-        litigation_cost: '#74C69D',
+        processing_cost: '#0D9488',   // teal (one scheme on every page since Dec 30, 2026)
+        litigation_cost: '#F4A100',   // amber
         cost_per_request: '#52B788', // lighter green; pairs with total_cost dark green
         staff: '#8E44AD',
         simple: '#2A9D8F',

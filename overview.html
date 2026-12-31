@@ -6,10 +6,10 @@
     <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; frame-src https://www.youtube-nocookie.com https://app.powerbi.com; form-action 'self' https://formsubmit.co; object-src 'none'; base-uri 'self'">
     <title>FOIA Data Overview - Data Glass LLC</title>
     <link rel="icon" type="image/svg+xml" href="dataglass-favicon.svg">
-    <link rel="stylesheet" href="site.css?v=2026-12-29f">
-    <link rel="stylesheet" href="assets/explore.css?v=2026-12-29a">
+    <link rel="stylesheet" href="site.css?v=2026-12-30a">
+    <link rel="stylesheet" href="assets/explore.css?v=2026-12-30h">
     <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.5.1/chart.umd.min.js" integrity="sha512-WoViKhKD4qI2WruSZqv9+kvM4WfFhUMQCLN4QlDTt5aU56fLQy2gYoxWIqlEnXqJy/+Ac5q/hk1oWfqnMDhwMA==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
-    <script src="assets/explore.js?v=2026-11-27a"></script>
+    <script src="assets/explore.js?v=2026-12-30a"></script>
     
 </head>
 <body>
@@ -18,22 +18,13 @@
             <a href="index.html#home" class="nav-logo">
                 <img src="dataglass-logo-white.svg?v=2026-11-27" alt="Data Glass LLC">
             </a>
-            <button class="mobile-menu-toggle" aria-label="Toggle menu">Menu</button>
-            <ul class="nav-menu">
+            <button class="mobile-menu-toggle" type="button" aria-label="Menu" aria-expanded="false" aria-controls="site-nav-menu">Menu</button>
+            <ul class="nav-menu" id="site-nav-menu">
                 <li class="nav-item"><a href="index.html#home" class="nav-link">Home</a></li>
                 <li class="nav-item nav-dropdown">
-                    <a href="overview.html" class="nav-link dropdown-toggle">FOIA Data</a>
+                    <a href="overview.html" class="nav-link dropdown-toggle" aria-expanded="false">FOIA Data</a>
                     <ul class="dropdown-menu">
-                        <li class="dropdown-label">Data Explorer</li>
-                        <li><a href="overview.html">Overview</a></li>
-                        <li><a href="trends.html">Trends</a></li>
-                        <li><a href="rankings.html">Rankings</a></li>
-                        <li><a href="components.html">Components</a></li>
-                        <li><a href="compare.html">Compare Agencies</a></li>
-                        <li><a href="exemptions.html">Exemptions</a></li>
-                        <li><a href="methodology.html">Scoring Methodology</a></li>
-                        <li class="dropdown-divider"></li>
-                        <li class="dropdown-label">Capability Demo</li>
+                        <li><a href="overview.html">FOIA Data Explorer</a></li>
                         <li><a href="powerbi-reports.html">Power BI Reports</a></li>
                     </ul>
                 </li>
@@ -76,87 +67,143 @@
             </div>
 
             <div class="chart-panel" id="insights-panel" style="display:none;">
-                <h3>FY<span id="insights-year"></span> Storylines</h3>
-                <div class="chart-sub">The headline takeaways from the newest year of data</div>
-                <div class="insights-grid" id="insights-grid"></div>
+                <h3>FY<span id="insights-year"></span> Headlines</h3>
+                <div class="chart-sub">What changed in the newest year of data</div>
+                <ul class="ov-headlines" id="insights-grid"></ul>
             </div>
 
-            <div class="chart-grid-2">
-                <div class="chart-panel">
-                    <h3>Requests Received vs. Processed</h3>
-                    <div class="chart-sub">Government-wide, all reporting parent agencies</div>
-                    <div class="chart-canvas-wrap"><canvas id="chart-volume"></canvas></div>
-                    <p class="chart-blurb" id="blurb-volume"></p>
+            <!-- Chapters (Dec 30, 2026): the page follows the life of a request. Each chapter opens
+                 with a plain question and a one-line answer written from the data by overview.js. -->
+            <div class="ov-story">
+                <div class="ov-rail" id="ov-rail" role="navigation" aria-label="Chapters on this page">
+                    <a href="#ch-demand"><b>Demand</b><span>How many asked</span></a>
+                    <a href="#ch-keeping"><b>Keeping up</b><span>Processed and backlog</span></a>
+                    <a href="#ch-outcomes"><b>Outcomes</b><span>What requesters got</span></a>
+                    <a href="#ch-appeals"><b>Appeals</b><span>When requesters appeal</span></a>
+                    <a href="#ch-cost"><b>Cost</b><span>What it all cost</span></a>
                 </div>
-                <div class="chart-panel">
-                    <h3>Backlog Trend</h3>
-                    <div class="chart-sub">Total pending requests at fiscal year end</div>
-                    <div class="chart-canvas-wrap"><canvas id="chart-backlog"></canvas></div>
-                    <p class="chart-blurb" id="blurb-backlog"></p>
+                <div class="ov-chapters">
+
+                    <section class="ov-ch" id="ch-demand" aria-labelledby="ch-demand-h">
+                        <p class="ov-ch-num">Chapter 1 of 5</p>
+                        <h2 id="ch-demand-h">How many people asked?</h2>
+                        <p class="ov-ch-answer" id="ans-demand"></p>
+                        <div class="ov-grid ov-grid-wide">
+                            <div class="chart-panel">
+                                <h3>Requests Received vs. Processed</h3>
+                                <div class="chart-sub">Government-wide, all reporting parent agencies</div>
+                                <div class="chart-canvas-wrap"><canvas id="chart-volume"></canvas></div>
+                                <p class="chart-blurb" id="blurb-volume"></p>
+                            </div>
+                            <div class="chart-panel">
+                                <h3>Top Agencies by Volume</h3>
+                                <div class="chart-sub">Requests received, latest fiscal year</div>
+                                <div id="ov-top-volume"></div>
+                                <p class="chart-blurb" id="blurb-volume-top"></p>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="ov-ch" id="ch-keeping" aria-labelledby="ch-keeping-h">
+                        <p class="ov-ch-num">Chapter 2 of 5</p>
+                        <h2 id="ch-keeping-h">Can agencies keep up?</h2>
+                        <p class="ov-ch-answer" id="ans-keeping"></p>
+                        <div class="ov-grid ov-grid-wide">
+                            <div class="chart-panel">
+                                <h3>Backlog Trend</h3>
+                                <div class="chart-sub">A year-end snapshot: requests still open on September 30 that are past FOIA's legal deadline (20 working days, or 30 with unusual circumstances)</div>
+                                <div class="chart-canvas-wrap"><canvas id="chart-backlog"></canvas></div>
+                                <p class="chart-blurb" id="blurb-backlog"></p>
+                            </div>
+                            <div class="chart-panel">
+                                <h3 id="speed-title">How Fast Requests Close</h3>
+                                <div class="chart-sub">Share closed within 20 working days, the legal deadline</div>
+                                <div id="ov-speed"></div>
+                                <p class="chart-blurb" id="blurb-speed"></p>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="ov-ch" id="ch-outcomes" aria-labelledby="ch-outcomes-h">
+                        <p class="ov-ch-num">Chapter 3 of 5</p>
+                        <h2 id="ch-outcomes-h">What did requesters get?</h2>
+                        <p class="ov-ch-answer" id="ans-outcomes"></p>
+                        <div class="chart-panel">
+                            <h3 id="disp-title">Disposition of Processed Requests</h3>
+                            <div class="chart-sub" id="disp-sub">Across all federal agencies</div>
+                            <div id="disp-summary"></div>
+                            <p class="chart-blurb" id="blurb-disposition"></p>
+                        </div>
+                        <div class="ov-grid">
+                            <div class="chart-panel">
+                                <h3>Why "Non-Exemption" Closures Happen</h3>
+                                <div class="chart-sub">Requests closed without a decision on the records</div>
+                                <div id="disp-closure-reasons"></div>
+                            </div>
+                            <div class="chart-panel ov-panel-cta">
+                                <h3 id="ex-snap-title">Exemptions Snapshot</h3>
+                                <div class="chart-sub">Top exemption categories cited</div>
+                                <p class="ov-intro">Exemptions are the nine reasons in the FOIA law that let an agency withhold information, such as personal privacy, law enforcement or another statute. One request can cite several, so citations outnumber requests. <span id="ex-total"></span></p>
+                                <div id="ex-snapshot-list"></div>
+                                <p class="chart-blurb" id="blurb-exemptions"></p>
+                                <a href="exemptions.html" class="ov-link-btn">See Full Exemption Explorer &rarr;</a>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="ov-ch" id="ch-appeals" aria-labelledby="ch-appeals-h">
+                        <p class="ov-ch-num">Chapter 4 of 5</p>
+                        <h2 id="ch-appeals-h">What happens when requesters appeal?</h2>
+                        <p class="ov-ch-answer" id="ans-appeals"></p>
+                        <div class="chart-panel">
+                            <h3 id="appeals-title">Appeals Workflow</h3>
+                            <div class="chart-sub">What happens after a requester appeals a denial</div>
+                            <div class="ov-figs" id="appeals-kpis"></div>
+                            <div class="ov-grid ov-grid-appeals">
+                                <div>
+                                    <div class="chart-subhead">Appeal Decisions</div>
+                                    <div class="chart-canvas-wrap mini"><canvas id="chart-appeals-donut"></canvas></div>
+                                </div>
+                                <div>
+                                    <div class="chart-subhead">Appeals Backlog at FY End</div>
+                                    <div class="chart-canvas-wrap mini"><canvas id="chart-appeals-backlog"></canvas></div>
+                                </div>
+                            </div>
+                            <p class="chart-blurb" id="blurb-appeals"></p>
+                        </div>
+                    </section>
+
+                    <section class="ov-ch" id="ch-cost" aria-labelledby="ch-cost-h">
+                        <p class="ov-ch-num">Chapter 5 of 5</p>
+                        <h2 id="ch-cost-h">What did it all cost?</h2>
+                        <p class="ov-ch-answer" id="ans-cost"></p>
+                        <div class="chart-panel">
+                            <h3 id="cost-tile-title">The Cost of Transparency</h3>
+                            <div class="chart-sub" id="cost-tile-sub">Processing + litigation cost</div>
+                            <div class="ov-cost">
+                                <div class="ov-donut">
+                                    <canvas id="chart-cost-donut"></canvas>
+                                    <div class="ov-donut-center" id="cost-donut-center"></div>
+                                </div>
+                                <div class="ov-cost-key" id="cost-key"></div>
+                                <div class="ov-cost-line">
+                                    <div class="chart-subhead">Cost Per Request &amp; Total Cost Over Time</div>
+                                    <div class="chart-canvas-wrap short"><canvas id="chart-cost-line"></canvas></div>
+                                </div>
+                            </div>
+                            <p class="chart-blurb" id="blurb-cost"></p>
+                        </div>
+                    </section>
+
                 </div>
             </div>
 
-            <div class="chart-panel">
-                <h3 id="cost-tile-title">The Cost of Transparency</h3>
-                <div class="chart-sub" id="cost-tile-sub">Processing + litigation cost</div>
-                <div class="chart-grid-2" style="margin-top:14px;">
-                    <div>
-                        <div class="chart-sub" style="font-weight:600;color:#1B365D;margin-bottom:8px;">Processing vs. Litigation Cost</div>
-                        <div class="chart-canvas-wrap short"><canvas id="chart-cost-donut"></canvas></div>
-                    </div>
-                    <div>
-                        <div class="chart-sub" style="font-weight:600;color:#1B365D;margin-bottom:8px;">Cost Per Request &amp; Total Cost Over Time</div>
-                        <div class="chart-canvas-wrap short"><canvas id="chart-cost-line"></canvas></div>
-                    </div>
-                </div>
-                <div class="kpi-grid" id="cost-tile-grid" style="margin-top:18px;"></div>
-                <p class="chart-blurb" id="blurb-cost"></p>
+            <div class="ov-end">
+                <p class="ov-source">Source: annual FOIA reports from all reporting parent agencies to the U.S. Department of Justice, FY2013 to FY2025, as published on FOIA.gov. Fiscal years run from October 1 to September 30. Updated once a year when new annual report data is released.</p>
+                <a href="components.html" class="ov-link-btn">Browse Agencies &amp; Components &rarr;</a>
             </div>
 
-            <div class="chart-panel">
-                <h3 id="disp-title">Disposition of Processed Requests</h3>
-                <div class="chart-sub" id="disp-sub">Across all federal agencies</div>
-                <div id="disp-summary"></div>
-                <p class="chart-blurb" id="blurb-disposition"></p>
-                <div style="margin-top:22px;padding-top:18px;border-top:1px solid #F0F0F0;">
-                    <div class="chart-sub" style="font-weight:700;color:#999;text-transform:uppercase;letter-spacing:0.03em;font-size:0.78em;margin-bottom:12px;">Why "Non-Exemption" Closures Happen</div>
-                    <div id="disp-closure-reasons"></div>
-                </div>
-            </div>
-
-            <div class="chart-panel">
-                <h3>Top Agencies by Volume</h3>
-                <div class="chart-sub">Requests received, latest fiscal year</div>
-                <div id="ov-top-volume"></div>
-                <p class="chart-blurb" id="blurb-volume-top"></p>
-            </div>
-
-            <div class="chart-grid-2">
-                <div class="chart-panel">
-                    <h3 id="appeals-title">Appeals Workflow</h3>
-                    <div class="chart-sub">What happens after a requester appeals a denial</div>
-                    <div class="kpi-grid kpi-grid-3" id="appeals-kpis" style="margin-top:14px;margin-bottom:18px;"></div>
-                    <div class="chart-subhead">Appeal Decisions</div>
-                    <div class="chart-canvas-wrap mini"><canvas id="chart-appeals-donut"></canvas></div>
-                    <div class="chart-subhead" style="margin-top:20px;">Appeals Backlog at FY End</div>
-                    <div class="chart-canvas-wrap mini"><canvas id="chart-appeals-backlog"></canvas></div>
-                    <p class="chart-blurb" id="blurb-appeals"></p>
-                    <a href="components.html" class="def-cta" style="background:#1B365D;color:#fff;padding:10px 18px;font-size:0.9em;margin-top:14px;">Browse Agencies &amp; Components →</a>
-                </div>
-                <div class="chart-panel">
-                    <h3 id="ex-snap-title">Exemptions Snapshot</h3>
-                    <div class="chart-sub">Top exemption categories cited</div>
-                    <div id="ex-snapshot-list" style="margin-top:14px;"></div>
-                    <p class="chart-blurb" id="blurb-exemptions"></p>
-                    <a href="exemptions.html" class="ov-link-btn">See Full Exemption Explorer →</a>
-                </div>
-            </div>
-
-            <div class="note-banner">
-                Figures are aggregated from parent-agency annual FOIA reports (FY 2013-present), sourced from FOIA.gov. Updated once per year when the new Annual Report data is published.
-            </div>
-
-            <script src="assets/pages/overview.js?v=2026-11-27a"></script>
+            <script src="assets/pages/overview.js?v=2026-12-30f"></script>
 
         </div>
     </main>
@@ -201,6 +248,6 @@
         </div>
     </footer>
 
-    <script src="site.js?v=2026-12-29a"></script>
+    <script src="site.js?v=2026-12-30a"></script>
 </body>
 </html>
