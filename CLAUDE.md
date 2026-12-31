@@ -22,7 +22,7 @@ Repo: `joelkarsevar/dataglass-website` (GitHub Pages, custom domain via `CNAME`)
 
 1. Commit the changes and push to `main`. GitHub Pages republishes in about a minute.
 2. If the live site looks old or unstyled, hard refresh (Ctrl/Cmd+Shift+R) or test in an incognito window. Browsers cache CSS/JS/JSON aggressively.
-3. Cache-busting: every page loads `assets/explore.js?v=2026-12-30a`, `agency.html` loads `assets/agency.js?v=2026-12-30a`, and each page loads its own `assets/pages/<page>.js` (overview.js `?v=2026-12-30f`, trends.js `?v=2026-12-30a`, the rest `?v=2026-11-27a`). Every page loads `site.css?v=2026-12-30a` and `site.js?v=2026-12-30a` (index.html also loads `assets/pages/news.js?v=2026-12-27a`, and its own `assets/pages/index.js?v=2026-12-29e`), and every explorer page loads `assets/explore.css?v=2026-12-30h`. When you change any of these files, bump the `?v=` value in every page that loads it, so visitors never pair new HTML with an old cached script (that mismatch left Overview stuck on "Loading..." on Oct 12, 2026). Other stylesheets do not have the tag yet; add it when touching them.
+3. Cache-busting: every page loads `assets/explore.js?v=2026-12-31b`, `agency.html` loads `assets/agency.js?v=2026-12-30a`, and each page loads its own `assets/pages/<page>.js` (overview.js and compare.js `?v=2026-12-31a`, trends.js `?v=2026-12-31d`, the rest `?v=2026-11-27a`). Every page loads `site.css?v=2026-12-30a` and `site.js?v=2026-12-30a` (index.html also loads `assets/pages/news.js?v=2026-12-27a`, and its own `assets/pages/index.js?v=2026-12-29e`), and every explorer page loads `assets/explore.css?v=2026-12-31c`. When you change any of these files, bump the `?v=` value in every page that loads it, so visitors never pair new HTML with an old cached script (that mismatch left Overview stuck on "Loading..." on Oct 12, 2026). Other stylesheets do not have the tag yet; add it when touching them.
 
 Rules:
 - `index.html` must sit at the repo root, not in a subfolder. (This broke the site once: files ended up in an `index/` folder and the root showed the Jekyll README.)
@@ -37,7 +37,7 @@ Rules:
 / (repo root)
   index.html              Homepage (hero, "The state of FOIA" findings, "Explore for yourself", Power BI callout, resources, NexGen, services, experience, about/contact)
   overview.html           Explorer: Overview (KPI flip cards, charts, storylines)
-  trends.html             Explorer: Trends (government-wide over time, compare tool)
+  trends.html             Explorer: Trends ("A decade of FOIA", FY2015 on, in three acts and five chapters, then the compare tool)
   rankings.html           Explorer: Rankings (scores, awards, leaderboards, heat map)
   compare.html            Explorer: Compare Agencies
   exemptions.html         Explorer: Exemptions
@@ -145,6 +145,7 @@ Use the same color for the same metric on every chart.
 | Processed | #5B8AC4 (light blue) |
 | Backlog | #9B2226 (deep red, same as Denial; changed from #C0392B in Oct 2026) |
 | Appeals backlog | #6A4C93 (purple) |
+| Appeals received | #B08BD6 (light purple; Trends appeals chart) |
 | Total cost | #1B4332 (dark green) |
 | Cost per request | #52B788 (lighter green; pairs with total cost on Overview) |
 | Processing cost | #0D9488 (teal), everywhere via `METRIC_COLORS.processing_cost` (unified Dec 30, 2026) |
@@ -153,12 +154,17 @@ Use the same color for the same metric on every chart.
 | Partial | #F4A100 |
 | Denial | #9B2226 |
 | Closed / other | #94A3B8 |
+| Simple track | #1E88E5 (sky blue, since Dec 30, 2026; was teal, which means full grant) |
+| Complex track | #C2185B (raspberry; was amber, which means litigation cost) |
 
 Other palettes: `CHART_COLORS` (8 distinct colors for multi-agency compare), a 14-hue exemption palette, and 12 unique disposition colors in `agency.js`. "Other" and "No records" must stay visibly different.
 
 Delta colors on KPI cards: backlog or cost going up is red, down is green. Volume tiles (Requests Received, Requests Processed) use a neutral slate color (`.kpi-delta.neutral`, #4A6283) because more volume is neither good nor bad. Overview's `delta(cur, prior, mode)` takes `'neutral'` or `'badIfUp'`.
 
 ### Chart conventions (Overview, apply elsewhere when touched)
+- Axis text is 12.5px, #4A5568 on every chart (`Chart.defaults` set in explore.js, and in `baseChartOptions`). Do not go back to 10-11px.
+- Year axes use `Explorer.yearTick` with `maxRotation: 0`: "FY2025" when each year has room, "2025" when the chart is narrow; tooltips keep "FY2025".
+- Trends uses HTML legends (`Explorer.legendHtml`, `.ex-legend`): a short line with a dot through it for line series, a square for bars. Overview still uses the Chart.js legend; switch it when Overview is next touched if Joel wants them to match.
 - One legend style for every chart: bottom, centered, solid circles, 11.5px semibold #555. On Overview this is the `LEGEND` constant, applied through `chartOpts(overrides, tooltipCallbacks)`.
 - Line series use solid, filled points in the line color (`solidLine(label, data, color, extra)` on Overview). Setting `backgroundColor` to the line color is what makes legend dots solid instead of hollow grey.
 - Dual-axis charts: say which axis in the legend label ("left axis", "right axis") and color each axis title and ticks to match its series.
@@ -293,7 +299,7 @@ The explorer pages put nearly everything in white boxes on a white or near-white
 Joel likes the whole-site dark mode sample (`preview_dark.html`, `preview_dark_overview.html`, built on the homepage "state of FOIA" navy palette) and wants it on the homepage, but only after the current light version is final; he has adjustments to make first. When picking it up: the overview charts hard-code light colors (`#666` ticks, `#F5F5F5` grid, `#555` legend in overview.js and `Explorer.baseChartOptions`), so a real dark mode needs those moved into shared settings, plus brighter `METRIC_COLORS` on dark.
 
 ### E. FOIA Data Explorer
-Working one page at a time (Joel, Dec 30, 2026). Overview done (chapters, see change log); FY2025 Headlines reworked Dec 30, 2026. Trends next: options in `preview_trends.html` (A three acts, B then and now, C pick a question; simple sky blue #1E88E5, complex raspberry #C2185B proposed), waiting on Joel's pick. Idea to keep: the "annual briefing" format (short report text written from the data, charts between paragraphs) as a newsletter or LinkedIn post, not a page.
+Working one page at a time (Joel, Dec 30, 2026). Overview done (chapters, see change log); FY2025 Headlines reworked Dec 30, 2026. Trends: Joel picked option A (three acts) from `preview_trends.html`; built Dec 30, 2026. Next from Joel: wording clean-up, style changes, and context on full grants for the "What people got" chapter (an HTML comment in trends.html marks where it goes). Idea to keep: the "annual briefing" format (short report text written from the data, charts between paragraphs) as a newsletter or LinkedIn post, not a page.
 Joel will provide input later. Meanwhile, the known bugs below still apply.
 
 ---
@@ -329,6 +335,38 @@ Agency profile links: `data/agency_detail.json` is keyed by short slugs (`va`, `
 ---
 
 ## 13. Change log
+
+### Dec 31, 2026: Trends fourth pass
+- Speed chart back to the share closed within 20 days only: the median-days second axis looked too busy (Joel). Do not retry it on this chart.
+- Main chart is grouped bars (received, processed), as on Overview, with the act bands behind them: the two lines overlapped almost everywhere.
+- Backlog headline "over three times what it was a decade ago"; paragraph leads with "Since the pandemic, the backlog has more than doubled" (bold), then the year-by-year story.
+- Cache tags: explore.css `?v=2026-12-31c`, trends.js `?v=2026-12-31d`. Waiting on Joel's read-through.
+
+### Dec 31, 2026: Trends third pass
+- Lede: "FY2025 brought over 1.7 million requests, the most of any year on record" (no second "double").
+- Legends sit above the charts, so the act text sits right under the main chart; act titles (15px in the bands), years and text are larger.
+- Backlog: chart subtitle removed; the paragraph tells the surge years one by one from the data (rise, fall or "about steady", with runs of the same kind grouped).
+- Speed chart experiment: share closed within 20 days (solid, left axis) plus median days to close (dashed, right axis) for simple and complex; `legendHtml` gained a dashed item type.
+- Data note from Joel: the DOJ annual report data goes back to about FY2008; this site only extracted FY2013 on. "On record" and "in N years of data" claims are checked against FY2013 on only.
+- Cache tags: explore.js and explore.css `?v=2026-12-31b`, trends.js `?v=2026-12-31c`.
+
+### Dec 31, 2026: Trends second pass (Joel's notes)
+- Trends starts at FY2015, a round decade ("A decade of FOIA"); FY2013 looked arbitrary as a benchmark. The filter is `START = 2015` in trends.js; the compare tool still shows every year. Other pages still compare with FY2013 or "13 years of data" (homepage, Overview headlines); not changed.
+- Act titles are drawn inside their shaded bands on the main chart, and the act text under the chart lines up with each band (recomputed on resize; stacked with a colored edge under 900px).
+- Chapter labels ("What piled up", "How fast", ...) removed; the headings carry the idea.
+- Speed: "More than twice the requests, about the same speed" when simple and complex shares barely moved while volume doubled.
+- Appeals: "A second year in a row of sharp increases in appeals and backlogged appeals" when appeals rose 20%+ in each of the last two years; text gives both increases and the backlogged appeals increases.
+- Cost: leads with "Total cost fell for the first time since FY2021" (found from the data) and notes that the lower cost per request mostly reflects higher volume. The cost then/now number pair was removed.
+- Bigger axis text and short year labels on every chart (Overview, Trends, Compare and the shared defaults); line-with-dot HTML legends on Trends.
+- Cache tags: explore.js, explore.css, overview.js, trends.js, compare.js `?v=2026-12-31a`.
+
+### Dec 30, 2026: Trends in three acts
+- Joel picked option A from `preview_trends.html` (not committed; B "then and now" small multiples and C "pick a question" were not chosen). The six-chart grid is replaced by: "Thirteen years of FOIA" intro; a received vs processed chart with one shaded band per act (slow climb FY2013 to FY2019, pandemic dip FY2020 to FY2021, surge FY2022 to latest) and a short text per act; then five chapters, each with a headline, a paragraph, an FY2013 vs latest number pair and one chart: backlog, speed (simple vs complex), share that released records, appeals (received and backlog on one scale, no dual axis), cost (stacked).
+- All text is written from govtwide_trends.json by assets/pages/trends.js; only the act boundaries (FY2020, FY2022) are fixed. Headlines fall back to neutral wording if the data no longer supports them (e.g. no record, no jump).
+- Compare Agencies Over Time is unchanged.
+- METRIC_COLORS: simple #1E88E5, complex #C2185B, new appeals_received #B08BD6. Styles: "Trends: three acts" block at the end of explore.css (`.tr-*`).
+- Cache tags: explore.js `?v=2026-12-30b` (9 pages), explore.css `?v=2026-12-30i` (8 pages), trends.js `?v=2026-12-30b`.
+- Tested in headless Edge at 1366px and 375px.
 
 ### Dec 30, 2026: Overview cards and FY2025 Headlines
 - Flip cards no longer show one side through the other: each face is hidden outright at the midpoint of the flip (`visibility` with a 0.32s delay), on top of `backface-visibility`. explore.css `?v=2026-12-30h`.

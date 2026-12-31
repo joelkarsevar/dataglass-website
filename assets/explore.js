@@ -97,13 +97,14 @@ const Explorer = (() => {
         processed: '#5B8AC4',
         backlog: '#9B2226',          // same red as Full denial, per Overview review
         appeals_backlog: '#6A4C93',
+        appeals_received: '#B08BD6',
         total_cost: '#1B4332',
         processing_cost: '#0D9488',   // teal (one scheme on every page since Dec 30, 2026)
         litigation_cost: '#F4A100',   // amber
         cost_per_request: '#52B788', // lighter green; pairs with total_cost dark green
         staff: '#8E44AD',
-        simple: '#2A9D8F',
-        complex: '#F4A100',
+        simple: '#1E88E5',      // sky blue (Dec 30, 2026; was teal, which means full grant)
+        complex: '#C2185B',     // raspberry (was amber, which means litigation cost)
         grant: '#2A9D8F',
         partial: '#F4A100',
         denial: '#9B2226',
@@ -118,7 +119,7 @@ const Explorer = (() => {
             plugins: {
                 legend: {
                     labels: {
-                        color: '#555', font: { size: 11.5, weight: '600' },
+                        color: '#555', font: { size: 12.5, weight: '600' },
                         usePointStyle: true, pointStyle: 'circle', boxWidth: 7, boxHeight: 7,
                         padding: 14,
                     },
@@ -130,10 +131,28 @@ const Explorer = (() => {
                 }
             },
             scales: {
-                x: { ticks: { color: '#666', font: { size: 11 } }, grid: { color: '#F5F5F5' } },
-                y: { ticks: { color: '#666', font: { size: 11 } }, grid: { color: '#F5F5F5' } }
+                x: { ticks: { color: '#4A5568', font: { size: 12.5 } }, grid: { color: '#F5F5F5' } },
+                y: { ticks: { color: '#4A5568', font: { size: 12.5 } }, grid: { color: '#F5F5F5' } }
             }
         }, overrides || {});
+    }
+
+    // ---------- Chart text and legends (Dec 31, 2026) ----------
+    // Bigger, darker axis text on every chart. Year axes use yearTick: "FY2025" when each
+    // year has room, "2025" when the chart is narrow (tooltips keep the full "FY2025").
+    if (typeof Chart !== 'undefined') { Chart.defaults.font.size = 12.5; Chart.defaults.color = '#4A5568'; }
+    function yearTick(value) {
+        const label = String(this.getLabelForValue(value));
+        const count = (this.chart.data.labels || []).length || 1;
+        return (this.chart.width / count) < 64 ? label.replace(/^FY/, '') : label;
+    }
+    // HTML legend: a short line with a dot through it for line series, a square for bars.
+    // items: [{ label, color, type: 'line' | 'box' }]. Styles: .ex-legend in explore.css.
+    // type 'dash' draws a dashed line (series on a second axis). top: true places it above the chart.
+    function legendHtml(items, top) {
+        return '<div class="ex-legend' + (top ? ' top' : '') + '">' + items.map(it =>
+            `<span class="ex-lg"><i class="ex-lg-${['box', 'dash'].includes(it.type) ? it.type : 'line'}" style="--c:${esc(it.color)}"></i>${esc(it.label)}</span>`
+        ).join('') + '</div>';
     }
 
     // ---------- Tab bar + search wiring ----------
@@ -180,6 +199,6 @@ const Explorer = (() => {
     return {
         loadTrends, loadAgencyScores, loadExemptions, loadAgencyDetail, loadAwards,
         fmtNum, fmtCurrency, fmtCompact, fmtPct, scoreClass, slugify, esc, loadSlugMap,
-        NAVY, STEEL, CHART_COLORS, METRIC_COLORS, baseChartOptions, initChrome
+        NAVY, STEEL, CHART_COLORS, METRIC_COLORS, baseChartOptions, initChrome, yearTick, legendHtml
     };
 })();

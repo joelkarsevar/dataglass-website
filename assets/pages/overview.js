@@ -14,7 +14,7 @@
                 // solid circles. Tooltips keep the shared navy style.
                 const LEGEND = {
                     position: 'bottom', align: 'center',
-                    labels: { color: '#555', font: { size: 11.5, weight: '600' }, usePointStyle: true, pointStyle: 'circle', boxWidth: 8, boxHeight: 8, padding: 14 }
+                    labels: { color: '#555', font: { size: 12.5, weight: '600' }, usePointStyle: true, pointStyle: 'circle', boxWidth: 8, boxHeight: 8, padding: 14 }
                 };
                 function chartOpts(overrides, tooltipCallbacks) {
                     const o = Explorer.baseChartOptions(overrides);
@@ -167,8 +167,8 @@
                         },
                         options: chartOpts({
                             scales: {
-                                x: { ticks: { color: '#666', font: { size: 11 } }, grid: { color: '#F5F5F5' } },
-                                y: { ticks: { color: '#666', font: { size: 11 }, callback: v => fmtAxis(v) }, grid: { color: '#F5F5F5' } }
+                                x: { ticks: { color: '#4A5568', font: { size: 12.5 }, maxRotation: 0, callback: Explorer.yearTick }, grid: { color: '#F5F5F5' } },
+                                y: { ticks: { color: '#4A5568', font: { size: 12.5 }, callback: v => fmtAxis(v) }, grid: { color: '#F5F5F5' } }
                             }
                         }, tipNum)
                     });
@@ -182,8 +182,8 @@
                         },
                         options: chartOpts({
                             scales: {
-                                x: { ticks: { color: '#666', font: { size: 11 } }, grid: { color: '#F5F5F5' } },
-                                y: { ticks: { color: '#666', font: { size: 11 }, callback: v => fmtAxis(v) }, grid: { color: '#F5F5F5' } }
+                                x: { ticks: { color: '#4A5568', font: { size: 12.5 }, maxRotation: 0, callback: Explorer.yearTick }, grid: { color: '#F5F5F5' } },
+                                y: { ticks: { color: '#4A5568', font: { size: 12.5 }, callback: v => fmtAxis(v) }, grid: { color: '#F5F5F5' } }
                             }
                         }, { label: (ctx) => ` Backlog: ${Explorer.fmtNum(ctx.parsed.y)}` })
                     });
@@ -221,9 +221,9 @@
                         ]},
                         options: chartOpts({
                             scales: {
-                                x: { ticks: { color: '#666', font: { size: 10 } }, grid: { color: '#F5F5F5' } },
-                                y: { position: 'left', ticks: { color: '#2D8A5F', font: { size: 10, weight: '600' }, callback: v => Explorer.fmtCurrency(v) }, grid: { color: '#F5F5F5' }, title: { display: true, text: 'Cost per request', color: '#2D8A5F', font: { size: 10, weight: '600' } } },
-                                y1: { position: 'right', ticks: { color: Explorer.METRIC_COLORS.total_cost, font: { size: 10, weight: '600' }, callback: v => fmtAxis(v, true) }, grid: { drawOnChartArea: false }, title: { display: true, text: 'Total cost', color: Explorer.METRIC_COLORS.total_cost, font: { size: 10, weight: '600' } } }
+                                x: { ticks: { color: '#4A5568', font: { size: 12.5 }, maxRotation: 0, callback: Explorer.yearTick }, grid: { color: '#F5F5F5' } },
+                                y: { position: 'left', ticks: { color: '#2D8A5F', font: { size: 12, weight: '600' }, callback: v => Explorer.fmtCurrency(v) }, grid: { color: '#F5F5F5' }, title: { display: true, text: 'Cost per request', color: '#2D8A5F', font: { size: 12, weight: '600' } } },
+                                y1: { position: 'right', ticks: { color: Explorer.METRIC_COLORS.total_cost, font: { size: 12, weight: '600' }, callback: v => fmtAxis(v, true) }, grid: { drawOnChartArea: false }, title: { display: true, text: 'Total cost', color: Explorer.METRIC_COLORS.total_cost, font: { size: 12, weight: '600' } } }
                             }
                         }, { label: (ctx) => ` ${ctx.dataset.label.replace(/ \((left|right) axis\)/, '')}: ${ctx.dataset.yAxisID === 'y' ? '$' + ctx.parsed.y.toFixed(2) : Explorer.fmtCurrency(ctx.parsed.y)}` })
                     });
@@ -282,8 +282,8 @@
                         data: { labels: years, datasets: [solidLine('Appeals backlog', rows.map(r => r.appeals_backlog), Explorer.METRIC_COLORS.appeals_backlog, { pointRadius: 3 })] },
                         options: chartOpts({
                             scales: {
-                                x: { ticks: { color: '#666', font: { size: 10 }, callback: function(v) { return this.getLabelForValue(v).replace('FY20', 'FY'); } }, grid: { color: '#F5F5F5' } },
-                                y: { ticks: { color: '#666', font: { size: 10 }, callback: v => fmtAxis(v) }, grid: { color: '#F5F5F5' }, beginAtZero: true }
+                                x: { ticks: { color: '#4A5568', font: { size: 12.5 }, maxRotation: 0, callback: Explorer.yearTick }, grid: { color: '#F5F5F5' } },
+                                y: { ticks: { color: '#4A5568', font: { size: 12.5 }, callback: v => fmtAxis(v) }, grid: { color: '#F5F5F5' }, beginAtZero: true }
                             }
                         }, { label: (ctx) => ` Appeals backlog: ${Explorer.fmtNum(ctx.parsed.y)}` })
                     });

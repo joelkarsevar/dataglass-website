@@ -1376,3 +1376,44 @@ table.data-table tbody tr:last-child td {
 .ov-headlines li { padding: 14px 0; border-bottom: 1px solid #EDF1F5; color: #1F2D3D; line-height: 1.55; font-size: 0.95rem; }
 .ov-headlines li b { color: #1B365D; }
 @media (max-width: 800px) { .ov-headlines { grid-template-columns: minmax(0, 1fr); } }
+
+/* ---------- Trends: three acts (Dec 30, 2026) ----------
+   Intro, a hero volume chart with one shaded band per act and a text row under it,
+   then five chapters, each with text on the left and its chart on the right. */
+.tr-intro { margin: 4px 0 18px; }
+.tr-title { font-size: 2rem; color: #1B365D; margin: 0 0 6px; line-height: 1.2; }
+.tr-lede { font-size: 1.125rem; color: #33445C; max-width: 760px; line-height: 1.55; margin: 0; }
+.tr-lede strong { color: #1B365D; }
+.tr-hero { margin-bottom: 8px; }
+.tr-acts { display: grid; grid-template-columns: minmax(0, 1fr); margin-top: 0; box-sizing: border-box; }
+.tr-acts.aligned .tr-act h4 { display: none; }  /* on wide screens the title is drawn inside its band */
+.tr-act { padding: 12px 14px 6px; border-top: 3px solid var(--fill); background: linear-gradient(var(--fill), rgba(255,255,255,0) 70%); }
+.tr-acts:not(.aligned) .tr-act { border-top: 0; border-left: 3px solid var(--ink); margin-top: 10px; background: none; }
+.tr-act h4 { margin: 0 0 2px; color: var(--ink); font-size: 1.125rem; }
+.tr-act-yrs { color: var(--ink); font-size: 0.9rem; font-weight: 700; margin-bottom: 4px; }
+.tr-act p { margin: 0; color: #33445C; font-size: 0.95rem; line-height: 1.55; }
+.tr-ch { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.9fr); gap: 34px; align-items: center; padding: 34px 0; border-top: 1px solid #E1E7EF; }
+.tr-ch h2 { margin: 0 0 10px; color: #1B365D; font-size: 1.5rem; line-height: 1.25; }
+.tr-ch p { margin: 0 0 16px; color: #33445C; line-height: 1.6; }
+.tr-ch p strong { color: #1B365D; }
+.tr-ch .chart-panel.tr-ch-chart { margin: 0; }
+.tr-tn:empty { display: none; }
+.tr-tn { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.tr-tn > div { border-left: 3px solid #CBD5E1; padding-left: 10px; }
+.tr-tn > div.now { border-left-color: #1B365D; }
+.tr-tn-k { font-size: 0.75rem; color: #6B7A90; }
+.tr-tn-v { font-size: 1.5rem; font-weight: 700; color: #1B365D; }
+@media (max-width: 900px) {
+    .tr-ch { grid-template-columns: minmax(0, 1fr); gap: 16px; padding: 26px 0; }
+}
+@media (max-width: 600px) { .tr-title { font-size: 1.5rem; } .tr-ch h2 { font-size: 1.25rem; } }
+
+/* Shared HTML chart legend (Explorer.legendHtml): line with a dot through it for line
+   series, a rounded square for bars. Centered under the chart. */
+.ex-legend { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 20px; margin-top: 12px; font-size: 0.8125rem; font-weight: 600; color: #4A5568; }
+.ex-lg { display: inline-flex; align-items: center; gap: 8px; }
+.ex-lg-line { position: relative; width: 26px; height: 2.5px; border-radius: 2px; background: var(--c); }
+.ex-lg-line::after { content: ''; position: absolute; left: 50%; top: 50%; width: 8px; height: 8px; border-radius: 50%; background: var(--c); transform: translate(-50%, -50%); }
+.ex-legend.top { margin: 2px 0 10px; }
+.ex-lg-dash { width: 26px; height: 2.5px; background: repeating-linear-gradient(90deg, var(--c) 0 6px, transparent 6px 10px); }
+.ex-lg-box { width: 11px; height: 11px; border-radius: 3px; background: var(--c); }

@@ -90,7 +90,7 @@
                         data: { labels: RADAR_METRICS.map(r=>r.label), datasets },
                         options: {
                             responsive: true, maintainAspectRatio: false,
-                            plugins: { legend: { labels: { color: '#555', font: { size: 11.5, weight: '600' }, usePointStyle: true, pointStyle: 'circle', boxWidth: 7, boxHeight: 7, padding: 14 } } },
+                            plugins: { legend: { labels: { color: '#555', font: { size: 12.5, weight: '600' }, usePointStyle: true, pointStyle: 'circle', boxWidth: 7, boxHeight: 7, padding: 14 } } },
                             scales: { r: { suggestedMin: 0, suggestedMax: 100, ticks: { display: false } } }
                         }
                     });
