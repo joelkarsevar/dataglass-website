@@ -1423,3 +1423,80 @@ table.data-table tbody tr:last-child td {
 .ex-legend.top { margin: 2px 0 10px; }
 .ex-lg-dash { width: 26px; height: 2.5px; background: repeating-linear-gradient(90deg, var(--c) 0 6px, transparent 6px 10px); }
 .ex-lg-box { width: 11px; height: 11px; border-radius: 3px; background: var(--c); }
+
+/* ---------- Rankings (Dec 31, 2026) ----------
+   Intro with the year selector, the every-agency dot chart with a breakdown beside it,
+   recognition (awards and size-group leaders), two findings (.tr-ch, shared with Trends),
+   one-measure leaders and the table. */
+.rk-intro { display: flex; justify-content: space-between; align-items: flex-end; gap: 20px; flex-wrap: wrap; margin: 4px 0 18px; }
+.rk-title { font-size: 2rem; color: #1B365D; margin: 0 0 6px; line-height: 1.2; }
+.rk-lede { font-size: 1.125rem; color: #33445C; max-width: 780px; line-height: 1.55; margin: 0; }
+.rk-lede strong { color: #1B365D; }
+.rk-year { display: inline-flex; flex-direction: column; gap: 4px; font-size: 0.8125rem; font-weight: 600; color: #4A5568; }
+.rk-scale { display: grid; grid-template-columns: minmax(0, 1.75fr) minmax(0, 1fr); gap: 22px; margin-bottom: 8px; }
+.rk-scale .chart-panel { margin: 0; }
+.rk-swarm-panel h3, .rk-sec .chart-panel h3 { font-size: 1.25rem; margin-bottom: 4px; }
+.rk-hint { color: #5A6B82; font-size: 0.875rem; line-height: 1.5; margin: 0 0 10px; }
+.rk-swarm-wrap { height: 440px; }
+.rk-pick-label { display: block; font-size: 0.8125rem; font-weight: 600; color: #4A5568; margin-bottom: 4px; }
+.rk-pick { width: 100%; margin-bottom: 14px; }
+.rk-name { font-size: 1.25rem; font-weight: 700; margin: 0; line-height: 1.3; }
+.rk-name a, .rk-name span { color: #1B365D; text-decoration: none; }
+.rk-name a:hover { text-decoration: underline; }
+.rk-meta { color: #5A6B82; font-size: 0.875rem; margin: 4px 0 12px; }
+.rk-total { font-size: 2.25rem; font-weight: 800; color: #1B365D; line-height: 1; margin-bottom: 12px; }
+.rk-total small { font-size: 0.95rem; color: #5A6B82; font-weight: 600; }
+.rk-row { display: grid; grid-template-columns: minmax(0, 1fr) 64px; gap: 8px; font-size: 0.875rem; margin: 10px 0 4px; color: #33445C; }
+.rk-row b { text-align: right; color: #1B365D; }
+.rk-bar { height: 8px; background: #EEF1F5; border-radius: 4px; overflow: hidden; }
+.rk-bar span { display: block; height: 100%; background: #5B8AC4; border-radius: 4px; }
+.rk-sec { padding: 30px 0; border-top: 1px solid #E1E7EF; margin-top: 26px; }
+.rk-sec + .tr-ch, .rk-scale + .rk-sec { margin-top: 26px; }
+.rk-h2 { font-size: 1.5rem; color: #1B365D; margin: 0 0 16px; }
+.rk-h3 { font-size: 1.125rem; color: #1B365D; margin: 30px 0 4px; }
+.rk-p { color: #33445C; line-height: 1.6; margin: 0 0 18px; max-width: 780px; }
+.rk-awards { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.rk-aw { padding: 4px 22px 6px; border-left: 1px solid #E3E8EF; }
+.rk-aw:first-child { padding-left: 0; border-left: 0; }
+.rk-aw-k { font-size: 0.8125rem; font-weight: 700; color: #5B8AC4; margin-bottom: 6px; }
+.rk-aw-name { margin: 0 0 2px; font-size: 1.05rem; font-weight: 700; line-height: 1.3; }
+.rk-aw-name a, .rk-aw-name span, .rk-aw-tie a, .rk-aw-tie span { color: #1B365D; text-decoration: none; }
+.rk-aw-tie { margin: 0 0 2px; font-size: 0.8125rem; line-height: 1.5; color: #1B365D; }
+.rk-aw-v { font-size: 0.875rem; color: #4A5568; margin-top: 4px; }
+.rk-peers { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.rk-peer { padding: 0 20px; border-left: 1px solid #E3E8EF; min-width: 0; }
+.rk-peer:first-child { padding-left: 0; border-left: 0; }
+.rk-peer h4 { margin: 0; color: #1B365D; font-size: 1rem; }
+.rk-sz { color: #5A6B82; font-size: 0.8rem; margin-bottom: 8px; }
+.rk-peer ol, .rk-list { list-style: none; margin: 0; padding: 0; counter-reset: rk; }
+.rk-peer li, .rk-list li { counter-increment: rk; display: grid; grid-template-columns: 18px minmax(0, 1fr) auto; gap: 4px 8px; align-items: center; padding: 8px 0; border-bottom: 1px solid #F0F3F7; font-size: 0.9rem; }
+.rk-peer li::before, .rk-list li::before { content: counter(rk); color: #8A96A8; font-size: 0.8rem; }
+.rk-pn { min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.rk-pn a, .rk-pn span { color: #1B365D; font-weight: 600; text-decoration: none; }
+.rk-pn a:hover { text-decoration: underline; }
+.rk-peer li b, .rk-list li b { color: #1B365D; text-align: right; }
+.rk-pb { grid-column: 2 / 4; height: 5px; background: #EEF1F5; border-radius: 3px; position: relative; }
+.rk-pb span { position: absolute; left: 0; top: 0; bottom: 0; background: #1B365D; border-radius: 3px; }
+.rk-qs { display: flex; flex-wrap: wrap; gap: 8px; margin: 8px 0 12px; }
+.rk-qb { border: 1px solid #D5DDE8; background: #fff; border-radius: 999px; padding: 7px 14px; font: inherit; font-size: 0.875rem; cursor: pointer; color: #33445C; }
+.rk-qb.on { background: #1B365D; border-color: #1B365D; color: #fff; }
+.rk-qb:focus-visible { outline: 2px solid #5B8AC4; outline-offset: 2px; }
+.rk-table-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; flex-wrap: wrap; margin-bottom: 12px; }
+.rk-table-head .rk-h2 { margin: 0; }
+#rk-busy[hidden], #rk-moves[hidden] { display: none; }
+@media (max-width: 1000px) { .rk-scale { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 900px) {
+    .rk-awards, .rk-peers { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 22px; }
+    .rk-aw:nth-child(3), .rk-peer:nth-child(3) { padding-left: 0; border-left: 0; }
+}
+@media (max-width: 560px) {
+    .rk-awards, .rk-peers { grid-template-columns: minmax(0, 1fr); }
+    .rk-aw, .rk-peer { padding-left: 0; border-left: 0; }
+    .rk-title { font-size: 1.5rem; }
+    .rk-swarm-wrap { height: 380px; }
+}
+.rk-swarm-wrap canvas, .rk-busy-wrap canvas { max-height: none; }
+.rk-scale .rk-swarm-panel { display: flex; flex-direction: column; }
+.rk-scale .rk-swarm-wrap { flex: 1; min-height: 380px; }
+#rankings-table td a { color: #1B365D; font-weight: 600; text-decoration: none; }
+#rankings-table td a:hover { text-decoration: underline; }

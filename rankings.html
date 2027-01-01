@@ -7,7 +7,7 @@
     <title>FOIA Agency Rankings - Data Glass LLC</title>
     <link rel="icon" type="image/svg+xml" href="dataglass-favicon.svg">
     <link rel="stylesheet" href="site.css?v=2026-12-30a">
-    <link rel="stylesheet" href="assets/explore.css?v=2026-12-31d">
+    <link rel="stylesheet" href="assets/explore.css?v=2026-12-31f">
     <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.5.1/chart.umd.min.js" integrity="sha512-WoViKhKD4qI2WruSZqv9+kvM4WfFhUMQCLN4QlDTt5aU56fLQy2gYoxWIqlEnXqJy/+Ac5q/hk1oWfqnMDhwMA==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
     <script src="assets/explore.js?v=2026-12-31c"></script>
     
@@ -41,7 +41,7 @@
         <section class="explorer-hero">
             <div class="explorer-hero-inner">
                 <h1>Agency Rankings</h1>
-                <p>Every parent agency scored on the same 100-point framework, by fiscal year and peer size category.</p>
+                <p>How every parent agency scores on the same 100-point framework, and who leads.</p>
             </div>
         </section>
     <div class="explorer-tabbar-wrap">
@@ -62,61 +62,92 @@
 
         <div class="explorer-body">
 
-            <div class="explorer-controls">
-                <span class="explorer-select-label">Fiscal Year</span>
-                <select id="year-select" class="explorer-select"></select>
-                <span class="explorer-select-label" style="margin-left:14px;">Size Category</span>
-                <select id="size-select" class="explorer-select">
-                    <option value="ALL">All sizes</option>
-                </select>
-                <span class="size-info-trigger" id="size-info-trigger">What do size categories mean? <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="vertical-align:-2px;"><circle cx="12" cy="12" r="9"/><line x1="12" y1="11" x2="12" y2="16"/><circle cx="12" cy="8" r="0.6" fill="currentColor" stroke="none"/></svg></span>
-            </div>
-
-            <div class="size-legend-panel" id="size-legend-panel" style="display:none;">
-                <strong>Peer size categories</strong> group agencies by annual request volume so scores are compared against similar-scale peers, not government-wide. Categories vary slightly by year as reporting bands were refined, but generally follow: <strong>Micro / Very Small</strong> (roughly 1-99 requests/year), <strong>Small</strong> (100-1,000), <strong>Medium</strong> (1,000-10,000), and <strong>Large</strong> (10,000+). "No Activity" agencies reported no processed requests that year; "No Data" agencies didn't report enough to classify.
-            </div>
-
-            <div class="awards-section">
-                <div class="awards-section-label">FY <span id="awards-year-label"></span> Awards</div>
-                <div class="awards-row" id="awards-row">
-                    <div class="award-card"><div class="award-label">Loading awards...</div></div>
+            <!-- Rankings as a story around one chart (Joel, Dec 31, 2026): every agency on one
+                 scale first, then recognition, then two findings, then the full table.
+                 All text is written from the data by assets/pages/rankings.js. -->
+            <div class="rk-intro">
+                <div>
+                    <h2 class="rk-title">How agencies scored in FY<span class="rk-yr"></span></h2>
+                    <p class="rk-lede" id="rk-lede"></p>
                 </div>
+                <label class="rk-year">Fiscal year
+                    <select id="year-select" class="explorer-select"></select>
+                </label>
             </div>
 
-            <div class="note-banner">
-                Scores follow the 100-point methodology on the <a href="methodology.html" style="color:#1B365D;font-weight:600;">Scoring Methodology</a> page: Processing Time (30), Backlog Management (30), Cost Efficiency (15), Appeals Performance (10), Fee Collection (5), Staff Efficiency (5), Data Quality (5). Only parent agencies are scored to avoid double-counting subunits.
-            </div>
-
-            <div class="chart-panel">
-                <h3>Cross-Cut Leaderboards</h3>
-                <div class="chart-sub">Who's fast, slow, generous, stingy, or cheap, independent of the weighted score above. Tiny agencies are excluded to keep the ratios honest.</div>
-                <div class="explorer-controls" style="margin-top:14px;">
-                    <span class="explorer-select-label">Minimum Received (volume floor)</span>
-                    <input type="number" id="lb-floor" value="150" step="50" min="0" class="explorer-select" style="width:110px;">
-                    <span class="chart-sub" id="lb-floor-note" style="margin:0;"></span>
+            <section class="rk-scale">
+                <div class="chart-panel rk-swarm-panel">
+                    <h3>Every agency on one scale</h3>
+                    <p class="rk-hint">Each dot is one parent agency, placed by its score and grouped with agencies of similar size. Bigger dots received more requests. Select a dot to see where its points came from.</p>
+                    <div class="chart-canvas-wrap rk-swarm-wrap"><canvas id="rk-swarm"></canvas></div>
                 </div>
+                <div class="chart-panel rk-detail" aria-live="polite">
+                    <label class="rk-pick-label" for="rk-pick">Agency</label>
+                    <select id="rk-pick" class="explorer-select rk-pick"></select>
+                    <p class="rk-name" id="rk-name"></p>
+                    <p class="rk-meta" id="rk-meta"></p>
+                    <div class="rk-total" id="rk-total"></div>
+                    <div id="rk-rows"></div>
+                </div>
+            </section>
+
+            <section class="rk-sec">
+                <h2 class="rk-h2">FY<span class="rk-yr"></span> recognition</h2>
+                <div class="rk-awards" id="rk-awards"></div>
+                <h3 class="rk-h3">Leaders in each size group</h3>
+                <p class="rk-p" id="rk-peers-p"></p>
+                <div class="rk-peers" id="rk-peers"></div>
+            </section>
+
+            <section class="tr-ch" id="rk-busy">
+                <div class="tr-ch-text"><h2 id="rk-busy-h"></h2><p id="rk-busy-p"></p></div>
+                <div class="chart-panel tr-ch-chart"><h3>Agencies receiving 10,000 or more requests</h3><div class="chart-canvas-wrap rk-busy-wrap"><canvas id="rk-busy-chart"></canvas></div></div>
+            </section>
+
+            <section class="tr-ch" id="rk-moves">
+                <div class="tr-ch-text"><h2>The biggest movers</h2><p id="rk-moves-p"></p></div>
+                <div class="chart-panel tr-ch-chart"><h3>Biggest score changes since FY<span class="rk-pyr"></span></h3><div class="chart-canvas-wrap"><canvas id="rk-moves-chart"></canvas></div></div>
+            </section>
+
+            <section class="rk-sec">
+                <div class="chart-panel">
+                    <h3>Who leads on one measure</h3>
+                    <div class="rk-qs" id="rk-qs"></div>
+                    <p class="rk-hint" id="rk-q-note"></p>
+                    <ol class="rk-list" id="rk-q-list"></ol>
+                </div>
+            </section>
+
+            <section class="rk-sec">
+                <div class="rk-table-head">
+                    <h2 class="rk-h2">All scored agencies</h2>
+                    <label class="rk-year">Size group
+                        <select id="size-select" class="explorer-select"><option value="ALL">All sizes</option></select>
+                    </label>
+                </div>
+                <div class="data-table-wrap">
+                    <table class="data-table" id="rankings-table">
+                        <thead>
+                            <tr>
+                                <th>#</th>
+                                <th data-key="agency">Agency</th>
+                                <th data-key="size_category">Size group</th>
+                                <th data-key="requests_processed">Processed</th>
+                                <th data-key="backlog">Backlog</th>
+                                <th data-key="total_score" class="sorted">Total score</th>
+                            </tr>
+                        </thead>
+                        <tbody id="rankings-tbody"><tr><td colspan="6" class="loading-msg">Loading agency scores...</td></tr></tbody>
+                    </table>
+                </div>
+            </section>
+
+            <div class="ov-end">
+                <p class="ov-source">Scores use the 100-point framework on the Scoring Methodology page: processing time (30), backlog management (30), cost efficiency (15), appeals (10), fee collection (5), staff efficiency (5) and data quality (5). Only parent agencies are scored, so subunits are not counted twice. Source: annual FOIA reports to the U.S. Department of Justice, as published on FOIA.gov.</p>
+                <a href="methodology.html" class="ov-link-btn">Scoring Methodology &rarr;</a>
             </div>
 
-            <div class="chart-grid-2" id="lb-grid" style="margin-bottom:28px;"></div>
-
-            <div class="data-table-wrap">
-                <table class="data-table" id="rankings-table">
-                    <thead>
-                        <tr>
-                            <th>#</th>
-                            <th data-key="agency">Agency</th>
-                            <th data-key="size_category">Size Category</th>
-                            <th data-key="requests_processed">Processed</th>
-                            <th data-key="backlog">Backlog</th>
-                            <th data-key="total_score" class="sorted">Total Score</th>
-                        </tr>
-                    </thead>
-                    <tbody id="rankings-tbody"><tr><td colspan="6" class="loading-msg">Loading agency scores...</td></tr></tbody>
-                </table>
-            </div>
-
-            <script src="assets/pages/rankings.js?v=2026-11-27a"></script>
-
+            <script src="assets/pages/rankings.js?v=2026-12-31c"></script>
         </div>
     </main>
 

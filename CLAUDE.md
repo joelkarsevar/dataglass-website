@@ -22,7 +22,7 @@ Repo: `joelkarsevar/dataglass-website` (GitHub Pages, custom domain via `CNAME`)
 
 1. Commit the changes and push to `main`. GitHub Pages republishes in about a minute.
 2. If the live site looks old or unstyled, hard refresh (Ctrl/Cmd+Shift+R) or test in an incognito window. Browsers cache CSS/JS/JSON aggressively.
-3. Cache-busting: every page loads `assets/explore.js?v=2026-12-31c`, `agency.html` loads `assets/agency.js?v=2026-12-30a`, and each page loads its own `assets/pages/<page>.js` (overview.js and compare.js `?v=2026-12-31a`, trends.js `?v=2026-12-31f`, the rest `?v=2026-11-27a`). Every page loads `site.css?v=2026-12-30a` and `site.js?v=2026-12-30a` (index.html also loads `assets/pages/news.js?v=2026-12-27a`, and its own `assets/pages/index.js?v=2026-12-29e`), and every explorer page loads `assets/explore.css?v=2026-12-31d`. When you change any of these files, bump the `?v=` value in every page that loads it, so visitors never pair new HTML with an old cached script (that mismatch left Overview stuck on "Loading..." on Oct 12, 2026). Other stylesheets do not have the tag yet; add it when touching them.
+3. Cache-busting: every page loads `assets/explore.js?v=2026-12-31c`, `agency.html` loads `assets/agency.js?v=2026-12-30a`, and each page loads its own `assets/pages/<page>.js` (overview.js and compare.js `?v=2026-12-31a`, rankings.js `?v=2026-12-31c`, trends.js `?v=2026-12-31f`, the rest `?v=2026-11-27a`). Every page loads `site.css?v=2026-12-30a` and `site.js?v=2026-12-30a` (index.html also loads `assets/pages/news.js?v=2026-12-27a`, and its own `assets/pages/index.js?v=2026-12-29e`), and every explorer page loads `assets/explore.css?v=2026-12-31f`. When you change any of these files, bump the `?v=` value in every page that loads it, so visitors never pair new HTML with an old cached script (that mismatch left Overview stuck on "Loading..." on Oct 12, 2026). Other stylesheets do not have the tag yet; add it when touching them.
 
 Rules:
 - `index.html` must sit at the repo root, not in a subfolder. (This broke the site once: files ended up in an `index/` folder and the root showed the Jekyll README.)
@@ -38,7 +38,7 @@ Rules:
   index.html              Homepage (hero, "The state of FOIA" findings, "Explore for yourself", Power BI callout, resources, NexGen, services, experience, about/contact)
   overview.html           Explorer: Overview (KPI flip cards, charts, storylines)
   trends.html             Explorer: Trends ("A decade of FOIA", FY2015 on, in three acts and five chapters, then the compare tool)
-  rankings.html           Explorer: Rankings (scores, awards, leaderboards, heat map)
+  rankings.html           Explorer: Rankings (every agency on one scale with a points breakdown, recognition, busiest agencies, movers, one-measure leaders, table)
   compare.html            Explorer: Compare Agencies
   exemptions.html         Explorer: Exemptions
   components.html         Explorer: Components (subagency browser)
@@ -335,6 +335,11 @@ Agency profile links: `data/agency_detail.json` is keyed by short slugs (`va`, `
 ---
 
 ## 13. Change log
+
+### Dec 31, 2026: Rankings rebuilt around "every agency on one scale"
+- Joel picked from `preview_rankings.html` (not committed): the dot chart from option B leads, with pieces of option A. Order: intro with the year selector (drives the whole page); dot chart of every scored agency by score, one row per size group, dot size by requests received, with a breakdown panel (7 categories, points against the maximum, rank, change from last year; pick a dot or use the list); recognition (Top performer, Most improved, Backlog buster, Fastest processor from awards.json; ties over 3 shown as "N agencies tied"); top 5 per size group; "The busiest agencies score below the median" (10,000+ requests); biggest movers since last year; "Who leads on one measure" (replaces the six leaderboard cards; 150-request floor; a median of 0 days is treated as missing); the sortable table with a size filter; a plain footnote with the Scoring Methodology button (replaces the note banner and the size-category pop-up).
+- Methodology review is still Joel's to do. Facts checked Dec 31: the component fields add up to total_score on all 1,479 rows; there are always four size groups (plus "No Activity"/"No Data"), but FY2013 to FY2024 use Very Small 1-99 / Small 100-1K / Medium 1K-10K / Large 10K+, and FY2025 alone uses Micro 1-50 / Small 51-500 / Medium 501-2.5K / Large 2.5K+. FEC and USAID show 0-day simple medians (likely blanks). Fastest Processor is a 6 to 11-way tie most years.
+- Styles: "Rankings" block at the end of explore.css (`.rk-*`). rankings.js `?v=2026-12-31c`, explore.css `?v=2026-12-31f`.
 
 ### Dec 31, 2026: Trends wording, timelines, bar hover
 - Rule for Trends text (Joel): every "rose" or "fell" names its years, and recent changes (past year or two) are stated plainly next to the decade view. Changes past +100% are said as "doubled", "more than doubled" or "N-fold", never "117%" (`moved()` in trends.js).
