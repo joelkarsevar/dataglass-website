@@ -26,6 +26,12 @@
                     const words = ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve'];
                     const w = k => words[k] || String(k);
                     const overM = v => v >= 1e6 ? `over ${(Math.floor(v / 1e5) / 10).toFixed(1)} million` : n(v);
+                    // Change in words: "rose 39%", "fell 8%", and past +100% "more than doubled" / "grew 3.2-fold".
+                    const moved = (a, b) => { const x = a / b; if (x >= 2.95) return `grew ${(Math.round(x * 10) / 10)}-fold`; if (x >= 2) return x < 2.1 ? 'doubled' : 'more than doubled'; const c = pct(a, b); return c >= 0 ? `rose ${c}%` : `fell ${Math.abs(c)}%`; };
+                    // Bar hover: an equal, visible step for dark and light bars (lighten dark colors, darken light ones).
+                    const hover = hex => { const v = parseInt(hex.slice(1), 16), c = [v >> 16, (v >> 8) & 255, v & 255];
+                        const lum = (0.299 * c[0] + 0.587 * c[1] + 0.114 * c[2]) / 255;
+                        return '#' + c.map(x => Math.round(lum < 0.35 ? x + (255 - x) * 0.18 : x * 0.84).toString(16).padStart(2, '0')).join(''); };
                     const round5k = (v, up) => (up ? Math.ceil(v / 5000) : Math.floor(v / 5000)) * 5000;
                     const axis = v => v >= 1e6 ? (v / 1e6) + 'M' : v >= 1e3 ? (v / 1e3) + 'K' : v;
                     const isMax = f => rows.every(r => f(r) <= f(last));
@@ -58,9 +64,12 @@
                         { s: iSurge, e: Y.length, fill: '#F8EAEC', ink: '#9B2226', title: 'The surge', yrs: `FY${SURGE} to FY${last.year}` }
                     ];
                     const dipChg = pct(dip.requests_received, pre.requests_received);
-                    ACTS[0].text = `Requests rose ${pct(pre.requests_received, first.requests_received)}% in ${w(pre.year - first.year)} years, and agencies mostly kept pace.`;
-                    ACTS[1].text = `Requests ${dipChg < 0 ? 'fell ' + Math.abs(dipChg) + '%' : 'rose ' + dipChg + '%'} in FY${DIP}, and the backlog grew from ${n(pre.backlog)} to ${n(preSurge.backlog)}.`;
-                    ACTS[2].text = `Requests went from ${n(preSurge.requests_received)} to ${n(last.requests_received)}, ${times(last.requests_received, preSurge.requests_received)} in ${w(last.year - preSurge.year)} years.`;
+                    ACTS[0].text = `Requests rose ${pct(pre.requests_received, first.requests_received)}% in ${w(pre.year - first.year)} years, while agencies mostly kept pace with demand.`;
+                    const blGrow = preSurge.backlog - pre.backlog;
+                    ACTS[1].text = dipChg < 0 && blGrow > 0
+                        ? `Requests fell ${Math.abs(dipChg)}% in FY${DIP}, while the backlog grew by more than ${n(Math.floor(blGrow / 10000) * 10000)} requests (${pct(preSurge.backlog, pre.backlog)}%) by FY${preSurge.year}.`
+                        : `Requests ${dipChg < 0 ? 'fell ' + Math.abs(dipChg) + '%' : 'rose ' + dipChg + '%'} in FY${DIP}, and the backlog went from ${n(pre.backlog)} to ${n(preSurge.backlog)} by FY${preSurge.year}.`;
+                    ACTS[2].text = `Demand grew from ${n(preSurge.requests_received)} requests to ${n(last.requests_received)}, ${last.requests_received / preSurge.requests_received >= 2 ? 'more than doubling' : 'up ' + pct(last.requests_received, preSurge.requests_received) + '%'} in ${w(last.year - preSurge.year)} years.`;
 
                     // Draws one shaded band per act behind the data; with labels: true, the act
                     // title sits at the top of its band (skipped when the band is too narrow).
@@ -94,12 +103,12 @@
 
                     set('tr-first-year', String(first.year));
                     set('tr-last-year', String(last.year));
-                    set('tr-lede', `Requests to federal agencies grew slowly for most of the last decade, then <strong>${grew(last.requests_received, preSurge.requests_received)} in ${w(last.year - preSurge.year)} years</strong>. FY${last.year} brought <strong>${overM(last.requests_received)}</strong> requests${all.every(r => r.requests_received <= last.requests_received) ? ', the most of any year on record' : ''}.`);
+                    set('tr-lede', `Requests to federal agencies grew slowly for most of the last decade, then <strong>${grew(last.requests_received, preSurge.requests_received)} between FY${preSurge.year} and FY${last.year}</strong>. FY${last.year} brought <strong>${overM(last.requests_received)}</strong> requests${all.every(r => r.requests_received <= last.requests_received) ? ', the most of any year on record' : ''}.`);
                     new Chart(document.getElementById('chart-t-volume'), { type: 'bar',
                         plugins: [bands(true), { id: 'trAlign', afterRender: alignActs, resize: ch => requestAnimationFrame(() => alignActs(ch)) }],
                         data: { labels: Y, datasets: [
-                            { label: 'Received', data: rows.map(r => r.requests_received), backgroundColor: MC.received, borderRadius: 3, maxBarThickness: 30 },
-                            { label: 'Processed', data: rows.map(r => r.requests_processed), backgroundColor: MC.processed, borderRadius: 3, maxBarThickness: 30 } ] },
+                            { label: 'Received', data: rows.map(r => r.requests_received), backgroundColor: MC.received, hoverBackgroundColor: hover(MC.received), borderRadius: 3, maxBarThickness: 30 },
+                            { label: 'Processed', data: rows.map(r => r.requests_processed), backgroundColor: MC.processed, hoverBackgroundColor: hover(MC.processed), borderRadius: 3, maxBarThickness: 30 } ] },
                         options: opts({ tooltip: numTip, top: 30 }) });
                     legend('chart-t-volume', [{ label: 'Received', color: MC.received, type: 'box' }, { label: 'Processed', color: MC.processed, type: 'box' }]);
 
@@ -139,10 +148,16 @@
                     const cNow = Math.round(last.complex_pct_under_20), cThen = Math.round(first.complex_pct_under_20);
                     const volX = last.requests_received / first.requests_received;
                     let speedH = 'Simple and complex requests closed within 20 working days';
-                    if (Math.abs(sNow - sThen) <= 5 && Math.abs(cNow - cThen) <= 6 && volX >= 1.5) speedH = `${volX >= 2 ? 'More than twice' : 'Far more'} the requests, about the same speed`;
+                    if (Math.abs(sNow - sThen) <= 5 && Math.abs(cNow - cThen) <= 6 && volX >= 1.5) speedH = `${volX >= 2 ? 'More than twice' : 'Far more'} the requests of FY${first.year}, about the same speed`;
                     else if (Math.abs(sNow - sThen) <= 5 && cNow < cThen - 6) speedH = 'Simple requests are as quick as ever. Complex ones are not.';
                     set('speed-h', speedH);
-                    set('speed-p', `About ${sNow}% of simple requests close within 20 working days, against ${sThen}% in FY${first.year}. Complex requests remain much slower: ${cNow}% close within 20 days, against ${cThen}% in FY${first.year}.`);
+                    const sPrev = Math.round(prev.simple_pct_under_20), cPrev = Math.round(prev.complex_pct_under_20);
+                    const ds = sNow - sPrev, dc = cNow - cPrev;
+                    let speedRecent = '';
+                    if (ds <= -2 && dc <= -2) speedRecent = ` In the past year both slipped: simple from ${sPrev}% to ${sNow}%, complex from ${cPrev}% to ${cNow}%.`;
+                    else if (ds >= 2 && dc >= 2) speedRecent = ` In the past year both improved: simple from ${sPrev}% to ${sNow}%, complex from ${cPrev}% to ${cNow}%.`;
+                    else if (Math.abs(ds) >= 2 || Math.abs(dc) >= 2) speedRecent = ` In FY${last.year} simple went from ${sPrev}% to ${sNow}% and complex from ${cPrev}% to ${cNow}%.`;
+                    set('speed-p', `About ${sNow}% of simple requests close within 20 working days, against ${sThen}% in FY${first.year}. Complex requests remain much slower: ${cNow}% close within 20 days, against ${cThen}% in FY${first.year}.${speedRecent}`);
                     pair('speed-tn', 'simple closed in 20 days', sThen + '%', sNow + '%');
                     new Chart(document.getElementById('chart-t-speed'), { type: 'line',
                         data: { labels: Y, datasets: [ line('Simple track', rows.map(r => r.simple_pct_under_20), MC.simple), line('Complex track', rows.map(r => r.complex_pct_under_20), MC.complex) ] },
@@ -154,7 +169,7 @@
                     let run = 0; for (let i = sh.length - 1; i > 0 && sh[i] < sh[i - 1]; i--) run++;
                     const lowest = sh.every(v => v >= sh[sh.length - 1]);
                     set('outcomes-h', lowest ? 'Fewer requests end with records released' : 'Requests that end with records released');
-                    set('outcomes-p', `${share(last).toFixed(1)}% of processed requests released at least some records in FY${last.year}${lowest ? ', the lowest of the decade' : ''}, down from ${sh[pk].toFixed(1)}% in ${Y[pk]}.${run >= 2 ? ` It has fallen ${w(run)} years in a row.` : ''}`);
+                    set('outcomes-p', `${share(last).toFixed(1)}% of processed requests released at least some records in FY${last.year}${lowest ? ', the lowest of the decade' : ''}, down from a peak of ${sh[pk].toFixed(1)}% in ${Y[pk]}.${run >= 2 ? ` It has fallen ${w(run)} years in a row, most recently from ${share(prev).toFixed(1)}% in FY${prev.year}.` : ''}`);
                     pair('outcomes-tn', 'released records', share(first).toFixed(1) + '%', share(last).toFixed(1) + '%');
                     new Chart(document.getElementById('chart-t-outcomes'), { type: 'line',
                         data: { labels: Y, datasets: [ line('Released at least some records', sh.map(v => +v.toFixed(1)), MC.grant) ] },
@@ -166,13 +181,16 @@
                     const ap1 = pct(prev.appeals_received, prev2.appeals_received), ap2 = pct(last.appeals_received, prev.appeals_received);
                     const ab1 = pct(prev.appeals_backlog, prev2.appeals_backlog), ab2 = pct(last.appeals_backlog, prev.appeals_backlog);
                     const steadyYrs = rows.filter(r => r.year <= prev2.year).map(r => r.appeals_received);
-                    const steady = Math.max(...steadyYrs) / Math.min(...steadyYrs) < 1.5;
+                    const steady = Math.max(...steadyYrs) / Math.min(...steadyYrs) < 1.3;
+                    const avgSteady = Math.round(steadyYrs.reduce((a, b) => a + b, 0) / steadyYrs.length / 1000) * 1000;
+                    const apX = last.appeals_received / prev2.appeals_received;
+                    const apVs = apX >= 2.95 ? `${Math.round(apX * 10) / 10} times` : apX >= 2 ? 'more than double' : `${pct(last.appeals_received, prev2.appeals_received)}% above`;
                     if (ap1 >= 20 && ap2 >= 20) {
                         set('appeals-h', 'A second year in a row of sharp increases in appeals and backlogged appeals');
-                        set('appeals-p', `${steady ? 'After a decade of steady appeal numbers, the' : 'The'} past two fiscal years have seen increases of ${ap1}% and ${ap2}%, to ${n(last.appeals_received)} appeals in FY${last.year}. Backlogged appeals rose ${ab1}% and then ${ab2}%, to ${n(last.appeals_backlog)}.`);
+                        set('appeals-p', `${steady ? `Appeals held steady at about ${n(avgSteady)} a year from FY${first.year} to FY${prev2.year}. Then they` : 'Appeals'} rose ${ap1}% in FY${prev.year} and another ${ap2}% in FY${last.year}, reaching ${n(last.appeals_received)}, ${apVs} the FY${prev2.year} level. Backlogged appeals ${moved(prev.appeals_backlog, prev2.appeals_backlog)} in FY${prev.year}, then ${moved(last.appeals_backlog, prev.appeals_backlog)} in FY${last.year}, from ${n(prev.appeals_backlog)} to ${n(last.appeals_backlog)}.`);
                     } else {
                         set('appeals-h', ap2 >= 20 ? `Appeals jumped ${ap2}% in FY${last.year}` : 'Appeals and backlogged appeals');
-                        set('appeals-p', `${n(last.appeals_received)} appeals in FY${last.year}, ${ap2 >= 0 ? 'up' : 'down'} ${Math.abs(ap2)}% from FY${prev.year}. Backlogged appeals went from ${n(prev.appeals_backlog)} to ${n(last.appeals_backlog)}.`);
+                        set('appeals-p', `There were ${n(last.appeals_received)} appeals in FY${last.year}; appeals ${moved(last.appeals_received, prev.appeals_received)} from FY${prev.year}. Backlogged appeals went from ${n(prev.appeals_backlog)} to ${n(last.appeals_backlog)} over the same year.`);
                     }
                     pair('appeals-tn', 'appeals received', n(first.appeals_received), n(last.appeals_received));
                     new Chart(document.getElementById('chart-t-appeals'), { type: 'line',
@@ -187,7 +205,7 @@
                     for (let i = all.length - 2; i > 0; i--) { if (all[i].year < last.year && all[i].total_cost < all[i - 1].total_cost) { lastFall = all[i].year; break; } }
                     const procChg = pct1(last.requests_processed, prev.requests_processed);
                     if (costDown) {
-                        set('cost-h', lastFall ? `Total cost fell for the first time since FY${lastFall}` : 'Total cost fell');
+                        set('cost-h', lastFall ? `Total cost fell in FY${last.year}, the first drop since FY${lastFall}` : `Total cost fell in FY${last.year}`);
                         set('cost-p', `Agencies spent ${money(last.total_cost)} in FY${last.year}, down ${Math.abs(pct1(last.total_cost, prev.total_cost))}% from ${money(prev.total_cost)} in FY${prev.year}, while processing ${procChg}% more requests. The cost per processed request fell to $${n(last.cost_per_request)}, though much of that drop reflects the jump in volume: when requests grow faster than spending, each one costs less on paper.`);
                     } else {
                         set('cost-h', `Total cost rose ${pct1(last.total_cost, prev.total_cost)}% in FY${last.year}`);
@@ -196,8 +214,8 @@
                     set('cost-tn', '');
                     new Chart(document.getElementById('chart-t-cost'), { type: 'bar',
                         data: { labels: Y, datasets: [
-                            { label: 'Processing cost', data: rows.map(r => r.processing_cost), backgroundColor: MC.processing_cost, stack: 'cost', borderRadius: 2 },
-                            { label: 'Litigation cost', data: rows.map(r => r.litigation_cost), backgroundColor: MC.litigation_cost, stack: 'cost', borderRadius: 2 } ] },
+                            { label: 'Processing cost', data: rows.map(r => r.processing_cost), backgroundColor: MC.processing_cost, hoverBackgroundColor: hover(MC.processing_cost), stack: 'cost', borderRadius: 2 },
+                            { label: 'Litigation cost', data: rows.map(r => r.litigation_cost), backgroundColor: MC.litigation_cost, hoverBackgroundColor: hover(MC.litigation_cost), stack: 'cost', borderRadius: 2 } ] },
                         options: opts({ stacked: true, y: { ticks: Object.assign({}, TICK, { callback: v => '$' + v / 1e6 + 'M' }) },
                             tooltip: { label: c => ` ${c.dataset.label}: ${Explorer.fmtCurrency(c.parsed.y)}`, footer: items => `Total: ${Explorer.fmtCurrency(rows[items[0].dataIndex].total_cost)}` } }) });
                     legend('chart-t-cost', [{ label: 'Processing cost', color: MC.processing_cost, type: 'box' }, { label: 'Litigation cost', color: MC.litigation_cost, type: 'box' }]);

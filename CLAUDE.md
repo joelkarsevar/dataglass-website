@@ -22,7 +22,7 @@ Repo: `joelkarsevar/dataglass-website` (GitHub Pages, custom domain via `CNAME`)
 
 1. Commit the changes and push to `main`. GitHub Pages republishes in about a minute.
 2. If the live site looks old or unstyled, hard refresh (Ctrl/Cmd+Shift+R) or test in an incognito window. Browsers cache CSS/JS/JSON aggressively.
-3. Cache-busting: every page loads `assets/explore.js?v=2026-12-31b`, `agency.html` loads `assets/agency.js?v=2026-12-30a`, and each page loads its own `assets/pages/<page>.js` (overview.js and compare.js `?v=2026-12-31a`, trends.js `?v=2026-12-31d`, the rest `?v=2026-11-27a`). Every page loads `site.css?v=2026-12-30a` and `site.js?v=2026-12-30a` (index.html also loads `assets/pages/news.js?v=2026-12-27a`, and its own `assets/pages/index.js?v=2026-12-29e`), and every explorer page loads `assets/explore.css?v=2026-12-31c`. When you change any of these files, bump the `?v=` value in every page that loads it, so visitors never pair new HTML with an old cached script (that mismatch left Overview stuck on "Loading..." on Oct 12, 2026). Other stylesheets do not have the tag yet; add it when touching them.
+3. Cache-busting: every page loads `assets/explore.js?v=2026-12-31c`, `agency.html` loads `assets/agency.js?v=2026-12-30a`, and each page loads its own `assets/pages/<page>.js` (overview.js and compare.js `?v=2026-12-31a`, trends.js `?v=2026-12-31f`, the rest `?v=2026-11-27a`). Every page loads `site.css?v=2026-12-30a` and `site.js?v=2026-12-30a` (index.html also loads `assets/pages/news.js?v=2026-12-27a`, and its own `assets/pages/index.js?v=2026-12-29e`), and every explorer page loads `assets/explore.css?v=2026-12-31d`. When you change any of these files, bump the `?v=` value in every page that loads it, so visitors never pair new HTML with an old cached script (that mismatch left Overview stuck on "Loading..." on Oct 12, 2026). Other stylesheets do not have the tag yet; add it when touching them.
 
 Rules:
 - `index.html` must sit at the repo root, not in a subfolder. (This broke the site once: files ended up in an `index/` folder and the root showed the Jekyll README.)
@@ -336,11 +336,23 @@ Agency profile links: `data/agency_detail.json` is keyed by short slugs (`va`, `
 
 ## 13. Change log
 
+### Dec 31, 2026: Trends wording, timelines, bar hover
+- Rule for Trends text (Joel): every "rose" or "fell" names its years, and recent changes (past year or two) are stated plainly next to the decade view. Changes past +100% are said as "doubled", "more than doubled" or "N-fold", never "117%" (`moved()` in trends.js).
+- Lede: "then doubled between FY2021 and FY2025". Speed adds the past year ("In the past year both slipped: simple from 74% to 71%, complex from 27% to 23%"). Records released adds "most recently from 49.7% in FY2024". Cost headline "Total cost fell in FY2025, the first drop since FY2021".
+- Appeals rewritten: "Appeals held steady at about 15,000 a year from FY2015 to FY2023. Then they rose 39% in FY2024 and another 59% in FY2025, reaching 32,059, more than double the FY2023 level. Backlogged appeals rose 16% in FY2024, then more than doubled in FY2025, from 5,377 to 11,652."
+- Bar hover: dark bars lighten and light bars darken by the same visible step (`hover()` in trends.js), so received and processed react alike.
+- trends.js `?v=2026-12-31f`.
+
+### Dec 31, 2026: Trends act text, touch tooltips
+- Act text (Joel's wording): "Requests rose 20% in four years, while agencies mostly kept pace with demand." / "Requests fell 8% in FY2020, while the backlog grew by more than 30,000 requests (27%) by FY2021." / "Demand grew from 838,164 requests to 1,707,197, more than doubling in four years." All computed from the data.
+- Touch screens: chart tooltips used to stay open after a tap. explore.js now closes them when you tap outside the chart, and 3 seconds after a tap. Applies to every Chart.js chart on the site.
+- Cache tags: explore.js `?v=2026-12-31c`, trends.js `?v=2026-12-31e`.
+
 ### Dec 31, 2026: Trends fourth pass
 - Speed chart back to the share closed within 20 days only: the median-days second axis looked too busy (Joel). Do not retry it on this chart.
 - Main chart is grouped bars (received, processed), as on Overview, with the act bands behind them: the two lines overlapped almost everywhere.
 - Backlog headline "over three times what it was a decade ago"; paragraph leads with "Since the pandemic, the backlog has more than doubled" (bold), then the year-by-year story.
-- Cache tags: explore.css `?v=2026-12-31c`, trends.js `?v=2026-12-31d`. Waiting on Joel's read-through.
+- Cache tags: explore.css `?v=2026-12-31d`, trends.js `?v=2026-12-31d`. Header line "performed and changed over the past decade"; chart subtitles removed (titles 1.25rem, larger legends); "Requests closed within 20 working days". Waiting on Joel's read-through.
 
 ### Dec 31, 2026: Trends third pass
 - Lede: "FY2025 brought over 1.7 million requests, the most of any year on record" (no second "double").

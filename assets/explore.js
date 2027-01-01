@@ -141,6 +141,24 @@ const Explorer = (() => {
     // Bigger, darker axis text on every chart. Year axes use yearTick: "FY2025" when each
     // year has room, "2025" when the chart is narrow (tooltips keep the full "FY2025").
     if (typeof Chart !== 'undefined') { Chart.defaults.font.size = 12.5; Chart.defaults.color = '#4A5568'; }
+    // Touch screens: a tapped tooltip used to stay open over the chart. Tapping anywhere
+    // outside the chart now closes it, and it also closes on its own 3 seconds after a tap.
+    if (typeof Chart !== 'undefined') {
+        const clearTip = ch => {
+            if (!ch || !ch.tooltip || !ch.getActiveElements().length) return;
+            ch.setActiveElements([]); ch.tooltip.setActiveElements([], { x: 0, y: 0 }); ch.update('none');
+        };
+        let tipTimer;
+        document.addEventListener('touchstart', e => {
+            Object.values(Chart.instances).forEach(ch => { if (ch.canvas !== e.target) clearTip(ch); });
+        }, { passive: true });
+        document.addEventListener('touchend', e => {
+            const ch = e.target && e.target.tagName === 'CANVAS' ? Chart.getChart(e.target) : null;
+            if (!ch) return;
+            clearTimeout(tipTimer);
+            tipTimer = setTimeout(() => clearTip(ch), 3000);
+        }, { passive: true });
+    }
     function yearTick(value) {
         const label = String(this.getLabelForValue(value));
         const count = (this.chart.data.labels || []).length || 1;

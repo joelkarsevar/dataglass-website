@@ -7,9 +7,9 @@
     <title>FOIA Trends - Data Glass LLC</title>
     <link rel="icon" type="image/svg+xml" href="dataglass-favicon.svg">
     <link rel="stylesheet" href="site.css?v=2026-12-30a">
-    <link rel="stylesheet" href="assets/explore.css?v=2026-12-31c">
+    <link rel="stylesheet" href="assets/explore.css?v=2026-12-31d">
     <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.5.1/chart.umd.min.js" integrity="sha512-WoViKhKD4qI2WruSZqv9+kvM4WfFhUMQCLN4QlDTt5aU56fLQy2gYoxWIqlEnXqJy/+Ac5q/hk1oWfqnMDhwMA==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
-    <script src="assets/explore.js?v=2026-12-31b"></script>
+    <script src="assets/explore.js?v=2026-12-31c"></script>
     
 </head>
 <body>
@@ -41,7 +41,7 @@
         <section class="explorer-hero">
             <div class="explorer-hero-inner">
                 <h1>Trends Over Time</h1>
-                <p>How government-wide FOIA has changed over the past decade: demand, backlog, speed, outcomes, appeals and cost.</p>
+                <p>How the federal government's FOIA program has performed and changed over the past decade.</p>
             </div>
         </section>
     <div class="explorer-tabbar-wrap">
@@ -71,7 +71,6 @@
 
             <div class="chart-panel tr-hero">
                 <h3>Requests received and processed, FY<span id="tr-first-year"></span> to FY<span id="tr-last-year"></span></h3>
-                <div class="chart-sub">The shaded bands mark three periods, described under the chart</div>
                 <div class="chart-canvas-wrap tall"><canvas id="chart-t-volume"></canvas></div>
                 <div class="tr-acts" id="tr-acts"></div>
             </div>
@@ -95,8 +94,7 @@
                     <div class="tr-tn" id="speed-tn"></div>
                 </div>
                 <div class="chart-panel tr-ch-chart">
-                    <h3>Share closed within 20 working days</h3>
-                    <div class="chart-sub">Simple and complex tracks</div>
+                    <h3>Requests closed within 20 working days</h3>
                     <div class="chart-canvas-wrap"><canvas id="chart-t-speed"></canvas></div>
                 </div>
             </section>
@@ -110,7 +108,6 @@
                 </div>
                 <div class="chart-panel tr-ch-chart">
                     <h3>Share of processed requests that released records</h3>
-                    <div class="chart-sub">Full plus partial grants, as a share of all processed requests</div>
                     <div class="chart-canvas-wrap"><canvas id="chart-t-outcomes"></canvas></div>
                 </div>
             </section>
@@ -123,7 +120,6 @@
                 </div>
                 <div class="chart-panel tr-ch-chart">
                     <h3>Appeals and backlogged appeals</h3>
-                    <div class="chart-sub">Appeals received each year, and appeals still pending at year end</div>
                     <div class="chart-canvas-wrap"><canvas id="chart-t-appeals"></canvas></div>
                 </div>
             </section>
@@ -136,7 +132,6 @@
                 </div>
                 <div class="chart-panel tr-ch-chart">
                     <h3>Program cost</h3>
-                    <div class="chart-sub">Processing and litigation cost, stacked</div>
                     <div class="chart-canvas-wrap"><canvas id="chart-t-cost"></canvas></div>
                 </div>
             </section>
@@ -163,7 +158,7 @@
                 <div class="chart-sub" style="margin-top:10px;">Gaps indicate years the agency wasn't in the report, or merged/renamed.</div>
             </div>
 
-            <script src="assets/pages/trends.js?v=2026-12-31d"></script>
+            <script src="assets/pages/trends.js?v=2026-12-31f"></script>
 
         </div>
     </main>

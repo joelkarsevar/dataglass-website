@@ -1397,6 +1397,12 @@ table.data-table tbody tr:last-child td {
 .tr-ch p { margin: 0 0 16px; color: #33445C; line-height: 1.6; }
 .tr-ch p strong { color: #1B365D; }
 .tr-ch .chart-panel.tr-ch-chart { margin: 0; }
+/* Trends charts have no subtitles; the titles and legends are larger instead. */
+.tr-hero h3, .tr-ch-chart h3 { font-size: 1.25rem; margin-bottom: 6px; }
+.tr-hero .ex-legend, .tr-ch-chart .ex-legend { font-size: 0.9375rem; gap: 6px 24px; }
+.tr-hero .ex-lg-line, .tr-ch-chart .ex-lg-line, .tr-hero .ex-lg-dash, .tr-ch-chart .ex-lg-dash { width: 30px; height: 3px; }
+.tr-hero .ex-lg-line::after, .tr-ch-chart .ex-lg-line::after { width: 9px; height: 9px; }
+.tr-hero .ex-lg-box, .tr-ch-chart .ex-lg-box { width: 13px; height: 13px; }
 .tr-tn:empty { display: none; }
 .tr-tn { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
 .tr-tn > div { border-left: 3px solid #CBD5E1; padding-left: 10px; }
