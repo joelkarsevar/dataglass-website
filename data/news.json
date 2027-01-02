@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-28",
+ "updated": "2027-01-01",
  "items": [
   {
    "kind": "news",
@@ -24,15 +24,6 @@
    "source": "NARA FOIA Ombudsman (OGIS)",
    "date": "2026-12-14",
    "logo": "assets/news/ogis.png"
-  },
-  {
-   "kind": "news",
-   "title": "Grassley, Cornyn, Durbin and Welch introduce the bipartisan FOIA Clarification Act",
-   "url": "https://www.grassley.senate.gov/news/news-releases/grassley-cornyn-colleagues-introduce-legislation-to-increase-government-transparency",
-   "source": "Sen. Chuck Grassley",
-   "date": "2026-11-25",
-   "icon": "capitol",
-   "hand_picked": true
   },
   {
    "kind": "news",
