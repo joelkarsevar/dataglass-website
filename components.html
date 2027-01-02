@@ -7,9 +7,9 @@
     <title>FOIA Components - Data Glass LLC</title>
     <link rel="icon" type="image/svg+xml" href="dataglass-favicon.svg">
     <link rel="stylesheet" href="site.css?v=2026-12-30a">
-    <link rel="stylesheet" href="assets/explore.css?v=2026-12-31f">
+    <link rel="stylesheet" href="assets/explore.css?v=2027-01-01d">
     <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.5.1/chart.umd.min.js" integrity="sha512-WoViKhKD4qI2WruSZqv9+kvM4WfFhUMQCLN4QlDTt5aU56fLQy2gYoxWIqlEnXqJy/+Ac5q/hk1oWfqnMDhwMA==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
-    <script src="assets/explore.js?v=2026-12-31c"></script>
+    <script src="assets/explore.js?v=2027-01-01b"></script>
     
 </head>
 <body>
@@ -41,7 +41,6 @@
         <section class="explorer-hero">
             <div class="explorer-hero-inner">
                 <h1>Components</h1>
-                <p>Every reporting component, bureau, and office across government, alongside agency-level rollups.</p>
             </div>
         </section>
     <div class="explorer-tabbar-wrap">
@@ -60,42 +59,26 @@
         </div>
     </div>
 
-        <div class="explorer-body">
+        <div class="explorer-body cmpn">
 
-            <div class="explorer-controls">
-                <span class="explorer-select-label">Show</span>
-                <select id="comp-show-select" class="explorer-select">
-                    <option value="component">Components only</option>
-                    <option value="agency">Agency-level rollups</option>
-                    <option value="both">Both</option>
-                </select>
-                <input id="comp-search-input" type="text" class="agency-search-input" placeholder="Search components or agencies...">
-                <span class="chart-sub" id="comp-count-note" style="margin:0;"></span>
+            <section class="cmpn-top">
+                <div>
+                    <h2 class="exm-h2" id="cmpn-title">Inside an agency</h2>
+                </div>
+                <div class="cmpn-controls">
+                    <div><label for="cmpn-agency" class="cmp-lbl">Agency</label><select id="cmpn-agency" class="explorer-select"></select></div>
+                    <div><label for="cmpn-year" class="cmp-lbl">Fiscal year</label><select id="cmpn-year" class="explorer-select"></select></div>
+                </div>
+            </section>
+
+            <section id="cmpn-block" class="ex-cb" aria-live="polite"><p class="ex-cb-empty">Loading components...</p></section>
+
+            <div class="ov-end">
+                <p class="ov-source">Components are the bureaus, offices and sub-agencies that report their own FOIA numbers inside a parent agency's annual report; the parent's totals include them. Source: United States Department of Justice, Annual FOIA Reports.</p>
+                <a href="rankings.html" class="ov-link-btn">Agency Rankings</a>
             </div>
 
-            <div class="note-banner">
-                Every federal agency reports both its own totals and the totals of its reporting components (bureaus, offices, and sub-agencies). This table lets you drill into the component level, roll up to agency level, or see both side by side. Data shown is FY<span id="comp-year-label"></span>, the latest year reported.
-            </div>
-
-            <div class="data-table-wrap">
-                <table class="data-table" id="comp-table">
-                    <thead>
-                        <tr>
-                            <th data-key="parent_abbrev">Parent</th>
-                            <th data-key="name">Name</th>
-                            <th data-key="received">Received</th>
-                            <th data-key="processed">Processed</th>
-                            <th data-key="backlog">Backlog</th>
-                            <th data-key="grant_rate">Grant Rate</th>
-                            <th data-key="simple_median">Simple Median</th>
-                            <th data-key="cost" class="sorted">Cost</th>
-                        </tr>
-                    </thead>
-                    <tbody id="comp-tbody"><tr><td colspan="8" class="loading-msg">Loading components...</td></tr></tbody>
-                </table>
-            </div>
-
-            <script src="assets/pages/components.js?v=2026-11-27a"></script>
+            <script src="assets/pages/components.js?v=2026-12-31a"></script>
 
         </div>
     </main>

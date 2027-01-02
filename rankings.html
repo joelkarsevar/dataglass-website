@@ -7,9 +7,9 @@
     <title>FOIA Agency Rankings - Data Glass LLC</title>
     <link rel="icon" type="image/svg+xml" href="dataglass-favicon.svg">
     <link rel="stylesheet" href="site.css?v=2026-12-30a">
-    <link rel="stylesheet" href="assets/explore.css?v=2026-12-31f">
+    <link rel="stylesheet" href="assets/explore.css?v=2027-01-01d">
     <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.5.1/chart.umd.min.js" integrity="sha512-WoViKhKD4qI2WruSZqv9+kvM4WfFhUMQCLN4QlDTt5aU56fLQy2gYoxWIqlEnXqJy/+Ac5q/hk1oWfqnMDhwMA==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
-    <script src="assets/explore.js?v=2026-12-31c"></script>
+    <script src="assets/explore.js?v=2027-01-01b"></script>
     
 </head>
 <body>
@@ -41,7 +41,6 @@
         <section class="explorer-hero">
             <div class="explorer-hero-inner">
                 <h1>Agency Rankings</h1>
-                <p>How every parent agency scores on the same 100-point framework, and who leads.</p>
             </div>
         </section>
     <div class="explorer-tabbar-wrap">
@@ -78,13 +77,15 @@
             <section class="rk-scale">
                 <div class="chart-panel rk-swarm-panel">
                     <h3>Every agency on one scale</h3>
-                    <p class="rk-hint">Each dot is one parent agency, placed by its score and grouped with agencies of similar size. Bigger dots received more requests. Select a dot to see where its points came from.</p>
+                    <p class="rk-hint">Each dot is one parent agency, placed by its score and grouped with agencies of similar size. Select a dot to see where its points came from.</p>
                     <div class="chart-canvas-wrap rk-swarm-wrap"><canvas id="rk-swarm"></canvas></div>
+                    <div class="rk-sizekey" id="rk-sizekey"></div>
                 </div>
                 <div class="chart-panel rk-detail" aria-live="polite">
                     <label class="rk-pick-label" for="rk-pick">Agency</label>
                     <select id="rk-pick" class="explorer-select rk-pick"></select>
                     <p class="rk-name" id="rk-name"></p>
+                    <div class="ex-awards-line" id="rk-awardline"></div>
                     <p class="rk-meta" id="rk-meta"></p>
                     <div class="rk-total" id="rk-total"></div>
                     <div id="rk-rows"></div>
@@ -106,19 +107,10 @@
 
             <section class="tr-ch" id="rk-moves">
                 <div class="tr-ch-text"><h2>The biggest movers</h2><p id="rk-moves-p"></p></div>
-                <div class="chart-panel tr-ch-chart"><h3>Biggest score changes since FY<span class="rk-pyr"></span></h3><div class="chart-canvas-wrap"><canvas id="rk-moves-chart"></canvas></div></div>
+                <div class="chart-panel tr-ch-chart"><h3>Biggest score changes since FY<span class="rk-pyr"></span></h3><div class="chart-canvas-wrap rk-moves-wrap"><canvas id="rk-moves-chart"></canvas></div></div>
             </section>
 
-            <section class="rk-sec">
-                <div class="chart-panel">
-                    <h3>Who leads on one measure</h3>
-                    <div class="rk-qs" id="rk-qs"></div>
-                    <p class="rk-hint" id="rk-q-note"></p>
-                    <ol class="rk-list" id="rk-q-list"></ol>
-                </div>
-            </section>
-
-            <section class="rk-sec">
+            <section class="rk-sec" id="agencies">
                 <div class="rk-table-head">
                     <h2 class="rk-h2">All scored agencies</h2>
                     <label class="rk-year">Size group
@@ -147,7 +139,7 @@
                 <a href="methodology.html" class="ov-link-btn">Scoring Methodology &rarr;</a>
             </div>
 
-            <script src="assets/pages/rankings.js?v=2026-12-31c"></script>
+            <script src="assets/pages/rankings.js?v=2027-01-01a"></script>
         </div>
     </main>
 

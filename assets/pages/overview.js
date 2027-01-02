@@ -303,9 +303,8 @@
                                 <div class="bar-list-label-row"><span class="name">${label}</span><span class="count">${latest[k + '_pct_under_20']}% on time</span></div>
                                 <div class="bar-list-track"><div class="bar-list-fill" style="width:${Math.min(100, latest[k + '_pct_under_20'])}%;"></div></div>
                                 ${typeof latest[k + '_median_days'] === 'number' ? `<div class="ov-speed-sub">Median ${latest[k + '_median_days']} days, average ${latest[k + '_average_days']} days</div>` : ''}
-                            </div>`).join('') + (latest.requests_processed ? `
-                            <div class="ov-clear"><b>${(latest.backlog / (latest.requests_processed / 12)).toFixed(1)} months</b>
-                                <span>of work to clear the backlog at the FY${latest.year} pace (${Explorer.fmtNum(Math.round(latest.requests_processed / 12))} requests closed a month), if no new requests arrived.</span></div>` : '');
+                            </div>`).join('');
+                        // Months of work to clear the backlog was removed (Jan 1, 2027): backlogged requests are mostly complex, so it overstated how fast the backlog could clear.
                         if (typeof prev.simple_pct_under_20 === 'number') {
                             const sNow = latest.simple_pct_under_20, sPrev = prev.simple_pct_under_20;
                             document.getElementById('blurb-speed').textContent = `${sNow}% of simple requests closed within 20 days in FY${latest.year}, ${sNow >= sPrev ? 'up' : 'down'} from ${sPrev}% in FY${prev.year}. Complex requests took a median of ${latest.complex_median_days} days.`;

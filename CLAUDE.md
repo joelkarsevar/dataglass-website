@@ -22,7 +22,7 @@ Repo: `joelkarsevar/dataglass-website` (GitHub Pages, custom domain via `CNAME`)
 
 1. Commit the changes and push to `main`. GitHub Pages republishes in about a minute.
 2. If the live site looks old or unstyled, hard refresh (Ctrl/Cmd+Shift+R) or test in an incognito window. Browsers cache CSS/JS/JSON aggressively.
-3. Cache-busting: every page loads `assets/explore.js?v=2026-12-31c`, `agency.html` loads `assets/agency.js?v=2026-12-30a`, and each page loads its own `assets/pages/<page>.js` (overview.js and compare.js `?v=2026-12-31a`, rankings.js `?v=2026-12-31c`, trends.js `?v=2026-12-31f`, the rest `?v=2026-11-27a`). Every page loads `site.css?v=2026-12-30a` and `site.js?v=2026-12-30a` (index.html also loads `assets/pages/news.js?v=2026-12-27a`, and its own `assets/pages/index.js?v=2026-12-29e`), and every explorer page loads `assets/explore.css?v=2026-12-31f`. When you change any of these files, bump the `?v=` value in every page that loads it, so visitors never pair new HTML with an old cached script (that mismatch left Overview stuck on "Loading..." on Oct 12, 2026). Other stylesheets do not have the tag yet; add it when touching them.
+3. Cache-busting: every page loads `assets/explore.js?v=2027-01-01b`, `agency.html` loads `assets/agency.js?v=2027-01-01b`, and each page loads its own `assets/pages/<page>.js` (overview.js `?v=2027-01-01a`, compare.js and exemptions.js `?v=2027-01-01b`, components.js `?v=2026-12-31a`, rankings.js `?v=2027-01-01a`, trends.js `?v=2026-12-31f`, the rest `?v=2026-11-27a`). Every page loads `site.css?v=2026-12-30a` and `site.js?v=2026-12-30a` (index.html also loads `assets/pages/news.js?v=2026-12-27a`, and its own `assets/pages/index.js?v=2026-12-29e`), and every explorer page loads `assets/explore.css?v=2027-01-01d`. When you change any of these files, bump the `?v=` value in every page that loads it, so visitors never pair new HTML with an old cached script (that mismatch left Overview stuck on "Loading..." on Oct 12, 2026). Other stylesheets do not have the tag yet; add it when touching them.
 
 Rules:
 - `index.html` must sit at the repo root, not in a subfolder. (This broke the site once: files ended up in an `index/` folder and the root showed the Jekyll README.)
@@ -38,12 +38,12 @@ Rules:
   index.html              Homepage (hero, "The state of FOIA" findings, "Explore for yourself", Power BI callout, resources, NexGen, services, experience, about/contact)
   overview.html           Explorer: Overview (KPI flip cards, charts, storylines)
   trends.html             Explorer: Trends ("A decade of FOIA", FY2015 on, in three acts and five chapters, then the compare tool)
-  rankings.html           Explorer: Rankings (every agency on one scale with a points breakdown, recognition, busiest agencies, movers, one-measure leaders, table)
-  compare.html            Explorer: Compare Agencies
-  exemptions.html         Explorer: Exemptions
-  components.html         Explorer: Components (subagency browser)
+  rankings.html           Explorer: Rankings (every agency on one scale with a points breakdown, recognition, busiest agencies, movers dumbbell, table)
+  compare.html            Explorer: Compare Agencies (pick up to 4, one compact table of reported figures with a second line per cell, the Data Glass score last, a chart of any measure over time; shareable ?a=slug,slug&y=year&m=metric)
+  exemptions.html         Explorer: Exemptions (FOIA.gov explainer, "Important things to know" box with the DOJ Guide link, year selector, exemption list with a detail panel and agency treemap, share of citations with the selected exemption highlighted, heat map where readers add agencies or components)
+  components.html         Explorer: Components (pick an agency and year: treemap of its components by requests received, list linking to each component's page)
   methodology.html        Scoring methodology (formerly components.html, renamed to avoid a clash)
-  agency.html             Agency profile, driven by ?a=<slug>
+  agency.html             Agency profile, driven by ?a=<slug>; a component page with ?a=<parent-slug>&c=<component-slug>
   powerbi-reports.html    Power BI capability demo (iframes moved here from the homepage)
   site.css / site.js      Homepage and shared top-nav styles and behavior
   CLAUDE.md               This file
@@ -72,6 +72,7 @@ Rules:
     awards.json           Award winners per category per year (tie aware)
     leaderboards.json     Per-year ratio leaderboards
     components.json       Latest year only: 117 parent agencies and 312 components
+    components/<slug>.json  Every component of one parent, FY2013 on, same year shape as agency_detail.json (34 files, 437 components, 4.9 MB). Built by scripts/build_component_detail.py
     news.json             "FOIA in the News" items. Generated daily by scripts/fetch_news.py; do not hand-edit
     news_pinned.json      Hand-edited: featured items and posts on X (format in fetch_news.py docstring)
     news_blocklist.json   Hand-edited: sources, URLs or title words to exclude
@@ -82,6 +83,9 @@ Rules:
     og-image.html         Design source for og-image.png
     make_og_image.py      Renders og-image.html to og-image.png at 2x, 2400x1260 (needs Playwright; uses installed Edge)
     build_logo.py         Builds dataglass-logo-white.svg and -navy.svg (needs fonttools, uharfbuzz and the Inter TTFs)
+    build_component_detail.py  Builds data/components/ from the master CSV (Desktop/FOIA_Project/Raw_Data/foia_master_pbi_optimized.csv); --check compares parents with agency_detail.json
+    crop_seals.py         Crops the hand-picked USIP, USPS and CSOSA seals into assets/seals/ (listed under "manual" in data/seals_overrides.json, which fetch_seals.py never replaces)
+    fetch_seals.py        Downloads agency and component seals from Wikipedia into assets/seals/ and writes data/seals.json (checks title match, seal-like file name, and a public domain or CC license; slow on purpose, Wikimedia rate-limits). Fixes in data/seals_overrides.json
     fetch_news.py         Builds data/news.json from news feeds, Congress.gov bills and pinned items (standard library only)
 ```
 
@@ -117,7 +121,7 @@ Nav height is 56px (since Dec 29, 2026; was 48px) with a 40px logo (36px at lapt
 
 ## 4. Data layer
 
-Source: `foia_master_pbi_optimized.csv` (5,988 rows, 274 columns, FY2013 to FY2025, parent agencies and subunits). Updated by hand once a year. It is not a live feed. VERIFY whether the CSV is in the repo; if not, Joel will provide it.
+Source: `foia_master_pbi_optimized.csv` (5,988 rows, 274 columns, FY2013 to FY2025, parent agencies and subunits). Updated by hand once a year. It is not a live feed. It is not in the repo: it lives at `C:\Users\joelk\OneDrive\Desktop\FOIA_Project\Raw_Data\` (with `foia_organizational_data.csv`).
 
 Loaders in `Explorer` (`assets/explore.js`): `loadTrends`, `loadAgencyScores`, `loadExemptions`, `loadAgencyDetail`, `loadAwards`, `loadSlugMap`. Each fetches the matching JSON in `data/`. Leaderboards and components are fetched directly by their pages.
 
@@ -203,7 +207,7 @@ Front face (Dec 30, 2026): no top bar; sentence-case label, big number, delta, a
 The 5-year trend is built by `trendChart(rows, key, color, fmt)` as HTML plus an SVG line, not a canvas, so it sizes correctly inside the 3D-flipped card. It always shows the last five rows of `govtwide_trends.json`, so it rolls forward automatically each year.
 
 ### Overview Appeals panel
-Three KPIs (`.kpi-grid-3`): Received, Processed, Backlog with a red/green delta vs prior year. Then the Appeal Decisions donut (Affirmed = denial red, Partially reversed = amber, Reversed = grant teal) and an Appeals Backlog line chart in purple (#6A4C93). The button links to `components.html` ("Browse Agencies & Components").
+Three KPIs (`.kpi-grid-3`): Received, Processed, Backlog with a red/green delta vs prior year. Then the Appeal Decisions donut (Affirmed = denial red, Partially reversed = amber, Reversed = grant teal) and an Appeals Backlog line chart in purple (#6A4C93). The button "See agencies" links to the agency table on Rankings (`rankings.html#agencies`; rankings.js scrolls there again once the page has drawn).
 
 ---
 
@@ -267,7 +271,7 @@ Work through items directly (section 0); ask only for big design calls.
 ### A. Security (remaining)
 Items 1 to 4 and 6 were done on Nov 27, 2026 (see change log).
 5. Contact form: Joel will supply a FormSubmit random-string alias to replace the plain email address in the form `action`. Note that `_captcha=false` turns off FormSubmit's own spam check, so `_honey` is the only filter.
-7. Official seals (VA, Army, DOJ, NARA) on a commercial site: these agencies have usage rules meant to prevent implied endorsement. Discuss alternatives with Joel (text labels or neutral images); not a code change until he decides.
+7. Official seals: Joel decided (Jan 1, 2027) to show agency and component seals on profiles, only to identify the agency that reported the data, with a note under the page: shown only to identify the agency, Data Glass is independent and not affiliated with or endorsed by any agency. Keep that note wherever seals appear.
 
 ### B. Light visual refresh (homepage first)
 Done Nov 27, 2026: favicon, link-preview tags and image, footer, consistent grid texture, hero `<h1>`, type scale, bigger nav logo (see change log).
@@ -299,7 +303,7 @@ The explorer pages put nearly everything in white boxes on a white or near-white
 Joel likes the whole-site dark mode sample (`preview_dark.html`, `preview_dark_overview.html`, built on the homepage "state of FOIA" navy palette) and wants it on the homepage, but only after the current light version is final; he has adjustments to make first. When picking it up: the overview charts hard-code light colors (`#666` ticks, `#F5F5F5` grid, `#555` legend in overview.js and `Explorer.baseChartOptions`), so a real dark mode needs those moved into shared settings, plus brighter `METRIC_COLORS` on dark.
 
 ### E. FOIA Data Explorer
-Working one page at a time (Joel, Dec 30, 2026). Overview done (chapters, see change log); FY2025 Headlines reworked Dec 30, 2026. Trends: Joel picked option A (three acts) from `preview_trends.html`; built Dec 30, 2026. Next from Joel: wording clean-up, style changes, and context on full grants for the "What people got" chapter (an HTML comment in trends.html marks where it goes). Idea to keep: the "annual briefing" format (short report text written from the data, charts between paragraphs) as a newsletter or LinkedIn post, not a page.
+Working one page at a time (Joel, Dec 30, 2026). Overview done (chapters, see change log); FY2025 Headlines reworked Dec 30, 2026. Trends: Joel picked option A (three acts) from `preview_trends.html`; built Dec 30, 2026. Next from Joel: wording clean-up, style changes, and context on full grants for the "What people got" chapter (an HTML comment in trends.html marks where it goes). Rankings rebuilt Dec 31, 2026. TO DO (Joel): audit how the category points in agency_scores.json are derived; some values differ from Joel's Power BI report. Check each component (processing time, backlog, cost, appeals, fee, staff, quality) against the Power BI measures before the numbers are treated as final. Idea to keep: the "annual briefing" format (short report text written from the data, charts between paragraphs) as a newsletter or LinkedIn post, not a page.
 Joel will provide input later. Meanwhile, the known bugs below still apply.
 
 ---
@@ -335,6 +339,51 @@ Agency profile links: `data/agency_detail.json` is keyed by short slugs (`va`, `
 ---
 
 ## 13. Change log
+
+### Jan 1, 2027 (later): Exemptions, Compare and profile A2, second round of Joel's notes
+- `Explorer.treemap` (shared with Components): a label goes inside a tile only if it fits (name, then abbreviation); tiles too small are named in a key under the treemap (`.ex-tm-key`). Items can have `onClick` (drawn as a button) and `opts.total` gives shares of a larger whole.
+- Exemptions: the "N other agencies" tile opens the next agencies down the list, with "Back to the top agencies". The citation-share chart keeps every group's color and order; the selected exemption sits inside its own group, drawn with light stripes and a dark outline, and when its slice is under 2.5% a leader line names it with its share (e.g. Wells). "Important things to know" is open again (rules above and below, no tinted box): heading and the DOJ Guide drawn as a document (navy spine, folded corner) on the left, the three rules on the right, each marked with a small black redaction bar and its legal citation (5 U.S.C. 552(b) closing sentence; 552(a)(8)(A)).
+- Compare: no "months of work to clear the backlog" (Joel: misleading, backlogged cases are mostly complex); the backlog line shows the change from the year before instead (doubled / N-fold past 100%). No bold "best" values. The chart picker is two levels: Demand (received, processed, backlog), Processing time (simple and complex medians, within 20 days), Outcomes (full, part, denied, no records), Financial (total, per request, processing, litigation, fees), Appeals (received, backlog, reversed), Data Glass score.
+- Profile preview A2: the five figure cards are gone (the chart shows the same numbers); Speed has a toggle between closed within 20 days and median days; Appeals shows appeals received as bars (left axis) with the appeals backlog as a purple #6A4C93 line on a right axis (Joel asked for the second axis; legend says which axis); the lede gives the backlog change instead of months of work.
+- Overview: the "N months of work to clear the backlog" figure under How Fast Requests Close is removed too (Joel agreed). Do not bring this measure back anywhere.
+- Cache tags: explore.js `?v=2027-01-01b`, explore.css `?v=2027-01-01c`, compare.js and exemptions.js `?v=2027-01-01b`.
+
+### Jan 1, 2027: seals, Overview link, Exemptions and Compare second pass, profile A2
+- Seals: USIP cropped to its circular emblem, USPS to the blue eagle block, CSOSA from the high-resolution copy on the University of Maryland CCJS blog (white corners masked). `scripts/crop_seals.py` makes them; they sit under "manual" in `data/seals_overrides.json`, which `fetch_seals.py` now copies into the manifest and never looks up, replaces or deletes. The profile note names Wikimedia Commons only for seals that came from there.
+- Overview: "Browse Agencies & Components" is now "See agencies", to the Rankings table (`#agencies`).
+- Exemptions: intro uses FOIA.gov's wording (credited in the footnote); the three facts are their own tinted "Important things to know" box with the DOJ Guide as a navy link bar (replaces the outlined button). List rows lost their bars: a code badge in the family color (filled when selected) and the share. Detail figures: citations, share and rank, number of agencies citing it (the change vs FY2015 is gone). "Agencies citing it most" is a treemap in shades of the exemption's color (`Explorer.inkFor` is now exported). The mix chart has no heading or text now; it sits under the explorer as "Share of all citations by year" and highlights the selected exemption (full color, the rest of its group lighter, other groups pale). Heat map turned: exemptions down the side, up to 6 agencies or components across, starting with the year's top 5; add with a search box (agencies and every component in components.json, whole-word matches first), remove with the x, "Reset to the top 5".
+- Compare: "What stands out" and the bars under values are gone. Twelve rows instead of 21: each cell has a main figure and a second line (received and processed, backlog and months of work, simple and complex medians, within 20 days, released full and part, denied and no records, total cost and per request, litigation and fees, appeals and per 100, reversed and pending). "Data Glass score" (with rank) is the last group. The two score charts are replaced by one chart over time with a measure picker (requests, backlog, median days, within 20 days, released, cost per request, appeals, score); `&m=` keeps it in the URL. "Highest scores" preset replaced by "Most appeals". Footnote says the score is the site's own summary, not an official rating.
+- `preview_agency.html` (not committed): new option A2, a one-page report (tabs for the five trend charts, outcomes and exemptions side by side, components and score breakdown as sections that open). Default view; A and B kept for comparison.
+- Cache tags: explore.js `?v=2027-01-01a`, explore.css `?v=2027-01-01b`, agency.js `?v=2027-01-01b`, compare.js, exemptions.js, rankings.js `?v=2027-01-01a`.
+
+### Jan 1, 2027: agency seals, profile mockup
+- Seals: 190 so far (98 of 127 parent agencies, 92 components; 1.5 MB). Looked up in batches of 50 titles (one-at-a-time lookups hit Wikimedia's rate limit), search only as a fallback for parents; the words "United States" count in the name match (otherwise "European Institute of Peace" matched USIP); the national Great Seal is never used. Overrides in use: NASA centers, USDA FNS and FSIS, DOJ CRS and FEMA blocked (they fall back to the parent); titles given for CSOSA, USIP, USPS, NASA, FRB and others. Parents without a seal show initials. `preview_seals.html` (not committed) is a contact sheet for review. Images are shrunk to 160px and 256 colors (needs Pillow).
+- `scripts/fetch_seals.py` saves 160px PNGs in `assets/seals/` (`<slug>.png`, components `<slug>--<component>.png`) and `data/seals.json` (file, Wikipedia title, image, source page, license). agency.js shows the seal in place of the initials badge (a component without its own seal shows its parent's) and adds the identification note to the source line under the page (`#agency-source`). Only paths matching `assets/seals/<name>.png` are used.
+- `preview_agency.html` (not committed): A report in chapters, B dossier with a summary rail; real data, with examples for DOJ, VA, DHS, EPA, CSOSA, FBI and CBP. Waiting on Joel's pick. Used the dataviz skill's rules (one axis per chart, fixed metric colors, thin marks, selective labels).
+- Cache tags: explore.css `?v=2027-01-01a`, agency.js `?v=2027-01-01a`.
+
+### Dec 31, 2026: Components page and component profiles
+- Joel picked option A (inside one agency) from `preview_components.html`, with changes: the share strip became a treemap with names inside the blocks, the lede is one short line, the three callouts are gone, and the table is simplified to component, requests received, backlog, simple median.
+- Shared code in explore.js: `Explorer.loadComponents(slug)` (only fetches slugs that exist in agency_detail.json), `Explorer.treemap(el, items)` (squarified layout drawn as HTML tiles, redraws on resize; components under 1.2% of requests are grouped into one grey "N smaller components" block), `Explorer.componentBlock(root, data, year)`. Styles: "Components: inside one agency" block in explore.css (`.ex-treemap`, `.ex-tile`, `.ex-cb-*`).
+- components.html: agency and year selectors (agencies with 2+ components, busiest first; `?a=dhs&y=2025`). The old flat table and note banner are gone.
+- Component pages: `agency.html?a=doj&c=fbi` uses the same profile code with the component's own FY2013 on data; subtitle "Component of the Department of Justice" links back; the Components tab becomes "Other components" with links. On parent profiles the Components tab now shows the treemap block instead of name chips.
+- New data: `data/components/<parent>.json` from `scripts/build_component_detail.py`. Components are matched across years by abbreviation within the parent. `--check` rebuilt the parents and matched agency_detail.json on every agency-year except EXIM FY2015 (received 169 vs 100; looks like a duplicate row in the CSV).
+- Cache tags: explore.js `?v=2026-12-31e`, explore.css `?v=2026-12-31k`, agency.js `?v=2026-12-31b`, components.js `?v=2026-12-31a`.
+- Pending Joel's call: agency seals on profiles (work queue A7, endorsement rules); agency profile redesign (ideas given Dec 31).
+
+### Dec 31, 2026: Compare and Exemptions rebuilt, Components ideas
+- Compare: hero subtitle removed. Search box with suggestions (name or abbreviation, arrow keys, Enter, Escape), up to 4 agencies, presets worked out from the data (Most requests, Highest scores, Largest backlogs, Similar in size to the first agency), year selector. "What stands out": up to 6 sentences written from the data (score spread, volume ratio, months to clear backlog, simple-request speed, cost per request, share released, biggest move, awards with trophies). Table grouped into Score, Volume, Speed, Outcomes, Cost, Appeals; each cell has a bar, bold marks the best value only where lower or higher is clearly better. Agency columns link to profiles and have a remove button. Radar replaced by grouped bars of the share of points in each of the 7 categories, plus total score over time. The URL keeps the choice (`?a=doj,va&y=2025`; old `?a=Full Name` links still work); "Copy link" button. Staff figures left out (unverified). A 0-day median is shown as "-".
+- Exemptions: hero subtitle removed, title "Exemptions". Explainer of how withholding works (nine exemptions in 5 U.S.C. 552(b), segregability, the 2016 foreseeable harm standard, citations vs requests). Year selector (FY2015 on) drives everything; agency counts come from agency_detail.json so every year works (they match by_year within 0.1%). Lede written from the data. The nine exemptions (7 split into A to F) as a selectable list with bars; the detail panel has a plain description, typical uses, a legal note where one matters (Milner 2011, OPEN FOIA Act 2009, Argus Leader 2019, 25-year limit on deliberative process, 7(C) vs 6 standard), figures, citations by year and the top agencies. "How the mix has changed": 100% stacked bars by family (privacy, law enforcement, other statutes, deliberations, business, other). Heat map of the top 15 agencies by exemption, share or count. Footnote links the DOJ Guide to the FOIA. The note banner is gone.
+- Data note: `grant_rate` in components.json (and leaderboards.json) is full plus partial releases, not full grants only (DOJ FY2025: 47.4% = 39.3% full + 8.2% partial). The live Components table labels it "Grant Rate".
+- `preview_components.html` (not committed): A inside one agency (share strip, callouts, sortable component table; could also replace the component name list on agency profiles), B every component on one scatter plus fact finder lists, C directory with expandable parent rows. Waiting on Joel's pick. components.json has the latest year only.
+- Cache tags: explore.css `?v=2026-12-31j`, compare.js `?v=2026-12-31b`, exemptions.js `?v=2026-12-31a`.
+
+### Dec 31, 2026: Rankings second pass (trophies, size key, movers)
+- Award winners get a small gold trophy (`Explorer.trophy()`, `Explorer.awardsFor()`, `.ex-trophy`) after their name in the Rankings breakdown panel, top 5 lists and table, and a line of awards under the name on the agency profile (up to 6, then "and N more").
+- Dot chart: key under the chart explains dot size (area grows with requests received: 1,000 / 100,000 / 1 million).
+- Biggest movers is a dumbbell chart: hollow grey dot for last year's score, colored dot for this year's (teal gained, red lost), joined by a bar.
+- Removed: "Who leads on one measure" (and the leaderboards fetch on Rankings), and the hero sentence under "Agency Rankings".
+- Cache tags: explore.js `?v=2026-12-31d`, explore.css `?v=2026-12-31g`, rankings.js `?v=2026-12-31d`, agency.js `?v=2026-12-31a`.
 
 ### Dec 31, 2026: Rankings rebuilt around "every agency on one scale"
 - Joel picked from `preview_rankings.html` (not committed): the dot chart from option B leads, with pieces of option A. Order: intro with the year selector (drives the whole page); dot chart of every scored agency by score, one row per size group, dot size by requests received, with a breakdown panel (7 categories, points against the maximum, rank, change from last year; pick a dot or use the list); recognition (Top performer, Most improved, Backlog buster, Fastest processor from awards.json; ties over 3 shown as "N agencies tied"); top 5 per size group; "The busiest agencies score below the median" (10,000+ requests); biggest movers since last year; "Who leads on one measure" (replaces the six leaderboard cards; 150-request floor; a median of 0 days is treated as missing); the sortable table with a size filter; a plain footnote with the Scoring Methodology button (replaces the note banner and the size-category pop-up).

@@ -1,0 +1,1353 @@
+{
+ "abmc": {
+  "file": "assets/seals/abmc.png",
+  "title": "American Battle Monuments Commission",
+  "image": "American_Battle_Monuments_Commission_seal.svg",
+  "source": "https://commons.wikimedia.org/wiki/File:American_Battle_Monuments_Commission_seal.svg",
+  "license": "Public domain"
+ },
+ "achp": {
+  "file": "assets/seals/achp.png",
+  "title": "Advisory Council on Historic Preservation",
+  "image": "Advisory_Council_on_Historic_Preservation_seal.svg",
+  "source": "https://commons.wikimedia.org/wiki/File:Advisory_Council_on_Historic_Preservation_seal.svg",
+  "license": "Public domain"
+ },
+ "acus": {
+  "file": "assets/seals/acus.png",
+  "title": "Administrative Conference of the United States",
+  "image": "Seal_of_the_Administrative_Conference_of_the_United_States.png",
+  "source": "https://commons.wikimedia.org/wiki/File:Seal_of_the_Administrative_Conference_of_the_United_States.png",
+  "license": "Public domain"
+ },
+ "afrh": {
+  "file": "assets/seals/afrh.png",
+  "title": "Armed Forces Retirement Home",
+  "image": "US-ArmedForcesRetirementHome-Logo.svg",
+  "source": "https://commons.wikimedia.org/wiki/File:US-ArmedForcesRetirementHome-Logo.svg",
+  "license": "Public domain"
+ },
+ "ceq": {
+  "file": "assets/seals/ceq.png",
+  "title": "Council on Environmental Quality",
+  "image": "US-CouncilOnEnvironmentalQuality-Seal.svg",
+  "source": "https://commons.wikimedia.org/wiki/File:US-CouncilOnEnvironmentalQuality-Seal.svg",
+  "license": "Public domain"
+ },
+ "cfa": {
+  "file": "assets/seals/cfa.png",
+  "title": "United States Commission of Fine Arts",
+  "image": "United_States_Commission_of_Fine_Arts_-_seal.svg",
+  "source": "https://commons.wikimedia.org/wiki/File:United_States_Commission_of_Fine_Arts_-_seal.svg",
+  "license": "Public domain"
+ },
+ "cfpb": {
+  "file": "assets/seals/cfpb.png",
+  "title": "Consumer Financial Protection Bureau",
+  "image": "Seal_of_the_Consumer_Financial_Protection_Bureau.svg",
+  "source": "https://commons.wikimedia.org/wiki/File:Seal_of_the_Consumer_Financial_Protection_Bureau.svg",
+  "license": "Public domain"
+ },
+ "cftc": {
+  "file": "assets/seals/cftc.png",
+  "title": "United States Commodity Futures Trading Commission",
+  "image": "Commodity_Futures_Trading_Commission_seal.svg",
+  "source": "https://commons.wikimedia.org/wiki/File:Commodity_Futures_Trading_Commission_seal.svg",
+  "license": "Public domain"
+ },
+ "cia": {
+  "file": "assets/seals/cia.png",
+  "title": "Central Intelligence Agency",
+  "image": "Seal_of_the_Central_Intelligence_Agency.svg",
+  "source": "https://commons.wikimedia.org/wiki/File:Seal_of_the_Central_Intelligence_Agency.svg",
+  "license": "Public domain"
+ },
+ "cncs": {
+  "file": "assets/seals/cncs.png",
+  "title": "AmeriCorps",
+  "image": "AmeriCorps_Logo_2020_Stacked_Navy.svg",
+  "source": "https://commons.wikimedia.org/wiki/File:AmeriCorps_Logo_2020_Stacked_Navy.svg",
+  "license": "Public domain"
+ },
+ "co": {
+  "file": "assets/seals/co.png",
+  "title": "United States Copyright Office",
+  "image": "US-CopyrightOffice-Seal.svg",
+  "source": "https://commons.wikimedia.org/wiki/File:US-CopyrightOffice-Seal.svg",
+  "license": "Public domain"
+ },
+ "cpsc": {
+  "file": "assets/seals/cpsc.png",
+  "title": "United States Consumer Product Safety Commission",
+  "image": "CPSC_Logo.svg",
+  "source": "https://commons.wikimedia.org/wiki/File:CPSC_Logo.svg",
+  "license": "Public domain"
+ },
+ "csb": {
+  "file": "assets/seals/csb.png",
+  "title": "United States Chemical Safety and Hazard Investigation Board",
+  "image": "US-ChemicalSafetyBoard-Seal.svg",
+  "source": "https://commons.wikimedia.org/wiki/File:US-ChemicalSafetyBoard-Seal.svg",
+  "license": "Public domain"
+ },
+ "csosa": {
+  "file": "assets/seals/csosa.png",
+  "title": "Court Services and Offender Supervision Agency",
+  "image": "image-7-edited-1.png",
+  "source": "https://blog.umd.edu/ccjsusg/2026/07/10/community-supervision-officer-court-services-and-offender-supervision-agency/",
+  "license": "U.S. government work, high-resolution copy from the University of Maryland CCJS blog"
+ },
+ "dc": {
+  "file": "assets/seals/dc.png",
+  "title": "Denali Commission",
+  "image": "Denali_Commission_logo.png",
+  "source": "https://commons.wikimedia.org/wiki/File:Denali_Commission_logo.png",
+  "license": "Public domain"
+ },
+ "dfc": {
+  "file": "assets/seals/dfc.png",
+  "title": "U.S. International Development Finance Corporation",
+  "image": "DFC_Logo.png",
+  "source": "https://commons.wikimedia.org/wiki/File:DFC_Logo.png",
+  "license": "Public domain"
+ },
+ "dhs": {
+  "file": "assets/seals/dhs.png",
+  "title": "United States Department of Homeland Security",
+  "image": "Seal_of_the_United_States_Department_of_Homeland_Security.svg",
+  "source": "https://commons.wikimedia.org/wiki/File:Seal_of_the_United_States_Department_of_Homeland_Security.svg",
+  "license": "Public domain"
+ },
+ "dhs/fletc": {
+  "file": "assets/seals/dhs--fletc.png",
+  "title": "Federal Law Enforcement Training Centers",
+  "image": "FLETC_2025_seal.png",
+  "source": "https://commons.wikimedia.org/wiki/File:FLETC_2025_seal.png",
+  "license": "Public domain"
+ },
+ "dhs/ice": {
+  "file": "assets/seals/dhs--ice.png",
+  "title": "United States Immigration and Customs Enforcement",
+  "image": "Seal_of_Immigration_and_Customs_Enforcement.svg",
+  "source": "https://commons.wikimedia.org/wiki/File:Seal_of_Immigration_and_Customs_Enforcement.svg",
+  "license": "Public domain"
+ },
+ "dhs/tsa": {
+  "file": "assets/seals/dhs--tsa.png",
+  "title": "Transportation Security Administration",
+  "image": "Transportation_Security_Administration_seal.svg",
+  "source": "https://commons.wikimedia.org/wiki/File:Transportation_Security_Administration_seal.svg",
+  "license": "Public domain"
+ },
+ "dhs/uscg": {
+  "file": "assets/seals/dhs--uscg.png",
+  "title": "United States Coast Guard",
+  "image": "Seal_of_the_United_States_Coast_Guard.svg",
+  "source": "https://commons.wikimedia.org/wiki/File:Seal_of_the_United_States_Coast_Guard.svg",
+  "license": "Public domain"
+ },
+ "dnfsb": {
+  "file": "assets/seals/dnfsb.png",
+  "title": "Defense Nuclear Facilities Safety Board",
+  "image": "Seal_of_the_Defense_Nuclear_Facilities_Safety_Board.png",
+  "source": "https://commons.wikimedia.org/wiki/File:Seal_of_the_Defense_Nuclear_Facilities_Safety_Board.png",
+  "license": "Public domain"
+ },
+ "doc": {
+  "file": "assets/seals/doc.png",
+  "title": "United States Department of Commerce",
+  "image": "Seal_of_the_United_States_Department_of_Commerce.svg",
+  "source": "https://commons.wikimedia.org/wiki/File:Seal_of_the_United_States_Department_of_Commerce.svg",
+  "license": "Public domain"
+ },
+ "doc/bea": {
+  "file": "assets/seals/doc--bea.png",
+  "title": "Bureau of Economic Analysis",
+  "image": "Bea-final-logo-blue-backing.png",
+  "source": "https://commons.wikimedia.org/wiki/File:Bea-final-logo-blue-backing.png",
+  "license": "Public domain"
+ },
+ "doc/bis": {
+  "file": "assets/seals/doc--bis.png",
+  "title": "Bureau of Industry and Security",
+  "image": "US-DOC-BureauOfIndustryAndSecurity-Seal.svg",
+  "source": "https://commons.wikimedia.org/wiki/File:US-DOC-BureauOfIndustryAndSecurity-Seal.svg",
+  "license": "Public domain"
+ },
+ "doc/cen": {
+  "file": "assets/seals/doc--cen.png",
+  "title": "United States Census Bureau",
+  "image": "Seal_of_the_United_States_Census_Bureau.svg",
+  "source": "https://commons.wikimedia.org/wiki/File:Seal_of_the_United_States_Census_Bureau.svg",
+  "license": "Public domain"
+ },
+ "doc/eda": {
+  "file": "assets/seals/doc--eda.png",
+  "title": "Economic Development Administration",
+  "image": "Seal_of_the_United_States_Economic_Development_Administration.svg",
+  "source": "https://commons.wikimedia.org/wiki/File:Seal_of_the_United_States_Economic_Development_Administration.svg",
+  "license": "Public domain"
+ },
+ "doc/ita": {
+  "file": "assets/seals/doc--ita.png",
+  "title": "International Trade Administration",
+  "image": "US-InternationalTradeAdministration-Seal.svg",
+  "source": "https://commons.wikimedia.org/wiki/File:US-InternationalTradeAdministration-Seal.svg",
+  "license": "Public domain"
+ },
+ "doc/mbda": {
+  "file": "assets/seals/doc--mbda.png",
+  "title": "Minority Business Development Agency",
+  "image": "MBDAlogo.jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:MBDAlogo.jpg",
+  "license": "Public domain"
+ },
+ "doc/noaa": {
+  "file": "assets/seals/doc--noaa.png",
+  "title": "National Oceanic and Atmospheric Administration",
+  "image": "NOAA_logo.svg",
+  "source": "https://commons.wikimedia.org/wiki/File:NOAA_logo.svg",
+  "license": "Public domain"
+ },
+ "doc/ntia": {
+  "file": "assets/seals/doc--ntia.png",
+  "title": "National Telecommunications and Information Administration",
+  "image": "NTIA-logo.svg",
+  "source": "https://commons.wikimedia.org/wiki/File:NTIA-logo.svg",
+  "license": "Public domain"
+ },
+ "doc/ntis": {
+  "file": "assets/seals/doc--ntis.png",
+  "title": "National Technical Information Service",
+  "image": "National_Technical_Information_Service_logo.jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:National_Technical_Information_Service_logo.jpg",
+  "license": "Public domain"
+ },
+ "doc/pto": {
+  "file": "assets/seals/doc--pto.png",
+  "title": "United States Patent and Trademark Office",
+  "image": "Seal_of_the_United_States_Patent_and_Trademark_Office.svg",
+  "source": "https://commons.wikimedia.org/wiki/File:Seal_of_the_United_States_Patent_and_Trademark_Office.svg",
+  "license": "Public domain"
+ },
+ "dod": {
+  "file": "assets/seals/dod.png",
+  "title": "United States Department of Defense",
+  "image": "Seal_of_the_United_States_Department_of_Defense.svg",
+  "source": "https://commons.wikimedia.org/wiki/File:Seal_of_the_United_States_Department_of_Defense.svg",
+  "license": "Public domain"
+ },
+ "dod/da": {
+  "file": "assets/seals/dod--da.png",
+  "title": "United States Department of the Army",
+  "image": "Emblem_of_the_United_States_Department_of_the_Army.svg",
+  "source": "https://commons.wikimedia.org/wiki/File:Emblem_of_the_United_States_Department_of_the_Army.svg",
+  "license": "Public domain"
+ },
+ "dod/daf": {
+  "file": "assets/seals/dod--daf.png",
+  "title": "United States Department of the Air Force",
+  "image": "Seal_of_the_United_States_Department_of_the_Air_Force.svg",
+  "source": "https://commons.wikimedia.org/wiki/File:Seal_of_the_United_States_Department_of_the_Air_Force.svg",
+  "license": "Public domain"
+ },
+ "dod/dcaa": {
+  "file": "assets/seals/dod--dcaa.png",
+  "title": "Defense Contract Audit Agency",
+  "image": "Defense_Contract_Audit_Agency_seal.svg",
+  "source": "https://commons.wikimedia.org/wiki/File:Defense_Contract_Audit_Agency_seal.svg",
+  "license": "Public domain"
+ },
+ "dod/dcma": {
+  "file": "assets/seals/dod--dcma.png",
+  "title": "Defense Contract Management Agency",
+  "image": "Seal_of_the_Defense_Contract_Management_Agency.svg",
+  "source": "https://commons.wikimedia.org/wiki/File:Seal_of_the_Defense_Contract_Management_Agency.svg",
+  "license": "Public domain"
+ },
+ "dod/dcsa": {
+  "file": "assets/seals/dod--dcsa.png",
+  "title": "Defense Counterintelligence and Security Agency",
+  "image": "Defense_Counterintelligence_and_Security_Agency_emblem_1675x1675px.png",
+  "source": "https://commons.wikimedia.org/wiki/File:Defense_Counterintelligence_and_Security_Agency_emblem_1675x1675px.png",
+  "license": "Public domain"
+ },
+ "dod/deca": {
+  "file": "assets/seals/dod--deca.png",
+  "title": "Defense Commissary Agency",
+  "image": "Seal_of_the_Defense_Commissary_Agency.png",
+  "source": "https://commons.wikimedia.org/wiki/File:Seal_of_the_Defense_Commissary_Agency.png",
+  "license": "Public domain"
+ },
+ "dod/dfas": {
+  "file": "assets/seals/dod--dfas.png",
+  "title": "Defense Finance and Accounting Service",
+  "image": "Defense_Finance_Accounting_Services_(DFAS)_Official_Seal.png",
+  "source": "https://commons.wikimedia.org/wiki/File:Defense_Finance_Accounting_Services_(DFAS)_Official_Seal.png",
+  "license": "Public domain"
+ },
+ "dod/dha": {
+  "file": "assets/seals/dod--dha.png",
+  "title": "Defense Health Agency",
+  "image": "Seal_of_Defense_Health_Agency.svg",
+  "source": "https://commons.wikimedia.org/wiki/File:Seal_of_Defense_Health_Agency.svg",
+  "license": "Public domain"
+ },
+ "dod/dia": {
+  "file": "assets/seals/dod--dia.png",
+  "title": "Defense Intelligence Agency",
+  "image": "Seal_of_the_U.S._Defense_Intelligence_Agency.svg",
+  "source": "https://commons.wikimedia.org/wiki/File:Seal_of_the_U.S._Defense_Intelligence_Agency.svg",
+  "license": "Public domain"
+ },
+ "dod/disa": {
+  "file": "assets/seals/dod--disa.png",
+  "title": "Defense Information Systems Agency",
+  "image": "DISA_Seal.png",
+  "source": "https://commons.wikimedia.org/wiki/File:DISA_Seal.png",
+  "license": "Public domain"
+ },
+ "dod/dla": {
+  "file": "assets/seals/dod--dla.png",
+  "title": "Defense Logistics Agency",
+  "image": "Seal_of_the_Defense_Logistics_Agency.svg",
+  "source": "https://commons.wikimedia.org/wiki/File:Seal_of_the_Defense_Logistics_Agency.svg",
+  "license": "Public domain"
+ },
+ "dod/don": {
+  "file": "assets/seals/dod--don.png",
+  "title": "United States Department of the Navy",
+  "image": "Seal_of_the_United_States_Department_of_the_Navy.svg",
+  "source": "https://commons.wikimedia.org/wiki/File:Seal_of_the_United_States_Department_of_the_Navy.svg",
+  "license": "Public domain"
+ },
+ "dod/dtic": {
+  "file": "assets/seals/dod--dtic.png",
+  "title": "Defense Technical Information Center",
+  "image": "US-DefenseTechnicalInformationCenter-Seal.svg",
+  "source": "https://commons.wikimedia.org/wiki/File:US-DefenseTechnicalInformationCenter-Seal.svg",
+  "license": "Public domain"
+ },
+ "dod/dtra": {
+  "file": "assets/seals/dod--dtra.png",
+  "title": "Defense Threat Reduction Agency",
+  "image": "US-DefenseThreatReductionAgency-Seal.svg",
+  "source": "https://commons.wikimedia.org/wiki/File:US-DefenseThreatReductionAgency-Seal.svg",
+  "license": "Public domain"
+ },
+ "dod/jpra": {
+  "file": "assets/seals/dod--jpra.png",
+  "title": "Joint Personnel Recovery Agency",
+  "image": "Joint_Personnel_Recovery_Agency_Seal.png",
+  "source": "https://commons.wikimedia.org/wiki/File:Joint_Personnel_Recovery_Agency_Seal.png",
+  "license": "Public domain"
+ },
+ "dod/nga": {
+  "file": "assets/seals/dod--nga.png",
+  "title": "National Geospatial-Intelligence Agency",
+  "image": "US-NationalGeospatialIntelligenceAgency-2008Seal.svg",
+  "source": "https://commons.wikimedia.org/wiki/File:US-NationalGeospatialIntelligenceAgency-2008Seal.svg",
+  "license": "Public domain"
+ },
+ "dod/ngb": {
+  "file": "assets/seals/dod--ngb.png",
+  "title": "National Guard Bureau",
+  "image": "NGB-seal.svg",
+  "source": "https://commons.wikimedia.org/wiki/File:NGB-seal.svg",
+  "license": "Public domain"
+ },
+ "dod/nsa": {
+  "file": "assets/seals/dod--nsa.png",
+  "title": "National Security Agency",
+  "image": "Seal_of_the_U.S._National_Security_Agency.svg",
+  "source": "https://commons.wikimedia.org/wiki/File:Seal_of_the_U.S._National_Security_Agency.svg",
+  "license": "Public domain"
+ },
+ "dod/usafricom": {
+  "file": "assets/seals/dod--usafricom.png",
+  "title": "United States Africa Command",
+  "image": "Seal_of_the_United_States_Africa_Command.svg",
+  "source": "https://commons.wikimedia.org/wiki/File:Seal_of_the_United_States_Africa_Command.svg",
+  "license": "Public domain"
+ },
+ "dod/uscentcom": {
+  "file": "assets/seals/dod--uscentcom.png",
+  "title": "United States Central Command",
+  "image": "Seal_of_United_States_Central_Command.svg",
+  "source": "https://commons.wikimedia.org/wiki/File:Seal_of_United_States_Central_Command.svg",
+  "license": "Public domain"
+ },
+ "dod/uscybercom": {
+  "file": "assets/seals/dod--uscybercom.png",
+  "title": "United States Cyber Command",
+  "image": "Seal_of_the_United_States_Cyber_Command.svg",
+  "source": "https://commons.wikimedia.org/wiki/File:Seal_of_the_United_States_Cyber_Command.svg",
+  "license": "Public domain"
+ },
+ "dod/usindopacom": {
+  "file": "assets/seals/dod--usindopacom.png",
+  "title": "United States Indo-Pacific Command",
+  "image": "US_Indo-Pacific_Command_Seal.svg",
+  "source": "https://commons.wikimedia.org/wiki/File:US_Indo-Pacific_Command_Seal.svg",
+  "license": "Public domain"
+ },
+ "dod/usnorthcom": {
+  "file": "assets/seals/dod--usnorthcom.png",
+  "title": "United States Northern Command",
+  "image": "Seal_of_the_United_States_Northern_Command.svg",
+  "source": "https://commons.wikimedia.org/wiki/File:Seal_of_the_United_States_Northern_Command.svg",
+  "license": "Public domain"
+ },
+ "dod/ussf": {
+  "file": "assets/seals/dod--ussf.png",
+  "title": "United States Space Force",
+  "image": "United_States_Space_Force_emblem.svg",
+  "source": "https://commons.wikimedia.org/wiki/File:United_States_Space_Force_emblem.svg",
+  "license": "Public domain"
+ },
+ "dod/ussocom": {
+  "file": "assets/seals/dod--ussocom.png",
+  "title": "United States Special Operations Command",
+  "image": "United_States_Special_Operations_Command_Insignia.svg",
+  "source": "https://commons.wikimedia.org/wiki/File:United_States_Special_Operations_Command_Insignia.svg",
+  "license": "Public domain"
+ },
+ "dod/ussouthcom": {
+  "file": "assets/seals/dod--ussouthcom.png",
+  "title": "United States Southern Command",
+  "image": "Seal_of_the_United_States_Southern_Command.svg",
+  "source": "https://commons.wikimedia.org/wiki/File:Seal_of_the_United_States_Southern_Command.svg",
+  "license": "Public domain"
+ },
+ "dod/usspacecom": {
+  "file": "assets/seals/dod--usspacecom.png",
+  "title": "United States Space Command",
+  "image": "United_States_Space_Command_emblem_2019.svg",
+  "source": "https://commons.wikimedia.org/wiki/File:United_States_Space_Command_emblem_2019.svg",
+  "license": "Public domain"
+ },
+ "dod/usstratcom": {
+  "file": "assets/seals/dod--usstratcom.png",
+  "title": "United States Strategic Command",
+  "image": "Seal_of_United_States_Strategic_Command.svg",
+  "source": "https://commons.wikimedia.org/wiki/File:Seal_of_United_States_Strategic_Command.svg",
+  "license": "Public domain"
+ },
+ "dod/ustranscom": {
+  "file": "assets/seals/dod--ustranscom.png",
+  "title": "United States Transportation Command",
+  "image": "United_States_Transportation_Command_emblem.svg",
+  "source": "https://commons.wikimedia.org/wiki/File:United_States_Transportation_Command_emblem.svg",
+  "license": "CC BY-SA 4.0"
+ },
+ "doe": {
+  "file": "assets/seals/doe.png",
+  "title": "United States Department of Energy",
+  "image": "Seal_of_the_Department_of_Energy.svg",
+  "source": "https://commons.wikimedia.org/wiki/File:Seal_of_the_Department_of_Energy.svg",
+  "license": "Public domain"
+ },
+ "doe/bpa": {
+  "file": "assets/seals/doe--bpa.png",
+  "title": "Bonneville Power Administration",
+  "image": "Bonneville_Power_Administration_(logo,_2015).svg",
+  "source": "https://en.wikipedia.org/wiki/File:Bonneville_Power_Administration_(logo,_2015).svg",
+  "license": "PD"
+ },
+ "doe/netl": {
+  "file": "assets/seals/doe--netl.png",
+  "title": "National Energy Technology Laboratory",
+  "image": "National_Energy_Technology_Laboratory_logo.svg",
+  "source": "https://commons.wikimedia.org/wiki/File:National_Energy_Technology_Laboratory_logo.svg",
+  "license": "Public domain"
+ },
+ "doe/osti": {
+  "file": "assets/seals/doe--osti.png",
+  "title": "Office of Scientific and Technical Information",
+  "image": "U.S._Department_of_Energy,_Office_of_Scientific_and_Technical_Information_(OSTI.GOV)_logo.svg",
+  "source": "https://commons.wikimedia.org/wiki/File:U.S._Department_of_Energy,_Office_of_Scientific_and_Technical_Information_(OSTI.GOV)_logo.svg",
+  "license": "Public domain"
+ },
+ "doe/swpa": {
+  "file": "assets/seals/doe--swpa.png",
+  "title": "Southwestern Power Administration",
+  "image": "SWPA_logo.jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:SWPA_logo.jpg",
+  "license": "Public domain"
+ },
+ "doi": {
+  "file": "assets/seals/doi.png",
+  "title": "United States Department of the Interior",
+  "image": "Seal_of_the_United_States_Department_of_the_Interior.svg",
+  "source": "https://commons.wikimedia.org/wiki/File:Seal_of_the_United_States_Department_of_the_Interior.svg",
+  "license": "Public domain"
+ },
+ "doi/bia": {
+  "file": "assets/seals/doi--bia.png",
+  "title": "Bureau of Indian Affairs",
+  "image": "Seal_of_the_United_States_Bureau_of_Indian_Affairs.svg",
+  "source": "https://commons.wikimedia.org/wiki/File:Seal_of_the_United_States_Bureau_of_Indian_Affairs.svg",
+  "license": "Public domain"
+ },
+ "doi/bie": {
+  "file": "assets/seals/doi--bie.png",
+  "title": "Bureau of Indian Education",
+  "image": "BureauIndianEducationSeal.png",
+  "source": "https://commons.wikimedia.org/wiki/File:BureauIndianEducationSeal.png",
+  "license": "Public domain"
+ },
+ "doi/blm": {
+  "file": "assets/seals/doi--blm.png",
+  "title": "Bureau of Land Management",
+  "image": "Logo_of_the_United_States_Bureau_of_Land_Management.svg",
+  "source": "https://commons.wikimedia.org/wiki/File:Logo_of_the_United_States_Bureau_of_Land_Management.svg",
+  "license": "Public domain"
+ },
+ "doi/boem": {
+  "file": "assets/seals/doi--boem.png",
+  "title": "Bureau of Ocean Energy Management",
+  "image": "BOEM_Logo.png",
+  "source": "https://commons.wikimedia.org/wiki/File:BOEM_Logo.png",
+  "license": "Public domain"
+ },
+ "doi/bor": {
+  "file": "assets/seals/doi--bor.png",
+  "title": "Bureau of Reclamation",
+  "image": "USBR_logo_oct_2019.jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:USBR_logo_oct_2019.jpg",
+  "license": "Public domain"
+ },
+ "doi/bsee": {
+  "file": "assets/seals/doi--bsee.png",
+  "title": "Bureau of Safety and Environmental Enforcement",
+  "image": "BSEEseal_2023.png",
+  "source": "https://commons.wikimedia.org/wiki/File:BSEEseal_2023.png",
+  "license": "Public domain"
+ },
+ "doi/fws": {
+  "file": "assets/seals/doi--fws.png",
+  "title": "United States Fish and Wildlife Service",
+  "image": "Seal_of_the_United_States_Fish_and_Wildlife_Service.svg",
+  "source": "https://commons.wikimedia.org/wiki/File:Seal_of_the_United_States_Fish_and_Wildlife_Service.svg",
+  "license": "Public domain"
+ },
+ "doi/nps": {
+  "file": "assets/seals/doi--nps.png",
+  "title": "National Park Service",
+  "image": "Logo_of_the_United_States_National_Park_Service.svg",
+  "source": "https://commons.wikimedia.org/wiki/File:Logo_of_the_United_States_National_Park_Service.svg",
+  "license": "Public domain"
+ },
+ "doi/osmre": {
+  "file": "assets/seals/doi--osmre.png",
+  "title": "Office of Surface Mining Reclamation and Enforcement",
+  "image": "US-OfficeOfSurfaceMining-MetalSeal.svg",
+  "source": "https://commons.wikimedia.org/wiki/File:US-OfficeOfSurfaceMining-MetalSeal.svg",
+  "license": "Public domain"
+ },
+ "doi/usgs": {
+  "file": "assets/seals/doi--usgs.png",
+  "title": "United States Geological Survey",
+  "image": "Seal_of_the_United_States_Geological_Survey.svg",
+  "source": "https://commons.wikimedia.org/wiki/File:Seal_of_the_United_States_Geological_Survey.svg",
+  "license": "Public domain"
+ },
+ "doj": {
+  "file": "assets/seals/doj.png",
+  "title": "United States Department of Justice",
+  "image": "Seal_of_the_United_States_Department_of_Justice.svg",
+  "source": "https://commons.wikimedia.org/wiki/File:Seal_of_the_United_States_Department_of_Justice.svg",
+  "license": "Public domain"
+ },
+ "doj/atf": {
+  "file": "assets/seals/doj--atf.png",
+  "title": "Bureau of Alcohol, Tobacco, Firearms and Explosives",
+  "image": "Seal_of_the_Bureau_of_Alcohol,_Tobacco,_Firearms_and_Explosives.svg",
+  "source": "https://commons.wikimedia.org/wiki/File:Seal_of_the_Bureau_of_Alcohol,_Tobacco,_Firearms_and_Explosives.svg",
+  "license": "Public domain"
+ },
+ "doj/bop": {
+  "file": "assets/seals/doj--bop.png",
+  "title": "Federal Bureau of Prisons",
+  "image": "Seal_of_the_Federal_Bureau_of_Prisons.svg",
+  "source": "https://commons.wikimedia.org/wiki/File:Seal_of_the_Federal_Bureau_of_Prisons.svg",
+  "license": "Public domain"
+ },
+ "doj/dea": {
+  "file": "assets/seals/doj--dea.png",
+  "title": "Drug Enforcement Administration",
+  "image": "Seal_of_the_United_States_Drug_Enforcement_Administration.svg",
+  "source": "https://commons.wikimedia.org/wiki/File:Seal_of_the_United_States_Drug_Enforcement_Administration.svg",
+  "license": "Public domain"
+ },
+ "doj/eoir": {
+  "file": "assets/seals/doj--eoir.png",
+  "title": "Executive Office for Immigration Review",
+  "image": "Seal_of_the_Executive_Office_for_Immigration_Review.svg",
+  "source": "https://commons.wikimedia.org/wiki/File:Seal_of_the_Executive_Office_for_Immigration_Review.svg",
+  "license": "Public domain"
+ },
+ "doj/eousa": {
+  "file": "assets/seals/doj--eousa.png",
+  "title": "Executive Office for United States Attorneys",
+  "image": "Official_Logo_for_the_Executive_Office_for_United_States_Attorneys.png",
+  "source": "https://commons.wikimedia.org/wiki/File:Official_Logo_for_the_Executive_Office_for_United_States_Attorneys.png",
+  "license": "Public domain"
+ },
+ "doj/fbi": {
+  "file": "assets/seals/doj--fbi.png",
+  "title": "Federal Bureau of Investigation",
+  "image": "New_seal_of_the_Federal_Bureau_of_Investigation.svg",
+  "source": "https://commons.wikimedia.org/wiki/File:New_seal_of_the_Federal_Bureau_of_Investigation.svg",
+  "license": "Public domain"
+ },
+ "doj/ojp": {
+  "file": "assets/seals/doj--ojp.png",
+  "title": "Office of Justice Programs",
+  "image": "US-OfficeOfJusticePrograms-Seal.svg",
+  "source": "https://commons.wikimedia.org/wiki/File:US-OfficeOfJusticePrograms-Seal.svg",
+  "license": "Public domain"
+ },
+ "doj/ovw": {
+  "file": "assets/seals/doj--ovw.png",
+  "title": "Office on Violence Against Women",
+  "image": "Office_on_Violence_Against_Women_Seal.png",
+  "source": "https://commons.wikimedia.org/wiki/File:Office_on_Violence_Against_Women_Seal.png",
+  "license": "Public domain"
+ },
+ "doj/usms": {
+  "file": "assets/seals/doj--usms.png",
+  "title": "United States Marshals Service",
+  "image": "Seal_of_the_United_States_Marshals_Service.svg",
+  "source": "https://commons.wikimedia.org/wiki/File:Seal_of_the_United_States_Marshals_Service.svg",
+  "license": "Public domain"
+ },
+ "doj/uspc": {
+  "file": "assets/seals/doj--uspc.png",
+  "title": "United States Parole Commission",
+  "image": "Seal_of_the_United_States_Parole_Commission.png",
+  "source": "https://commons.wikimedia.org/wiki/File:Seal_of_the_United_States_Parole_Commission.png",
+  "license": "Public domain"
+ },
+ "dol": {
+  "file": "assets/seals/dol.png",
+  "title": "United States Department of Labor",
+  "image": "Seal_of_the_United_States_Department_of_Labor.svg",
+  "source": "https://commons.wikimedia.org/wiki/File:Seal_of_the_United_States_Department_of_Labor.svg",
+  "license": "Public domain"
+ },
+ "dol/bls": {
+  "file": "assets/seals/dol--bls.png",
+  "title": "Bureau of Labor Statistics",
+  "image": "Bureau_of_Labor_Statistics_logo.svg",
+  "source": "https://commons.wikimedia.org/wiki/File:Bureau_of_Labor_Statistics_logo.svg",
+  "license": "Public domain"
+ },
+ "dol/msha": {
+  "file": "assets/seals/dol--msha.png",
+  "title": "Mine Safety and Health Administration",
+  "image": "MSHALogo.png",
+  "source": "https://commons.wikimedia.org/wiki/File:MSHALogo.png",
+  "license": "Public domain"
+ },
+ "dol/ofccp": {
+  "file": "assets/seals/dol--ofccp.png",
+  "title": "Office of Federal Contract Compliance Programs",
+  "image": "US-OFCCP-logo.jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:US-OFCCP-logo.jpg",
+  "license": "Public domain"
+ },
+ "dol/whd": {
+  "file": "assets/seals/dol--whd.png",
+  "title": "Wage and Hour Division",
+  "image": "DOL_WHD_logo.svg",
+  "source": "https://commons.wikimedia.org/wiki/File:DOL_WHD_logo.svg",
+  "license": "Public domain"
+ },
+ "dos": {
+  "file": "assets/seals/dos.png",
+  "title": "United States Department of State",
+  "image": "U.S._Department_of_State_official_seal.svg",
+  "source": "https://commons.wikimedia.org/wiki/File:U.S._Department_of_State_official_seal.svg",
+  "license": "Public domain"
+ },
+ "dot": {
+  "file": "assets/seals/dot.png",
+  "title": "Department of transportation",
+  "image": "United_States_Department_of_Transportation_seal.svg",
+  "source": "https://commons.wikimedia.org/wiki/File:United_States_Department_of_Transportation_seal.svg",
+  "license": "Public domain"
+ },
+ "dot/faa": {
+  "file": "assets/seals/dot--faa.png",
+  "title": "Federal Aviation Administration",
+  "image": "Seal_of_the_United_States_Federal_Aviation_Administration.svg",
+  "source": "https://commons.wikimedia.org/wiki/File:Seal_of_the_United_States_Federal_Aviation_Administration.svg",
+  "license": "Public domain"
+ },
+ "dot/fhwa": {
+  "file": "assets/seals/dot--fhwa.png",
+  "title": "Federal Highway Administration",
+  "image": "Logo_of_the_Federal_Highway_Administration.svg",
+  "source": "https://commons.wikimedia.org/wiki/File:Logo_of_the_Federal_Highway_Administration.svg",
+  "license": "Public domain"
+ },
+ "dot/fmcsa": {
+  "file": "assets/seals/dot--fmcsa.png",
+  "title": "Federal Motor Carrier Safety Administration",
+  "image": "US-FMCSA-Logo.svg",
+  "source": "https://commons.wikimedia.org/wiki/File:US-FMCSA-Logo.svg",
+  "license": "Public domain"
+ },
+ "dot/fra": {
+  "file": "assets/seals/dot--fra.png",
+  "title": "Federal Railroad Administration",
+  "image": "Logo_of_the_United_States_Federal_Railroad_Administration.svg",
+  "source": "https://commons.wikimedia.org/wiki/File:Logo_of_the_United_States_Federal_Railroad_Administration.svg",
+  "license": "Public domain"
+ },
+ "dot/gls": {
+  "file": "assets/seals/dot--gls.png",
+  "title": "Great Lakes St. Lawrence Seaway Development Corporation",
+  "image": "GLSDC_seal.svg",
+  "source": "https://commons.wikimedia.org/wiki/File:GLSDC_seal.svg",
+  "license": "Public domain"
+ },
+ "dot/marad": {
+  "file": "assets/seals/dot--marad.png",
+  "title": "United States Maritime Administration",
+  "image": "US-MaritimeAdministration-Seal.svg",
+  "source": "https://commons.wikimedia.org/wiki/File:US-MaritimeAdministration-Seal.svg",
+  "license": "Public domain"
+ },
+ "eac": {
+  "file": "assets/seals/eac.png",
+  "title": "Election Assistance Commission",
+  "image": "Seal_of_the_U.S._Election_Assistance_Commission.png",
+  "source": "https://commons.wikimedia.org/wiki/File:Seal_of_the_U.S._Election_Assistance_Commission.png",
+  "license": "Public domain"
+ },
+ "ed": {
+  "file": "assets/seals/ed.png",
+  "title": "United States Department of Education",
+  "image": "Seal_of_the_United_States_Department_of_Education.svg",
+  "source": "https://commons.wikimedia.org/wiki/File:Seal_of_the_United_States_Department_of_Education.svg",
+  "license": "Public domain"
+ },
+ "eeoc": {
+  "file": "assets/seals/eeoc.png",
+  "title": "United States Equal Employment Opportunity Commission",
+  "image": "Seal_of_the_United_States_Equal_Employment_Opportunity_Commission.svg",
+  "source": "https://commons.wikimedia.org/wiki/File:Seal_of_the_United_States_Equal_Employment_Opportunity_Commission.svg",
+  "license": "Public domain"
+ },
+ "epa": {
+  "file": "assets/seals/epa.png",
+  "title": "United States Environmental Protection Agency",
+  "image": "Seal_of_the_United_States_Environmental_Protection_Agency.svg",
+  "source": "https://commons.wikimedia.org/wiki/File:Seal_of_the_United_States_Environmental_Protection_Agency.svg",
+  "license": "Public domain"
+ },
+ "exim": {
+  "file": "assets/seals/exim.png",
+  "title": "Export\u2013Import Bank of the United States",
+  "image": "Seal_of_the_United_States_Export-Import_Bank.svg",
+  "source": "https://commons.wikimedia.org/wiki/File:Seal_of_the_United_States_Export-Import_Bank.svg",
+  "license": "Public domain"
+ },
+ "fca": {
+  "file": "assets/seals/fca.png",
+  "title": "Farm Credit Administration",
+  "image": "FCA_seal.png",
+  "source": "https://commons.wikimedia.org/wiki/File:FCA_seal.png",
+  "license": "Public domain"
+ },
+ "fcc": {
+  "file": "assets/seals/fcc.png",
+  "title": "Federal Communications Commission",
+  "image": "Seal_of_the_Federal_Communications_Commission.svg",
+  "source": "https://commons.wikimedia.org/wiki/File:Seal_of_the_Federal_Communications_Commission.svg",
+  "license": "Public domain"
+ },
+ "fdic": {
+  "file": "assets/seals/fdic.png",
+  "title": "Federal Deposit Insurance Corporation",
+  "image": "Seal_of_the_United_States_Federal_Deposit_Insurance_Corporation.svg",
+  "source": "https://commons.wikimedia.org/wiki/File:Seal_of_the_United_States_Federal_Deposit_Insurance_Corporation.svg",
+  "license": "Public domain"
+ },
+ "fec": {
+  "file": "assets/seals/fec.png",
+  "title": "Federal Election Commission",
+  "image": "Seal_of_the_United_States_Federal_Election_Commission.svg",
+  "source": "https://commons.wikimedia.org/wiki/File:Seal_of_the_United_States_Federal_Election_Commission.svg",
+  "license": "Public domain"
+ },
+ "ferc": {
+  "file": "assets/seals/ferc.png",
+  "title": "Federal Energy Regulatory Commission",
+  "image": "Seal_of_the_United_States_Federal_Energy_Regulatory_Commission.svg",
+  "source": "https://commons.wikimedia.org/wiki/File:Seal_of_the_United_States_Federal_Energy_Regulatory_Commission.svg",
+  "license": "Public domain"
+ },
+ "ffiec": {
+  "file": "assets/seals/ffiec.png",
+  "title": "Federal Financial Institutions Examination Council",
+  "image": "US-FFIEC-Logo.svg",
+  "source": "https://commons.wikimedia.org/wiki/File:US-FFIEC-Logo.svg",
+  "license": "Public domain"
+ },
+ "fhfa": {
+  "file": "assets/seals/fhfa.png",
+  "title": "Federal Housing Finance Agency",
+  "image": "Seal_of_the_United_States_Federal_Housing_Finance_Agency.svg",
+  "source": "https://commons.wikimedia.org/wiki/File:Seal_of_the_United_States_Federal_Housing_Finance_Agency.svg",
+  "license": "Public domain"
+ },
+ "flra": {
+  "file": "assets/seals/flra.png",
+  "title": "Federal Labor Relations Authority",
+  "image": "US-FLRA-Seal.svg",
+  "source": "https://commons.wikimedia.org/wiki/File:US-FLRA-Seal.svg",
+  "license": "Public domain"
+ },
+ "fmc": {
+  "file": "assets/seals/fmc.png",
+  "title": "Federal Maritime Commission",
+  "image": "Federal_Maritime_Commission_seal.svg",
+  "source": "https://commons.wikimedia.org/wiki/File:Federal_Maritime_Commission_seal.svg",
+  "license": "Public domain"
+ },
+ "fmshrc": {
+  "file": "assets/seals/fmshrc.png",
+  "title": "Federal Mine Safety and Health Review Commission",
+  "image": "Federal_Mine_Safety_and_Health_Review_Commission_seal.png",
+  "source": "https://commons.wikimedia.org/wiki/File:Federal_Mine_Safety_and_Health_Review_Commission_seal.png",
+  "license": "Public domain"
+ },
+ "frb": {
+  "file": "assets/seals/frb.png",
+  "title": "Federal Reserve Board of Governors",
+  "image": "Seal_of_the_United_States_Federal_Reserve_System.svg",
+  "source": "https://commons.wikimedia.org/wiki/File:Seal_of_the_United_States_Federal_Reserve_System.svg",
+  "license": "Public domain"
+ },
+ "frtib": {
+  "file": "assets/seals/frtib.png",
+  "title": "Federal Retirement Thrift Investment Board",
+  "image": "US-FRTIB-Seal.svg",
+  "source": "https://commons.wikimedia.org/wiki/File:US-FRTIB-Seal.svg",
+  "license": "Public domain"
+ },
+ "ftc": {
+  "file": "assets/seals/ftc.png",
+  "title": "Federal Trade Commission",
+  "image": "Seal_of_the_United_States_Federal_Trade_Commission.svg",
+  "source": "https://commons.wikimedia.org/wiki/File:Seal_of_the_United_States_Federal_Trade_Commission.svg",
+  "license": "Public domain"
+ },
+ "gsa": {
+  "file": "assets/seals/gsa.png",
+  "title": "General Services Administration",
+  "image": "Seal_of_the_General_Services_Administration.svg",
+  "source": "https://commons.wikimedia.org/wiki/File:Seal_of_the_General_Services_Administration.svg",
+  "license": "Public domain"
+ },
+ "ha": {
+  "file": "assets/seals/ha.png",
+  "title": "United States Commission for the Preservation of America's Heritage Abroad",
+  "image": "SealUnitedStatesHeritageAbroadPreservationCommission.png",
+  "source": "https://commons.wikimedia.org/wiki/File:SealUnitedStatesHeritageAbroadPreservationCommission.png",
+  "license": "Public domain"
+ },
+ "hhs": {
+  "file": "assets/seals/hhs.png",
+  "title": "United States Department of Health and Human Services",
+  "image": "US_Department_of_Health_and_Human_Services_seal.svg",
+  "source": "https://commons.wikimedia.org/wiki/File:US_Department_of_Health_and_Human_Services_seal.svg",
+  "license": "Public domain"
+ },
+ "hhs/cms": {
+  "file": "assets/seals/hhs--cms.png",
+  "title": "Centers for Medicare & Medicaid Services",
+  "image": "Centers_for_Medicare_and_Medicaid_Services_logo.svg",
+  "source": "https://commons.wikimedia.org/wiki/File:Centers_for_Medicare_and_Medicaid_Services_logo.svg",
+  "license": "Public domain"
+ },
+ "hhs/fda": {
+  "file": "assets/seals/hhs--fda.png",
+  "title": "Food and Drug Administration",
+  "image": "Seal_of_the_U.S._Food_and_Drug_Administration.png",
+  "source": "https://commons.wikimedia.org/wiki/File:Seal_of_the_U.S._Food_and_Drug_Administration.png",
+  "license": "Public domain"
+ },
+ "hhs/hrsa": {
+  "file": "assets/seals/hhs--hrsa.png",
+  "title": "Health Resources and Services Administration",
+  "image": "HRSA-Logo.png",
+  "source": "https://commons.wikimedia.org/wiki/File:HRSA-Logo.png",
+  "license": "Public domain"
+ },
+ "hhs/ihs": {
+  "file": "assets/seals/hhs--ihs.png",
+  "title": "Indian Health Service",
+  "image": "Indian_Health_Service_Logo.svg",
+  "source": "https://commons.wikimedia.org/wiki/File:Indian_Health_Service_Logo.svg",
+  "license": "Public domain"
+ },
+ "hhs/nih": {
+  "file": "assets/seals/hhs--nih.png",
+  "title": "National Institutes of Health",
+  "image": "NIH_2013_logo_vertical.svg",
+  "source": "https://commons.wikimedia.org/wiki/File:NIH_2013_logo_vertical.svg",
+  "license": "Public domain"
+ },
+ "hhs/samhsa": {
+  "file": "assets/seals/hhs--samhsa.png",
+  "title": "Substance Abuse and Mental Health Services Administration",
+  "image": "Substance_Abuse_and_Mental_Health_Services_Administration_logo_2023.svg",
+  "source": "https://commons.wikimedia.org/wiki/File:Substance_Abuse_and_Mental_Health_Services_Administration_logo_2023.svg",
+  "license": "Public domain"
+ },
+ "hud": {
+  "file": "assets/seals/hud.png",
+  "title": "United States Department of Housing and Urban Development",
+  "image": "Seal_of_the_United_States_Department_of_Housing_and_Urban_Development.svg",
+  "source": "https://commons.wikimedia.org/wiki/File:Seal_of_the_United_States_Department_of_Housing_and_Urban_Development.svg",
+  "license": "Public domain"
+ },
+ "iaf": {
+  "file": "assets/seals/iaf.png",
+  "title": "Inter-American Foundation",
+  "image": "Inter-American_Foundation_Seal_2021.png",
+  "source": "https://commons.wikimedia.org/wiki/File:Inter-American_Foundation_Seal_2021.png",
+  "license": "CC BY-SA 4.0"
+ },
+ "lsc": {
+  "file": "assets/seals/lsc.png",
+  "title": "Legal Services Corporation",
+  "image": "LSC_logo_square.jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:LSC_logo_square.jpg",
+  "license": "Public domain"
+ },
+ "mcc": {
+  "file": "assets/seals/mcc.png",
+  "title": "Millennium Challenge Corporation",
+  "image": "Seal_of_the_United_States_Millennium_Challenge_Corporation.svg",
+  "source": "https://commons.wikimedia.org/wiki/File:Seal_of_the_United_States_Millennium_Challenge_Corporation.svg",
+  "license": "Public domain"
+ },
+ "mspb": {
+  "file": "assets/seals/mspb.png",
+  "title": "United States Merit Systems Protection Board",
+  "image": "Seal_of_the_United_States_Merit_Systems_Protection_Board.svg",
+  "source": "https://commons.wikimedia.org/wiki/File:Seal_of_the_United_States_Merit_Systems_Protection_Board.svg",
+  "license": "Public domain"
+ },
+ "nara": {
+  "file": "assets/seals/nara.png",
+  "title": "National Archives and Records Administration",
+  "image": "Seal_of_the_United_States_National_Archives_and_Records_Administration.svg",
+  "source": "https://commons.wikimedia.org/wiki/File:Seal_of_the_United_States_National_Archives_and_Records_Administration.svg",
+  "license": "Public domain"
+ },
+ "nasa": {
+  "file": "assets/seals/nasa.png",
+  "title": "NASA",
+  "image": "NASA_seal.svg",
+  "source": "https://commons.wikimedia.org/wiki/File:NASA_seal.svg",
+  "license": "Public domain"
+ },
+ "ncd": {
+  "file": "assets/seals/ncd.png",
+  "title": "National Council on Disability",
+  "image": "NCD_seal.png",
+  "source": "https://commons.wikimedia.org/wiki/File:NCD_seal.png",
+  "license": "Public domain"
+ },
+ "ncpc": {
+  "file": "assets/seals/ncpc.png",
+  "title": "National Capital Planning Commission",
+  "image": "NCPC_newlogo.jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:NCPC_newlogo.jpg",
+  "license": "Public domain"
+ },
+ "ncua": {
+  "file": "assets/seals/ncua.png",
+  "title": "National Credit Union Administration",
+  "image": "NCUA_official_seal.svg",
+  "source": "https://commons.wikimedia.org/wiki/File:NCUA_official_seal.svg",
+  "license": "Public domain"
+ },
+ "nea": {
+  "file": "assets/seals/nea.png",
+  "title": "National Endowment for the Arts",
+  "image": "National_Endowment_for_the_Arts_(NEA)_Logo_2018_Square.svg",
+  "source": "https://commons.wikimedia.org/wiki/File:National_Endowment_for_the_Arts_(NEA)_Logo_2018_Square.svg",
+  "license": "Public domain"
+ },
+ "neh": {
+  "file": "assets/seals/neh.png",
+  "title": "National Endowment for the Humanities",
+  "image": "US-NEH-Seal.svg",
+  "source": "https://commons.wikimedia.org/wiki/File:US-NEH-Seal.svg",
+  "license": "Public domain"
+ },
+ "nigc": {
+  "file": "assets/seals/nigc.png",
+  "title": "National Indian Gaming Commission",
+  "image": "National_Indian_Gaming_Commission_logo.png",
+  "source": "https://commons.wikimedia.org/wiki/File:National_Indian_Gaming_Commission_logo.png",
+  "license": "Public domain"
+ },
+ "nlrb": {
+  "file": "assets/seals/nlrb.png",
+  "title": "National Labor Relations Board",
+  "image": "Seal_of_the_National_Labor_Relations_Board.svg",
+  "source": "https://commons.wikimedia.org/wiki/File:Seal_of_the_National_Labor_Relations_Board.svg",
+  "license": "Public domain"
+ },
+ "nmb": {
+  "file": "assets/seals/nmb.png",
+  "title": "National Mediation Board",
+  "image": "National_Mediation_Board_Seal.gif",
+  "source": "https://commons.wikimedia.org/wiki/File:National_Mediation_Board_Seal.gif",
+  "license": "Public domain"
+ },
+ "nrc": {
+  "file": "assets/seals/nrc.png",
+  "title": "Nuclear Regulatory Commission",
+  "image": "Seal_of_the_United_States_Nuclear_Regulatory_Commission.png",
+  "source": "https://commons.wikimedia.org/wiki/File:Seal_of_the_United_States_Nuclear_Regulatory_Commission.png",
+  "license": "Public domain"
+ },
+ "nsf": {
+  "file": "assets/seals/nsf.png",
+  "title": "National Science Foundation",
+  "image": "NSF_logo.svg",
+  "source": "https://commons.wikimedia.org/wiki/File:NSF_logo.svg",
+  "license": "Public domain"
+ },
+ "ntsb": {
+  "file": "assets/seals/ntsb.png",
+  "title": "National Transportation Safety Board",
+  "image": "Seal_of_the_United_States_National_Transportation_Safety_Board.svg",
+  "source": "https://commons.wikimedia.org/wiki/File:Seal_of_the_United_States_National_Transportation_Safety_Board.svg",
+  "license": "Public domain"
+ },
+ "odni": {
+  "file": "assets/seals/odni.png",
+  "title": "Office of the Director of National Intelligence",
+  "image": "Seal_of_the_Office_of_the_Director_of_National_Intelligence.svg",
+  "source": "https://commons.wikimedia.org/wiki/File:Seal_of_the_Office_of_the_Director_of_National_Intelligence.svg",
+  "license": "Public domain"
+ },
+ "oge": {
+  "file": "assets/seals/oge.png",
+  "title": "United States Office of Government Ethics",
+  "image": "US-OfficeOfGovernmentEthics-Logo.svg",
+  "source": "https://commons.wikimedia.org/wiki/File:US-OfficeOfGovernmentEthics-Logo.svg",
+  "license": "Public domain"
+ },
+ "omb": {
+  "file": "assets/seals/omb.png",
+  "title": "Office of Management and Budget",
+  "image": "US-OfficeOfManagementAndBudget-Seal.svg",
+  "source": "https://commons.wikimedia.org/wiki/File:US-OfficeOfManagementAndBudget-Seal.svg",
+  "license": "Public domain"
+ },
+ "oncd": {
+  "file": "assets/seals/oncd.png",
+  "title": "Office of the National Cyber Director",
+  "image": "Seal_of_the_Office_of_the_National_Cyber_Director.svg",
+  "source": "https://commons.wikimedia.org/wiki/File:Seal_of_the_Office_of_the_National_Cyber_Director.svg",
+  "license": "Public domain"
+ },
+ "ondcp": {
+  "file": "assets/seals/ondcp.png",
+  "title": "Office of National Drug Control Policy",
+  "image": "US-ONDCP-Seal.svg",
+  "source": "https://commons.wikimedia.org/wiki/File:US-ONDCP-Seal.svg",
+  "license": "Public domain"
+ },
+ "onhir": {
+  "file": "assets/seals/onhir.png",
+  "title": "Office of Navajo and Hopi Indian Relocation",
+  "image": "Office_of_Navajo_and_Hopi_Indian_Relocation_Logo.png",
+  "source": "https://commons.wikimedia.org/wiki/File:Office_of_Navajo_and_Hopi_Indian_Relocation_Logo.png",
+  "license": "Public domain"
+ },
+ "opic": {
+  "file": "assets/seals/opic.png",
+  "title": "Overseas Private Investment Corporation",
+  "image": "OPIC_logo2014_cmyk.png",
+  "source": "https://commons.wikimedia.org/wiki/File:OPIC_logo2014_cmyk.png",
+  "license": "Public domain"
+ },
+ "opm": {
+  "file": "assets/seals/opm.png",
+  "title": "United States Office of Personnel Management",
+  "image": "Seal_of_the_United_States_Office_of_Personnel_Management.svg",
+  "source": "https://commons.wikimedia.org/wiki/File:Seal_of_the_United_States_Office_of_Personnel_Management.svg",
+  "license": "Public domain"
+ },
+ "osc": {
+  "file": "assets/seals/osc.png",
+  "title": "United States Office of Special Counsel",
+  "image": "Seal_of_the_Office_of_the_Special_Counsel.svg",
+  "source": "https://commons.wikimedia.org/wiki/File:Seal_of_the_Office_of_the_Special_Counsel.svg",
+  "license": "Public domain"
+ },
+ "ostp": {
+  "file": "assets/seals/ostp.png",
+  "title": "Office of Science and Technology Policy",
+  "image": "US-OfficeOfScienceAndTechnologyPolicy-Seal.svg",
+  "source": "https://commons.wikimedia.org/wiki/File:US-OfficeOfScienceAndTechnologyPolicy-Seal.svg",
+  "license": "Public domain"
+ },
+ "pbgc": {
+  "file": "assets/seals/pbgc.png",
+  "title": "Pension Benefit Guaranty Corporation",
+  "image": "US-PensionBenefitGuarantyCorp-Logo.svg",
+  "source": "https://commons.wikimedia.org/wiki/File:US-PensionBenefitGuarantyCorp-Logo.svg",
+  "license": "Public domain"
+ },
+ "pc": {
+  "file": "assets/seals/pc.png",
+  "title": "Peace Corps",
+  "image": "Peace_corps_logo16.svg",
+  "source": "https://commons.wikimedia.org/wiki/File:Peace_corps_logo16.svg",
+  "license": "Public domain"
+ },
+ "pclob": {
+  "file": "assets/seals/pclob.png",
+  "title": "Privacy and Civil Liberties Oversight Board",
+  "image": "Privacy_and_Civil_Liberties_Oversight_Board_logo.png",
+  "source": "https://commons.wikimedia.org/wiki/File:Privacy_and_Civil_Liberties_Oversight_Board_logo.png",
+  "license": "Public domain"
+ },
+ "prc": {
+  "file": "assets/seals/prc.png",
+  "title": "Postal Regulatory Commission",
+  "image": "Seal_of_the_U.S._Postal_Regulatory_Commission.svg",
+  "source": "https://commons.wikimedia.org/wiki/File:Seal_of_the_U.S._Postal_Regulatory_Commission.svg",
+  "license": "Public domain"
+ },
+ "ratb": {
+  "file": "assets/seals/ratb.png",
+  "title": "Recovery Accountability and Transparency Board",
+  "image": "Recovery_Accountability_and_Transparency_Board_Seal_(USA).jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:Recovery_Accountability_and_Transparency_Board_Seal_(USA).jpg",
+  "license": "Public domain"
+ },
+ "sba": {
+  "file": "assets/seals/sba.png",
+  "title": "Small Business Administration",
+  "image": "Seal_of_the_United_States_Small_Business_Administration.svg",
+  "source": "https://commons.wikimedia.org/wiki/File:Seal_of_the_United_States_Small_Business_Administration.svg",
+  "license": "Public domain"
+ },
+ "sec": {
+  "file": "assets/seals/sec.png",
+  "title": "United States Securities and Exchange Commission",
+  "image": "Seal_of_the_United_States_Securities_and_Exchange_Commission.svg",
+  "source": "https://commons.wikimedia.org/wiki/File:Seal_of_the_United_States_Securities_and_Exchange_Commission.svg",
+  "license": "Public domain"
+ },
+ "sigar": {
+  "file": "assets/seals/sigar.png",
+  "title": "Special Inspector General for Afghanistan Reconstruction",
+  "image": "Seal_for_the_Special_Inspector_General_for_Afghanistan_Reconstruction.gif",
+  "source": "https://commons.wikimedia.org/wiki/File:Seal_for_the_Special_Inspector_General_for_Afghanistan_Reconstruction.gif",
+  "license": "Public domain"
+ },
+ "ssa": {
+  "file": "assets/seals/ssa.png",
+  "title": "Social Security Administration",
+  "image": "US-SocialSecurityAdmin-Seal.svg",
+  "source": "https://commons.wikimedia.org/wiki/File:US-SocialSecurityAdmin-Seal.svg",
+  "license": "Public domain"
+ },
+ "sss": {
+  "file": "assets/seals/sss.png",
+  "title": "Selective Service System",
+  "image": "Seal_of_the_Selective_Service_System.svg",
+  "source": "https://commons.wikimedia.org/wiki/File:Seal_of_the_Selective_Service_System.svg",
+  "license": "Public domain"
+ },
+ "stb": {
+  "file": "assets/seals/stb.png",
+  "title": "Surface Transportation Board",
+  "image": "US-SurfaceTransportationBoard-Seal.svg",
+  "source": "https://commons.wikimedia.org/wiki/File:US-SurfaceTransportationBoard-Seal.svg",
+  "license": "Public domain"
+ },
+ "treasury": {
+  "file": "assets/seals/treasury.png",
+  "title": "United States Department of the Treasury",
+  "image": "Seal_of_the_United_States_Department_of_the_Treasury.svg",
+  "source": "https://commons.wikimedia.org/wiki/File:Seal_of_the_United_States_Department_of_the_Treasury.svg",
+  "license": "Public domain"
+ },
+ "treasury/bep": {
+  "file": "assets/seals/treasury--bep.png",
+  "title": "Bureau of Engraving and Printing",
+  "image": "Seal_of_the_United_States_Bureau_of_Engraving_and_Printing.svg",
+  "source": "https://commons.wikimedia.org/wiki/File:Seal_of_the_United_States_Bureau_of_Engraving_and_Printing.svg",
+  "license": "Public domain"
+ },
+ "treasury/mint": {
+  "file": "assets/seals/treasury--mint.png",
+  "title": "United States Mint",
+  "image": "Seal_of_the_United_States_Mint.svg",
+  "source": "https://commons.wikimedia.org/wiki/File:Seal_of_the_United_States_Mint.svg",
+  "license": "Public domain"
+ },
+ "treasury/occ": {
+  "file": "assets/seals/treasury--occ.png",
+  "title": "Office of the Comptroller of the Currency",
+  "image": "Seal_of_the_Office_of_the_Comptroller_of_the_Currency.svg",
+  "source": "https://commons.wikimedia.org/wiki/File:Seal_of_the_Office_of_the_Comptroller_of_the_Currency.svg",
+  "license": "Public domain"
+ },
+ "treasury/tigta": {
+  "file": "assets/seals/treasury--tigta.png",
+  "title": "Treasury Inspector General for Tax Administration",
+  "image": "TIGTA_seal_from_U.S._Department_of_the_Treasury_website.gif",
+  "source": "https://commons.wikimedia.org/wiki/File:TIGTA_seal_from_U.S._Department_of_the_Treasury_website.gif",
+  "license": "Public domain"
+ },
+ "treasury/ttb": {
+  "file": "assets/seals/treasury--ttb.png",
+  "title": "Alcohol and Tobacco Tax and Trade Bureau",
+  "image": "US-AlcoholAndTobaccoTaxAndTradeBureau-Seal.svg",
+  "source": "https://commons.wikimedia.org/wiki/File:US-AlcoholAndTobaccoTaxAndTradeBureau-Seal.svg",
+  "license": "Public domain"
+ },
+ "tva": {
+  "file": "assets/seals/tva.png",
+  "title": "Tennessee Valley Authority",
+  "image": "US-TennesseeValleyAuthority-Logo.svg",
+  "source": "https://commons.wikimedia.org/wiki/File:US-TennesseeValleyAuthority-Logo.svg",
+  "license": "Public domain"
+ },
+ "usab": {
+  "file": "assets/seals/usab.png",
+  "title": "United States Access Board",
+  "image": "Seal_of_the_United_States_Access_Board.svg",
+  "source": "https://commons.wikimedia.org/wiki/File:Seal_of_the_United_States_Access_Board.svg",
+  "license": "Public domain"
+ },
+ "usadf": {
+  "file": "assets/seals/usadf.png",
+  "title": "United States African Development Foundation",
+  "image": "African_Development_Foundation_logo.svg",
+  "source": "https://commons.wikimedia.org/wiki/File:African_Development_Foundation_logo.svg",
+  "license": "Public domain"
+ },
+ "usagm": {
+  "file": "assets/seals/usagm.png",
+  "title": "United States Agency for Global Media",
+  "image": "Logo_of_the_U.S._Agency_for_Global_Media.svg",
+  "source": "https://commons.wikimedia.org/wiki/File:Logo_of_the_U.S._Agency_for_Global_Media.svg",
+  "license": "Public domain"
+ },
+ "usaid": {
+  "file": "assets/seals/usaid.png",
+  "title": "United States Agency for International Development",
+  "image": "Seal_of_the_United_States_Agency_for_International_Development.svg",
+  "source": "https://commons.wikimedia.org/wiki/File:Seal_of_the_United_States_Agency_for_International_Development.svg",
+  "license": "Public domain"
+ },
+ "usccr": {
+  "file": "assets/seals/usccr.png",
+  "title": "United States Commission on Civil Rights",
+  "image": "USCCR_Seal.png",
+  "source": "https://commons.wikimedia.org/wiki/File:USCCR_Seal.png",
+  "license": "Public domain"
+ },
+ "usda": {
+  "file": "assets/seals/usda.png",
+  "title": "United States Department of Agriculture",
+  "image": "Seal_of_the_U.S._Department_of_Agriculture.svg",
+  "source": "https://commons.wikimedia.org/wiki/File:Seal_of_the_U.S._Department_of_Agriculture.svg",
+  "license": "Public domain"
+ },
+ "usda/fs": {
+  "file": "assets/seals/usda--fs.png",
+  "title": "United States Forest Service",
+  "image": "Logo_of_the_United_States_Forest_Service.svg",
+  "source": "https://commons.wikimedia.org/wiki/File:Logo_of_the_United_States_Forest_Service.svg",
+  "license": "Public domain"
+ },
+ "usda/fsa": {
+  "file": "assets/seals/usda--fsa.png",
+  "title": "Farm Service Agency",
+  "image": "US-FarmServiceAgency-2008Logo.svg",
+  "source": "https://commons.wikimedia.org/wiki/File:US-FarmServiceAgency-2008Logo.svg",
+  "license": "Public domain"
+ },
+ "usda/rma": {
+  "file": "assets/seals/usda--rma.png",
+  "title": "Risk Management Agency",
+  "image": "US-RiskManagementAgency-Logo.svg",
+  "source": "https://commons.wikimedia.org/wiki/File:US-RiskManagementAgency-Logo.svg",
+  "license": "Public domain"
+ },
+ "usibwc": {
+  "file": "assets/seals/usibwc.png",
+  "title": "International Boundary and Water Commission",
+  "image": "Seal_of_the_International_Boundary_and_Water_Commission.png",
+  "source": "https://commons.wikimedia.org/wiki/File:Seal_of_the_International_Boundary_and_Water_Commission.png",
+  "license": "Public domain"
+ },
+ "usip": {
+  "file": "assets/seals/usip.png",
+  "title": "United States Institute of Peace",
+  "image": "United_States_Institute_of_Peace_logo.svg",
+  "source": "https://commons.wikimedia.org/wiki/File:United_States_Institute_of_Peace_logo.svg",
+  "license": "Public domain"
+ },
+ "usps": {
+  "file": "assets/seals/usps.png",
+  "title": "United States Postal Service",
+  "image": "USPS_-_Color_Logo.svg",
+  "source": "https://commons.wikimedia.org/wiki/File:USPS_-_Color_Logo.svg",
+  "license": "Public domain"
+ },
+ "usps/pis": {
+  "file": "assets/seals/usps--pis.png",
+  "title": "United States Postal Inspection Service",
+  "image": "United_States_Postal_Inspection_Service_logo.svg",
+  "source": "https://commons.wikimedia.org/wiki/File:United_States_Postal_Inspection_Service_logo.svg",
+  "license": "Public domain"
+ },
+ "usrrb": {
+  "file": "assets/seals/usrrb.png",
+  "title": "Railroad Retirement Board",
+  "image": "US_Railroad_Retirement_Board_seal.svg",
+  "source": "https://commons.wikimedia.org/wiki/File:US_Railroad_Retirement_Board_seal.svg",
+  "license": "Public domain"
+ },
+ "ustda": {
+  "file": "assets/seals/ustda.png",
+  "title": "United States Trade and Development Agency",
+  "image": "Logo_USTDA_color_RGB.png",
+  "source": "https://commons.wikimedia.org/wiki/File:Logo_USTDA_color_RGB.png",
+  "license": "Public domain"
+ },
+ "ustr": {
+  "file": "assets/seals/ustr.png",
+  "title": "Office of the United States Trade Representative",
+  "image": "US-TradeRepresentative-Seal.svg",
+  "source": "https://commons.wikimedia.org/wiki/File:US-TradeRepresentative-Seal.svg",
+  "license": "Public domain"
+ },
+ "va": {
+  "file": "assets/seals/va.png",
+  "title": "United States Department of Veterans Affairs",
+  "image": "Seal_of_the_U.S._Department_of_Veterans_Affairs.svg",
+  "source": "https://commons.wikimedia.org/wiki/File:Seal_of_the_U.S._Department_of_Veterans_Affairs.svg",
+  "license": "Public domain"
+ }
+}

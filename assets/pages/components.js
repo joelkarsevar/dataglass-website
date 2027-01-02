@@ -1,66 +1,48 @@
-/* components.html page script. Moved out of the HTML so the Content-Security-Policy does not need 'unsafe-inline'. Loaded with ?v= cache-busting. */
-            (function() {
-                Explorer.initChrome('components');
-                let allRows = [];
-                let sortKey = 'cost';
-                let sortDir = -1;
+/* components.html page script (rebuilt Dec 31, 2026): pick a parent agency and a year, see how
+   its requests split across its components (treemap) and open any component's own page.
+   Choice kept in the URL (?a=doj&y=2025). Loaded with ?v= cache-busting. */
+(function () {
+    Explorer.initChrome('components');
+    const esc = Explorer.esc;
+    const $ = id => document.getElementById(id);
+    const params = new URLSearchParams(location.search);
+    let current = null;
 
-                function render() {
-                    const show = document.getElementById('comp-show-select').value;
-                    const q = document.getElementById('comp-search-input').value.trim().toLowerCase();
-                    let rows = allRows.filter(r => show === 'both' || r.level === show);
-                    if (q) {
-                        rows = rows.filter(r => (r.name||'').toLowerCase().includes(q) || (r.abbrev||'').toLowerCase().includes(q) || (r.parent_abbrev||'').toLowerCase().includes(q));
-                    }
-                    rows = rows.slice().sort((a,b) => {
-                        const av = a[sortKey], bv = b[sortKey];
-                        if (av === null || av === undefined) return 1;
-                        if (bv === null || bv === undefined) return -1;
-                        if (typeof av === 'string') return av.localeCompare(bv) * sortDir;
-                        return (av - bv) * sortDir;
-                    });
+    function years(data) {
+        const ys = new Set();
+        Object.values(data.components).forEach(c => c.years.forEach(y => ys.add(y.year)));
+        return [...ys].sort((a, b) => b - a);
+    }
+    function show(slug, wantYear) {
+        Explorer.loadComponents(slug).then(data => {
+            if (!data) { $('cmpn-block').innerHTML = '<p class="ex-cb-empty">This agency does not report components separately.</p>'; return; }
+            current = data;
+            const ys = years(data);
+            $('cmpn-year').innerHTML = ys.map(y => `<option value="${y}">FY${y}</option>`).join('');
+            const y = wantYear && ys.includes(+wantYear) ? +wantYear : ys[0];
+            $('cmpn-year').value = y;
+            draw();
+        });
+    }
+    function draw() {
+        const y = $('cmpn-year').value;
+        $('cmpn-title').textContent = 'Inside the ' + current.parent.agency;
+        Explorer.componentBlock($('cmpn-block'), current, y);
+        history.replaceState(null, '', location.pathname + '?a=' + encodeURIComponent(current.parent.slug) + '&y=' + y);
+    }
 
-                    document.getElementById('comp-count-note').textContent = `${rows.length} of ${allRows.filter(r => show==='both'||r.level===show).length} shown`;
+    Promise.all([Explorer.loadAgencyDetail(), fetch('data/components.json').then(r => r.json())]).then(([detail, comp]) => {
+        // Agencies with two or more components in the latest year, busiest first.
+        const counts = {};
+        comp.rows.filter(r => r.level === 'component').forEach(r => { counts[r.slug] = (counts[r.slug] || 0) + 1; });
+        const parents = comp.rows.filter(r => r.level === 'agency' && counts[r.slug] >= 2 && detail[r.slug]).sort((a, b) => b.received - a.received);
+        $('cmpn-agency').innerHTML = parents.map(p => `<option value="${esc(p.slug)}">${esc(p.name)} (${counts[p.slug]})</option>`).join('');
+        const want = params.get('a');
+        const start = parents.some(p => p.slug === want) ? want : (parents.some(p => p.slug === 'doj') ? 'doj' : parents[0].slug);
+        $('cmpn-agency').value = start;
+        show(start, params.get('y'));
+    }).catch(() => { $('cmpn-block').innerHTML = '<p class="ex-cb-empty">The component data could not be loaded. Refresh the page to try again.</p>'; });
 
-                    const tbody = document.getElementById('comp-tbody');
-                    if (!rows.length) {
-                        tbody.innerHTML = '<tr><td colspan="8" class="loading-msg">No matches.</td></tr>';
-                        return;
-                    }
-                    tbody.innerHTML = rows.slice(0, 300).map(r => `
-                        <tr>
-                            <td><a href="agency.html?a=${encodeURIComponent(r.slug || '')}" title="${Explorer.esc(r.parent_name||'')}" style="color:#1B365D;text-decoration:none;font-weight:600;">${Explorer.esc(r.parent_abbrev||'-')}</a></td>
-                            <td>${Explorer.esc(r.name)}${r.level==='agency' ? ' <span style=\'color:#999;font-size:0.85em;\'>(agency total)</span>' : ''}</td>
-                            <td>${Explorer.fmtNum(r.received)}</td>
-                            <td>${Explorer.fmtNum(r.processed)}</td>
-                            <td>${Explorer.fmtNum(r.backlog)}</td>
-                            <td>${r.grant_rate !== null && r.grant_rate !== undefined ? r.grant_rate.toFixed(1)+'%' : '-'}</td>
-                            <td>${r.simple_median !== null && r.simple_median !== undefined ? r.simple_median+'d' : '-'}</td>
-                            <td>${Explorer.fmtCurrency(r.cost)}</td>
-                        </tr>
-                    `).join('');
-                    if (rows.length > 300) {
-                        tbody.innerHTML += `<tr><td colspan="8" class="loading-msg">Showing first 300 of ${rows.length} matches. Refine your search to narrow further.</td></tr>`;
-                    }
-                }
-
-                document.querySelectorAll('#comp-table thead th[data-key]').forEach(th => {
-                    th.addEventListener('click', () => {
-                        const key = th.dataset.key;
-                        if (sortKey === key) { sortDir *= -1; } else { sortKey = key; sortDir = (key === 'name' || key === 'parent_abbrev') ? 1 : -1; }
-                        document.querySelectorAll('#comp-table thead th').forEach(x => x.classList.remove('sorted'));
-                        th.classList.add('sorted');
-                        render();
-                    });
-                });
-
-                document.getElementById('comp-show-select').addEventListener('change', render);
-                document.getElementById('comp-search-input').addEventListener('input', render);
-
-                fetch('data/components.json').then(r => r.json()).then(data => {
-                    allRows = data.rows;
-                    document.getElementById('comp-year-label').textContent = data.year;
-                    render();
-                });
-            })();
-            
+    $('cmpn-agency').addEventListener('change', e => show(e.target.value, $('cmpn-year').value));
+    $('cmpn-year').addEventListener('change', draw);
+})();

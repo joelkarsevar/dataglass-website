@@ -1,0 +1,55 @@
+{
+ "block": [
+  "nasa/afrc",
+  "nasa/arc",
+  "nasa/grc",
+  "nasa/jsc",
+  "nasa/ksc",
+  "nasa/larc",
+  "nasa/msfc",
+  "nasa/ssc",
+  "usda/fns",
+  "usda/fsis",
+  "doj/crs",
+  "dhs/fema"
+ ],
+ "titles": {
+  "nasa": "NASA",
+  "frb": "Federal Reserve Board of Governors",
+  "fomc": "Federal Open Market Committee",
+  "usitc": "United States International Trade Commission",
+  "imls": "Institute of Museum and Library Services",
+  "cncs": "AmeriCorps",
+  "fmcs": "Federal Mediation and Conciliation Service",
+  "oshrc": "Occupational Safety and Health Review Commission",
+  "cigie": "Council of the Inspectors General on Integrity and Efficiency",
+  "mmc": "Marine Mammal Commission",
+  "pt": "Presidio Trust",
+  "usich": "United States Interagency Council on Homelessness",
+  "nwtrb": "Nuclear Waste Technical Review Board",
+  "nrpc": "Amtrak"
+ },
+ "manual": {
+  "csosa": {
+   "file": "assets/seals/csosa.png",
+   "title": "Court Services and Offender Supervision Agency",
+   "image": "image-7-edited-1.png",
+   "source": "https://blog.umd.edu/ccjsusg/2026/07/10/community-supervision-officer-court-services-and-offender-supervision-agency/",
+   "license": "U.S. government work, high-resolution copy from the University of Maryland CCJS blog"
+  },
+  "usip": {
+   "file": "assets/seals/usip.png",
+   "title": "United States Institute of Peace",
+   "image": "United_States_Institute_of_Peace_logo.svg",
+   "source": "https://commons.wikimedia.org/wiki/File:United_States_Institute_of_Peace_logo.svg",
+   "license": "Public domain"
+  },
+  "usps": {
+   "file": "assets/seals/usps.png",
+   "title": "United States Postal Service",
+   "image": "USPS_-_Color_Logo.svg",
+   "source": "https://commons.wikimedia.org/wiki/File:USPS_-_Color_Logo.svg",
+   "license": "Public domain"
+  }
+ }
+}

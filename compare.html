@@ -7,9 +7,9 @@
     <title>Compare FOIA Agencies - Data Glass LLC</title>
     <link rel="icon" type="image/svg+xml" href="dataglass-favicon.svg">
     <link rel="stylesheet" href="site.css?v=2026-12-30a">
-    <link rel="stylesheet" href="assets/explore.css?v=2026-12-31f">
+    <link rel="stylesheet" href="assets/explore.css?v=2027-01-01d">
     <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.5.1/chart.umd.min.js" integrity="sha512-WoViKhKD4qI2WruSZqv9+kvM4WfFhUMQCLN4QlDTt5aU56fLQy2gYoxWIqlEnXqJy/+Ac5q/hk1oWfqnMDhwMA==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
-    <script src="assets/explore.js?v=2026-12-31c"></script>
+    <script src="assets/explore.js?v=2027-01-01b"></script>
     
 </head>
 <body>
@@ -41,7 +41,6 @@
         <section class="explorer-hero">
             <div class="explorer-hero-inner">
                 <h1>Compare Agencies</h1>
-                <p>Put up to four agencies side by side across the same metrics and scoring categories.</p>
             </div>
         </section>
     <div class="explorer-tabbar-wrap">
@@ -60,37 +59,54 @@
         </div>
     </div>
 
-        <div class="explorer-body">
+        <div class="explorer-body cmp">
 
-            <div class="explorer-controls">
-                <span class="explorer-select-label">Fiscal Year</span>
-                <select id="cmp-year-select" class="explorer-select"></select>
+            <section class="cmp-bar" aria-label="Choose agencies">
+                <div class="cmp-add">
+                    <label for="cmp-search" class="cmp-lbl">Add an agency <span id="cmp-count" class="cmp-count"></span></label>
+                    <div class="cmp-combo">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#6B7A90" stroke-width="2.2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                        <input id="cmp-search" type="text" role="combobox" aria-expanded="false" aria-controls="cmp-suggest" aria-autocomplete="list" autocomplete="off" placeholder="Type a name or abbreviation, e.g. EPA">
+                        <ul id="cmp-suggest" class="cmp-suggest" role="listbox" hidden></ul>
+                    </div>
+                    <div class="cmp-presets" id="cmp-presets"></div>
+                </div>
+                <div class="cmp-year">
+                    <label for="cmp-year-select" class="cmp-lbl">Fiscal year</label>
+                    <select id="cmp-year-select" class="explorer-select"></select>
+                </div>
+            </section>
+
+            <section class="cmp-table-sec">
+                <div class="cmp-table-head">
+                    <p class="cmp-note">Figures as each agency reported them for the fiscal year.</p>
+                    <button type="button" id="cmp-copy" class="cmp-copy">Copy link to this comparison</button>
+                </div>
+                <div class="cmp-table-wrap">
+                    <table class="cmp-table" id="cmp-table">
+                        <thead><tr id="cmp-thead"></tr></thead>
+                        <tbody id="cmp-tbody"><tr><td class="loading-msg">Loading agencies...</td></tr></tbody>
+                    </table>
+                </div>
+            </section>
+
+            <section class="chart-panel cmp-trend">
+                <div class="cmp-trend-head">
+                    <h3 id="cmp-trend-title">Over time</h3>
+                    <div class="cmp-mgroups" id="cmp-mgroups" role="group" aria-label="Group of measures"></div>
+                </div>
+                <div class="cmp-metrics" id="cmp-metrics" role="group" aria-label="Measure to show over time"></div>
+                <div id="cmp-time-legend"></div>
+                <div class="chart-canvas-wrap cmp-time-wrap"><canvas id="cmp-time"></canvas></div>
+                <p class="cmp-chart-note" id="cmp-trend-note"></p>
+            </section>
+
+            <div class="ov-end">
+                <p class="ov-source">Source: United States Department of Justice, Annual FOIA Reports, as reported by each agency. The Data Glass score is this site's own summary of those figures, not an official government rating; see the methodology for how it is built. Staff figures are not shown because they have not been verified.</p>
+                <a href="methodology.html" class="ov-link-btn">Data Glass score methodology</a>
             </div>
 
-            <div class="agency-picker" id="agency-chips"></div>
-
-            <div class="agency-add">
-                <input id="agency-search-input" type="text" class="agency-search-input" placeholder="Search agency...">
-                <select id="agency-add-select"><option>Loading agencies...</option></select>
-                <button id="agency-add-btn">+ Add Agency</button>
-            </div>
-
-            <div style="height:28px;"></div>
-
-            <div class="data-table-wrap" style="margin-bottom:28px;">
-                <table class="data-table" id="compare-table">
-                    <thead><tr id="compare-thead-row"><th>Metric</th></tr></thead>
-                    <tbody id="compare-tbody"><tr><td class="loading-msg">Pick agencies above to compare.</td></tr></tbody>
-                </table>
-            </div>
-
-            <div class="chart-panel">
-                <h3>Score Breakdown</h3>
-                <div class="chart-sub">By methodology category, selected agencies</div>
-                <div class="chart-canvas-wrap tall"><canvas id="chart-cmp-radar"></canvas></div>
-            </div>
-
-            <script src="assets/pages/compare.js?v=2026-12-31a"></script>
+            <script src="assets/pages/compare.js?v=2027-01-01b"></script>
 
         </div>
     </main>

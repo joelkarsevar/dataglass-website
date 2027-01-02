@@ -4,6 +4,7 @@
 (function() {
     const params = new URLSearchParams(window.location.search);
     const slug = params.get('a');
+    const compSlug = params.get('c'); // component page: agency.html?a=doj&c=fbi
 
     const DISP_LABELS = {
         full_grants: 'Full Grant', partial_grants: 'Partial Grant', full_denials: 'Full Denial (Exemption)',
@@ -194,7 +195,24 @@
         ]}, options: opt });
     }
 
-    function renderComponents(a, latest) {
+    // Parent agency: treemap of its components (Explorer.componentBlock). Component page: links to
+    // the other components of the same parent.
+    function renderComponents(a, latest, compData, comp) {
+        const panel = document.getElementById('panel-components');
+        const esc = Explorer.esc;
+        if (comp) {
+            const others = Object.values(compData.components).filter(c => c.slug !== comp.slug && c.years.some(y => y.year === latest.year))
+                .sort((x, y) => ((y.years.find(r => r.year === latest.year) || {}).received || 0) - ((x.years.find(r => r.year === latest.year) || {}).received || 0));
+            panel.innerHTML = `<div class="agency-card"><h4>Other components of the ${esc(compData.parent.agency)}, FY${latest.year}</h4>
+                <div class="sub"><a href="agency.html?a=${encodeURIComponent(compData.parent.slug)}">Open the ${esc(compData.parent.agency)} profile</a> or <a href="components.html?a=${encodeURIComponent(compData.parent.slug)}">see all its components</a>.</div>
+                <div class="component-chip-grid">${others.map(c => `<a class="component-chip" href="agency.html?a=${encodeURIComponent(compData.parent.slug)}&c=${encodeURIComponent(c.slug)}">${esc(c.name)}</a>`).join('') || '<span class="sub">No other components reported.</span>'}</div></div>`;
+            return;
+        }
+        if (compData && Object.values(compData.components).some(c => c.years.some(y => y.year === latest.year))) {
+            panel.innerHTML = `<div class="agency-card"><h4>Inside the ${esc(a.agency)}, FY${latest.year}</h4><div class="ex-cb"></div></div>`;
+            Explorer.componentBlock(panel.querySelector('.ex-cb'), compData, latest.year);
+            return;
+        }
         const chips = (latest.components||[]).map(c => `<span class="component-chip">${Explorer.esc(c)}</span>`).join('');
         document.getElementById('panel-components').innerHTML = `
             <div class="agency-card">
@@ -317,21 +335,80 @@
                 root.querySelector('.agency-not-found span').textContent = `No data found for "${slug}".`;
                 return;
             }
+            Explorer.loadComponents(slug).then(compData => {
+                if (compSlug) {
+                    const comp = compData && Object.prototype.hasOwnProperty.call(compData.components, compSlug) ? compData.components[compSlug] : null;
+                    if (!comp || !comp.years.length) {
+                        const root = document.getElementById('agency-root');
+                        root.innerHTML = '<div class="agency-not-found"><span></span> <a href="components.html">Browse components</a></div>';
+                        root.querySelector('.agency-not-found span').textContent = `No component "${compSlug}" found for this agency.`;
+                        return;
+                    }
+                    renderAll({ agency: comp.name, abbrev: comp.abbrev, years: comp.years }, compData, comp);
+                } else {
+                    renderAll(a, compData, null);
+                }
+            });
+        }).catch(err => {
+            document.getElementById('agency-root').innerHTML = '<div class="agency-not-found">Could not load agency data.</div>';
+            console.error(err);
+        });
+    }
+
+    // Agency seal from data/seals.json (scripts/fetch_seals.py); a component without its own seal
+    // shows its parent's. Shown only to identify the reporting agency; the note under the page says so.
+    function showSeal(a, compData, comp) {
+        fetch('data/seals.json').then(r => r.ok ? r.json() : {}).then(seals => {
+            const own = comp ? seals[slug + '/' + comp.slug] : seals[slug];
+            const seal = own || seals[slug];
+            if (!seal || !/^assets\/seals\/[a-z0-9-]+\.png$/.test(seal.file)) return;
+            const badge = document.getElementById('agency-badge');
+            const img = document.createElement('img');
+            img.src = seal.file;
+            img.alt = 'Seal of the ' + (own ? a.agency : (compData ? compData.parent.agency : a.agency));
+            img.width = 64; img.height = 64;
+            badge.textContent = '';
+            badge.classList.add('has-seal');
+            badge.appendChild(img);
+            const note = document.getElementById('agency-source');
+            if (note) note.textContent += ' The seal is shown only to identify the agency that reported these figures. Data Glass is independent and is not affiliated with or endorsed by any government agency. Seal image: ' + (/^https:\/\/commons\.wikimedia\.org\//.test(seal.source || '') ? 'Wikimedia Commons (' + seal.license + ')' : seal.license) + '.';
+        }).catch(() => {});
+    }
+
+    function renderAll(a, compData, comp) {
             const latest = a.years[a.years.length - 1];
             const prior = a.years.length > 1 ? a.years[a.years.length - 2] : null;
             renderHeader(a, latest, prior);
+            showSeal(a, compData, comp);
+            if (comp) {
+                // Component page: say which agency it belongs to, with a link back (built with DOM, no HTML strings).
+                const sub = document.getElementById('agency-subtitle');
+                sub.textContent = 'Component of the ';
+                const link = document.createElement('a');
+                link.href = 'agency.html?a=' + encodeURIComponent(compData.parent.slug);
+                link.textContent = compData.parent.agency;
+                sub.appendChild(link);
+                document.title = a.agency + ' (' + (compData.parent.abbrev || compData.parent.agency) + ') - FOIA Data Explorer';
+                const tab = document.querySelector('.agency-subtab[data-subtab="components"]');
+                if (tab) tab.textContent = 'Other components';
+            }
+            // Recognition awards this agency has won, newest first, with a trophy each.
+            if (!comp) Explorer.loadAwards().then(aw => {
+                const won = Explorer.awardsFor(aw, a.agency);
+                if (!won.length) return;
+                const line = document.createElement('div');
+                line.className = 'ex-awards-line';
+                line.innerHTML = won.slice(0, 6).map(w => `<span class="ex-award-tag">${Explorer.trophy(w.label + ', FY' + w.year)}${Explorer.esc(w.label)} FY${w.year}</span>`).join('') + (won.length > 6 ? `<span class="ex-award-tag">and ${won.length - 6} more</span>` : '');
+                document.getElementById('agency-subtitle').insertAdjacentElement('afterend', line);
+            }).catch(() => {});
             renderOverview(latest);
             renderOverTime(a);
-            renderComponents(a, latest);
+            renderComponents(a, latest, compData, comp);
             renderDisposition(latest);
             renderExemptions(latest);
             renderBacklog(a, latest);
             renderCost(a, latest);
             renderAppeals(a, latest);
-        }).catch(err => {
-            document.getElementById('agency-root').innerHTML = '<div class="agency-not-found">Could not load agency data.</div>';
-            console.error(err);
-        });
     }
 
     document.addEventListener('DOMContentLoaded', init);

@@ -28,11 +28,14 @@
     const sizeRange = s => { const m = /\((.*)\)/.exec(s); if (!m) return ''; const v = m[1].replace(/K/g, ',000').replace('2.5,000', '2,500');
         return v.endsWith('+') ? `${v.slice(0, -1)} or more requests` : `${v.replace('-', ' to ')} requests`; };
 
-    let all = [], awards = {}, slugs = {}, lb = {};
+    let all = [], awards = {}, slugs = {};
     let year, cur = [], prevMap = {}, sorted = [], groups = [];
     let swarm, busyChart, movesChart, picked = null;
     let sortKey = 'total_score', sortDir = -1;
 
+    // Trophy after an agency that won any award in the selected year.
+    const won = agency => Explorer.awardsFor(awards, agency, year);
+    const cup = agency => { const w = won(agency); return w.length ? Explorer.trophy(w.map(x => x.label).join(', ') + ', FY' + year) : ''; };
     function link(agency, abbrev, label) {
         const slug = slugs[agency] || slugs[abbrev];
         return slug ? `<a href="agency.html?a=${encodeURIComponent(slug)}" title="${esc(agency)}">${esc(label)}</a>` : `<span title="${esc(agency)}">${esc(label)}</span>`;
@@ -71,6 +74,13 @@
         swarm = new Chart(document.getElementById('rk-swarm'), { type: 'bubble', data: { datasets: [{ data: pts, backgroundColor: colors(), borderColor: 'rgba(27,54,93,0.45)', borderWidth: 1 }] }, options: o });
         // The selected agency's dot is raspberry and at least 8px, so small agencies are easy to find.
         swarm.$recolor = () => { pts.forEach(p => { p.r = p.a.agency === picked ? Math.max(p.base, 8 * scale + 2) : p.base; }); swarm.data.datasets[0].backgroundColor = colors(); swarm.update('none'); };
+        // Key for dot size: radius grows with the square root of requests received, so a dot's
+        // area is roughly in proportion to its volume.
+        const keyR = v => (3 + Math.sqrt(v) / 55) * scale;
+        set('rk-sizekey', '<span class="rk-sk-label">Dot size shows requests received:</span>' + [1000, 100000, 1000000].map(v => {
+            const r = keyR(v), d = Math.ceil(r * 2 + 2);
+            return `<span class="rk-sk-item"><svg width="${d}" height="${d}" aria-hidden="true"><circle cx="${d / 2}" cy="${d / 2}" r="${r}" fill="rgba(91,138,196,0.55)" stroke="rgba(27,54,93,0.45)"/></svg>${v >= 1e6 ? '1 million' : n(v)}</span>`;
+        }).join(''));
         const sel = document.getElementById('rk-pick');
         sel.innerHTML = [...cur].sort((a, b) => a.agency.localeCompare(b.agency)).map(r => `<option value="${esc(r.agency)}">${esc(r.agency)}</option>`).join('');
     }
@@ -81,7 +91,9 @@
         picked = r.agency;
         document.getElementById('rk-pick').value = r.agency;
         const p = prevMap[r.agency], rank = sorted.indexOf(r) + 1;
-        set('rk-name', link(r.agency, r.abbrev, r.agency));
+        set('rk-name', link(r.agency, r.abbrev, r.agency) + cup(r.agency));
+        const w = won(r.agency);
+        set('rk-awardline', w.length ? w.map(x => `<span class="ex-award-tag">${Explorer.trophy(x.label)}${esc(x.label)}, FY${year}</span>`).join('') : '');
         set('rk-meta', `${esc(sizeShort(r.size_category || ''))}, ${n(r.requests_received)} requests received, ranked ${rank} of ${cur.length}`);
         set('rk-total', `${r.total_score.toFixed(1)} <small>of 100${p ? `, ${r.total_score >= p.total_score ? 'up' : 'down'} ${Math.abs(r.total_score - p.total_score).toFixed(1)} from FY${year - 1}` : ''}</small>`);
         set('rk-rows', CATS.map(c => { const v = c.f(r) || 0;
@@ -102,14 +114,14 @@
             const names = c.list.length > 3
                 ? `<p class="rk-aw-name">${c.list.length} agencies tied</p><p class="rk-aw-tie">${c.list.map(w => link(w.agency, w.abbrev, w.abbrev || w.agency)).join(', ')}</p>`
                 : c.list.map(w => `<p class="rk-aw-name">${link(w.agency, w.abbrev, w.agency)}</p>`).join('');
-            return `<div class="rk-aw"><div class="rk-aw-k">${c.k}</div>${names}<div class="rk-aw-v">${esc(c.v(c.list[0]))}</div></div>`;
+            return `<div class="rk-aw"><div class="rk-aw-k">${Explorer.trophy(c.k)}${c.k}</div>${names}<div class="rk-aw-v">${esc(c.v(c.list[0]))}</div></div>`;
         }).join(''));
 
         set('rk-peers-p', `Agencies are compared with others of similar size, by requests received, because an agency answering a few dozen requests and a department answering hundreds of thousands face different work.`);
         set('rk-peers', groups.slice().reverse().map(g => {
             const rows = sorted.filter(r => r.size_category === g);
             return `<div class="rk-peer"><h4>${esc(sizeShort(g))}</h4><div class="rk-sz">${esc(sizeRange(g))}, ${rows.length} agencies</div><ol>` +
-                rows.slice(0, 5).map(r => `<li><span class="rk-pn">${link(r.agency, r.abbrev, r.agency)}</span><b>${r.total_score.toFixed(1)}</b><span class="rk-pb"><span style="width:${r.total_score}%"></span></span></li>`).join('') + '</ol></div>';
+                rows.slice(0, 5).map(r => `<li><span class="rk-pn">${link(r.agency, r.abbrev, r.agency)}${cup(r.agency)}</span><b>${r.total_score.toFixed(1)}</b><span class="rk-pb"><span style="width:${r.total_score}%"></span></span></li>`).join('') + '</ol></div>';
         }).join(''));
     }
 
@@ -143,34 +155,24 @@
         const mv = [...moves.slice(0, 5), ...moves.slice(-5)], up = moves[0], dn = moves[moves.length - 1];
         const smallShare = Math.round(100 * mv.filter(m => (m.r.requests_received || 0) <= 500).length / mv.length);
         set('rk-moves-p', `${esc(up.r.agency)} gained the most, ${up.d.toFixed(1)} points (${prevMap[up.r.agency].total_score.toFixed(1)} in FY${year - 1} to ${up.r.total_score.toFixed(1)} in FY${year}). ${esc(dn.r.agency)} fell the most, ${Math.abs(dn.d).toFixed(1)} points.${smallShare >= 60 ? ' Most of the biggest swings are at small agencies, where a handful of requests can move a score a long way.' : ''}`);
+        // Dumbbell: a grey dot for last year's score, a colored dot for this year's, joined by a
+        // line, on the same 0 to 100 scale as the rest of the page.
+        const labels = mv.map(m => m.r.abbrev || m.r.agency);
+        const col = mv.map(m => m.d > 0 ? MC.grant : MC.backlog);
+        document.querySelector('.rk-moves-wrap').style.height = (mv.length * 34 + 60) + 'px';
         const o = base(); o.indexAxis = 'y';
-        o.scales.x = { ticks: TICK, grid: { color: c => c.tick.value === 0 ? '#9AA7B8' : '#EEF1F5' } };
+        o.scales.x = { min: 0, max: 100, ticks: TICK, grid: { color: '#EEF1F5' }, title: { display: true, text: 'Score out of 100', color: '#4A5568', font: { size: 12.5, weight: '600' } } };
         o.scales.y = { grid: { display: false }, ticks: TICK };
-        o.plugins.tooltip = Object.assign({}, o.plugins.tooltip, { callbacks: { title: it => mv[it[0].dataIndex].r.agency, label: c => ` ${prevMap[mv[c.dataIndex].r.agency].total_score.toFixed(1)} to ${mv[c.dataIndex].r.total_score.toFixed(1)} (${c.parsed.x > 0 ? '+' : ''}${c.parsed.x.toFixed(1)})` } });
+        o.plugins.tooltip = Object.assign({}, o.plugins.tooltip, { filter: it => it.datasetIndex === 2, callbacks: { title: it => mv[it[0].dataIndex].r.agency,
+            label: c => { const m = mv[c.dataIndex]; return ` FY${year - 1}: ${prevMap[m.r.agency].total_score.toFixed(1)}, FY${year}: ${m.r.total_score.toFixed(1)} (${m.d > 0 ? '+' : ''}${m.d.toFixed(1)})`; } } });
         if (movesChart) movesChart.destroy();
-        movesChart = new Chart(document.getElementById('rk-moves-chart'), { type: 'bar',
-            data: { labels: mv.map(m => m.r.abbrev || m.r.agency), datasets: [{ data: mv.map(m => +m.d.toFixed(1)), backgroundColor: mv.map(m => m.d > 0 ? MC.grant : MC.backlog), borderRadius: 3, maxBarThickness: 18 }] }, options: o });
-    }
-
-    // ---------- Who leads on one measure ----------
-    // A median of 0 days is treated as missing (it is how blank values came through), so it
-    // cannot top "fastest". Agencies under 150 requests are left out so a handful of requests
-    // cannot top a list.
-    const FLOOR = 150;
-    const QS = [
-        { k: 'Fastest simple requests', f: r => r.simple_median > 0 ? r.simple_median : null, fmt: v => `${v} ${v === 1 ? "day" : "days"} median`, dir: 1 },
-        { k: 'Most records released', f: r => r.grant_rate, fmt: v => `${v.toFixed(1)}% got records`, dir: -1 },
-        { k: 'Fewest full denials', f: r => r.full_denial_rate, fmt: v => `${v.toFixed(1)}% fully denied`, dir: 1 },
-        { k: 'Lowest cost per request', f: r => r.cost_per_request > 0 ? r.cost_per_request : null, fmt: v => Explorer.fmtCurrency(v), dir: 1 }
-    ];
-    let qi = 0;
-    function renderQ() {
-        set('rk-qs', QS.map((q, i) => `<button type="button" class="rk-qb${i === qi ? ' on' : ''}" data-i="${i}">${q.k}</button>`).join(''));
-        document.querySelectorAll('.rk-qb').forEach(b => b.addEventListener('click', () => { qi = +b.dataset.i; renderQ(); }));
-        const q = QS[qi], rows = (lb[year] || []).filter(r => (r.received || 0) >= FLOOR && q.f(r) !== null && q.f(r) !== undefined);
-        set('rk-q-note', `Agencies that received at least ${FLOOR} requests in FY${year} (${rows.length} agencies).`);
-        set('rk-q-list', rows.sort((a, b) => q.dir * (q.f(a) - q.f(b))).slice(0, 5).map(r =>
-            `<li><span class="rk-pn">${link(r.agency, r.abbrev, r.agency)}</span><b>${esc(q.fmt(q.f(r)))}</b></li>`).join('') || '<li>Not enough data for this year.</li>');
+        movesChart = new Chart(document.getElementById('rk-moves-chart'), { type: 'bar', data: { labels, datasets: [
+            { type: 'bar', data: mv.map(m => [prevMap[m.r.agency].total_score, m.r.total_score]), backgroundColor: col.map(c => c + '66'), barThickness: 4, borderSkipped: false },
+            { type: 'line', showLine: false, data: mv.map(m => prevMap[m.r.agency].total_score), pointRadius: 6, pointHoverRadius: 6, pointBackgroundColor: '#fff', pointBorderColor: '#8A96A8', pointBorderWidth: 2 },
+            { type: 'line', showLine: false, data: mv.map(m => m.r.total_score), pointRadius: 7, pointHoverRadius: 8, pointBackgroundColor: col, pointBorderColor: col } ] }, options: o });
+        const lg = document.getElementById('rk-moves-legend');
+        if (!lg) document.querySelector('.rk-moves-wrap').insertAdjacentHTML('beforebegin', `<div id="rk-moves-legend">${Explorer.legendHtml([{ label: 'FY' + (year - 1) + ' score', color: '#8A96A8', type: 'ring' }, { label: 'Gained points', color: MC.grant, type: 'dot' }, { label: 'Lost points', color: MC.backlog, type: 'dot' }], true)}</div>`);
+        else lg.innerHTML = Explorer.legendHtml([{ label: 'FY' + (year - 1) + ' score', color: '#8A96A8', type: 'ring' }, { label: 'Gained points', color: MC.grant, type: 'dot' }, { label: 'Lost points', color: MC.backlog, type: 'dot' }], true);
     }
 
     // ---------- Table ----------
@@ -181,7 +183,7 @@
         if (!rows.length) { tbody.innerHTML = '<tr><td colspan="6" class="loading-msg">No scored agencies for this selection.</td></tr>'; return; }
         tbody.innerHTML = rows.map((r, i) => `<tr>
             <td><span class="rank-badge ${i < 3 ? 'top3' : ''}">${i + 1}</span></td>
-            <td>${link(r.agency, r.abbrev, r.agency)} <span style="color:#8A96A8;">(${esc(r.abbrev || '')})</span></td>
+            <td>${link(r.agency, r.abbrev, r.agency)} <span style="color:#8A96A8;">(${esc(r.abbrev || '')})</span>${cup(r.agency)}</td>
             <td>${esc(sizeShort(r.size_category || '-'))}</td>
             <td>${Explorer.fmtNum(r.requests_processed)}</td>
             <td>${Explorer.fmtNum(r.backlog)}</td>
@@ -203,11 +205,11 @@
         const sizeSel = document.getElementById('size-select');
         sizeSel.innerHTML = '<option value="ALL">All sizes</option>' + groups.map(g => `<option value="${esc(g)}">${esc(sizeShort(g))} (${esc(sizeRange(g))})</option>`).join('');
         renderIntro(); renderSwarm(); pick(picked && cur.some(r => r.agency === picked) ? picked : sorted[0] && sorted[0].agency);
-        renderAwards(); renderBusy(); renderMoves(); renderQ(); renderTable();
+        renderAwards(); renderBusy(); renderMoves(); renderTable();
     }
 
-    Promise.all([Explorer.loadAgencyScores(), Explorer.loadAwards(), Explorer.loadSlugMap(), fetch('data/leaderboards.json').then(r => r.json())]).then(([rows, aw, sm, lbd]) => {
-        all = rows; awards = aw; slugs = sm; lb = lbd;
+    Promise.all([Explorer.loadAgencyScores(), Explorer.loadAwards(), Explorer.loadSlugMap()]).then(([rows, aw, sm]) => {
+        all = rows; awards = aw; slugs = sm;
         const years = [...new Set(rows.map(r => r.year))].sort((a, b) => b - a);
         const ys = document.getElementById('year-select');
         ys.innerHTML = years.map(y => `<option value="${y}">FY${y}</option>`).join('');
@@ -215,5 +217,7 @@
         document.getElementById('rk-pick').addEventListener('change', e => pick(e.target.value));
         document.getElementById('size-select').addEventListener('change', renderTable);
         renderYear();
+        // Links such as overview.html's "See agencies" land on the table; the charts above it were not drawn yet when the browser first jumped.
+        if (location.hash === '#agencies') requestAnimationFrame(() => document.getElementById('agencies').scrollIntoView());
     });
 })();
